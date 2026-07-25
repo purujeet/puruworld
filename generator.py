@@ -3436,6 +3436,112 @@ def make_post_html(post_title, post_date, post_tags, post_content, read_time, co
     if '1. Samsung' in post_content:
       post_content = post_content.replace('1. Samsung', comparison_table + '1. Samsung')
     post_content += faq_section
+  elif filename == '/2024/05/top-5-tablets-under-10000.html':
+    seo_title = "5 Best Tablets Under 10000 in India (2026 Ranked)"
+    seo_desc = "Looking for the best tablet under 10000 in India? Compare the top 5 budget tablets of 2026 based on performance, battery, and displays. Read now!"
+    
+    item_list_json = """{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Top 5 Tablets Under 10000 in India (2026)",
+  "description": "Rankings of the best budget tablets under 10,000 rupees in India.",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Lenovo Tab M10" },
+    { "@type": "ListItem", "position": 2, "name": "Samsung Galaxy Tab A 8.0" },
+    { "@type": "ListItem", "position": 3, "name": "Honor Pad 5" },
+    { "@type": "ListItem", "position": 4, "name": "Alcatel 3T10" },
+    { "@type": "ListItem", "position": 5, "name": "iBall iTAB MovieZ Pro" }
+  ]
+}"""
+
+    faq_json = """{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is the best tablet under 10,000 for online classes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Lenovo Tab M10 and Samsung Galaxy Tab A 8.0 are the best choices for students due to their bright displays, reliable processors, and robust build qualities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do tablets under 10,000 support SIM cards and 4G?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, several models like the Samsung Galaxy Tab A 8.0 and Honor Pad 5 offer cellular variants that support 4G SIM connectivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which budget tablet has the best battery life?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Samsung Galaxy Tab A 8.0 leads in battery life among budget tablets, offering a power-optimized chipset and a long-lasting battery capacity."
+      }
+    }
+  ]
+}"""
+    
+    additional_scripts = f'<script type="application/ld+json">{item_list_json}</script>\n<script type="application/ld+json">{faq_json}</script>'
+    head = get_head(seo_title, seo_desc, rel_path, filename, additional_scripts)
+    
+    top_picks_card = """<div class="top-picks-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; margin: 20px 0;">
+  <h3 style="margin-top:0; font-family:'Outfit',sans-serif; color:var(--text-primary);">⚡ Quick Summary: Top Picks at a Glance</h3>
+  <ul style="list-style:none; padding-left:0; margin-bottom:0; line-height:1.8;">
+    <li>🥇 <strong>Best Overall:</strong> <span style="color:var(--accent-color);">Lenovo Tab M10</span> – Large 10.1" screen and Dolby Atmos audio.</li>
+    <li>🥈 <strong>Best Performance/Gaming:</strong> <span style="color:var(--accent-color);">Honor Pad 5</span> – 3GB RAM and Octa-Core Kirin processor.</li>
+    <li>🥉 <strong>Best Battery Life:</strong> <span style="color:var(--accent-color);">Samsung Galaxy Tab A 8.0</span> – Compact size with excellent battery stamina.</li>
+  </ul>
+</div>"""
+
+    comparison_table = """<div class="seo-table-container">
+  <table class="seo-comparison-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Model</th>
+        <th>Screen Size</th>
+        <th>Specs (RAM/ROM)</th>
+        <th>Key Feature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Lenovo Tab M10</td><td>10.1-inch</td><td>2GB / 32GB</td><td>Dolby Atmos dual speakers</td></tr>
+      <tr><td>2</td><td>Samsung Galaxy Tab A 8.0</td><td>8.0-inch</td><td>2GB / 32GB</td><td>Compact design & long battery life</td></tr>
+      <tr><td>3</td><td>Honor Pad 5</td><td>10.1-inch</td><td>3GB / 32GB</td><td>Octa-core processor & GPU Turbo</td></tr>
+      <tr><td>4</td><td>Alcatel 3T10</td><td>10.1-inch</td><td>2GB / 16GB</td><td>Integrated external speaker dock</td></tr>
+      <tr><td>5</td><td>iBall iTAB MovieZ Pro</td><td>10.1-inch</td><td>2GB / 32GB</td><td>Ideal for entry-level media use</td></tr>
+    </tbody>
+  </table>
+</div>"""
+
+    faq_section = """<div class="faq-section">
+  <h2>Frequently Asked Questions (FAQ)</h2>
+  <div class="faq-item">
+    <h3 class="faq-question">Which is the best tablet under 10,000 for online classes?</h3>
+    <p class="faq-answer">The Lenovo Tab M10 and Samsung Galaxy Tab A 8.0 are the best choices for students due to their bright displays, reliable processors, and robust build qualities.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-question">Do tablets under 10,000 support SIM cards and 4G?</h3>
+    <p class="faq-answer">Yes, several models like the Samsung Galaxy Tab A 8.0 and Honor Pad 5 offer cellular variants that support 4G SIM connectivity.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-question">Which budget tablet has the best battery life?</h3>
+    <p class="faq-answer">The Samsung Galaxy Tab A 8.0 leads in battery life among budget tablets, offering a power-optimized chipset and a long-lasting battery capacity.</p>
+  </div>
+</div>"""
+
+    if "If you're looking for a tablet that won't break the bank" in post_content:
+      post_content = post_content.replace(
+        "If you're looking for a tablet that won't break the bank, we've compiled a list of the top 5 tablets under 10000 that offer great features and value for money:",
+        "If you're looking for a tablet that won't break the bank, we've compiled a list of the top 5 tablets under 10000 that offer great features and value for money:\\n" + top_picks_card
+      )
+    if "1. Lenovo Tab M10:" in post_content:
+      post_content = post_content.replace("1. Lenovo Tab M10:", comparison_table + "1. Lenovo Tab M10:")
+    post_content += faq_section
   else:
     head = get_head(f"{post_title} - puru world official", clean_excerpt(post_content, 150), rel_path, filename)
   header = get_header(rel_path, has_progress=True, id_val="Detail")
@@ -3600,6 +3706,11 @@ def main():
         published = "2026-07-25T09:21:00.000Z"
         formatted_date = "Jul 25, 2026"
         excerpt = "Looking for the best TV brand in India? Discover the top 10 television brands of 2026 ranked by picture quality, reliability, and value. Compare now!"
+      elif filename == '/2024/05/top-5-tablets-under-10000.html':
+        title = "Top 5 Tablets Under 10000 in India (2026 Reviewed & Ranked)"
+        published = "2026-07-25T09:21:00.000Z"
+        formatted_date = "Jul 25, 2026"
+        excerpt = "Looking for the best tablet under 10000 in India? Compare the top 5 budget tablets of 2026 based on performance, battery, and displays. Read now!"
 
       raw_posts.append({
         'title': title,

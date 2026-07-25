@@ -1,5 +1,15 @@
 window.postsData = [
   {
+    "title": "Top 5 Tablets Under 10000 in India (2026 Reviewed & Ranked)",
+    "date": "2026-07-25T09:21:00.000Z",
+    "formattedDate": "Jul 25, 2026",
+    "url": "/2024/05/top-5-tablets-under-10000.html",
+    "readTime": 2,
+    "coverImage": null,
+    "excerpt": "Looking for the best tablet under 10000 in India? Compare the top 5 budget tablets of 2026 based on performance, battery, and displays. Read now!",
+    "tags": []
+  },
+  {
     "title": "Top 10 Television Brands in India (2026 Reviewed & Ranked)",
     "date": "2026-07-25T09:21:00.000Z",
     "formattedDate": "Jul 25, 2026",
@@ -15463,16 +15473,6 @@ window.postsData = [
     "readTime": 2,
     "coverImage": null,
     "excerpt": "Tablets have become an essential gadget for many individuals, offering the functionality of a laptop in a more portable form. With so many options available in...",
-    "tags": []
-  },
-  {
-    "title": "Top 5 tablets under 10000",
-    "date": "2024-05-02T02:35:00.001Z",
-    "formattedDate": "May 2, 2024",
-    "url": "/2024/05/top-5-tablets-under-10000.html",
-    "readTime": 2,
-    "coverImage": null,
-    "excerpt": "In today's fast-paced world, tablets have become an essential gadget for many people. Whether you're a student, professional, or simply looking for a device to...",
     "tags": []
   },
   {
