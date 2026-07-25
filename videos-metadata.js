@@ -202,7 +202,7 @@ window.videosData = [
   {
     "id": "l2qDdQnhAkM",
     "title": "Installing the Module in python | pygame | making a gaming screen",
-    "views": "291 views",
+    "views": "292 views",
     "timeAgo": "8 years ago",
     "thumbnail": "https://i.ytimg.com/vi/l2qDdQnhAkM/hqdefault.jpg",
     "category": "Gaming"
@@ -234,7 +234,7 @@ window.videosData = [
   {
     "id": "FHS8d7d7pSw",
     "title": "Android |  Making celebration effect in your app",
-    "views": "256 views",
+    "views": "257 views",
     "timeAgo": "8 years ago",
     "thumbnail": "https://i.ytimg.com/vi/FHS8d7d7pSw/hqdefault.jpg",
     "category": "Others"
@@ -346,7 +346,7 @@ window.videosData = [
   {
     "id": "rILoniQk4As",
     "title": "installing road rash 2 and gameplay",
-    "views": "112 views",
+    "views": "113 views",
     "timeAgo": "8 years ago",
     "thumbnail": "https://i.ytimg.com/vi/rILoniQk4As/hqdefault.jpg",
     "category": "Gaming"
@@ -634,7 +634,7 @@ window.videosData = [
   {
     "id": "xTCv8WiT6DA",
     "title": "How to play roadrash on your Android phone",
-    "views": "260 views",
+    "views": "262 views",
     "timeAgo": "9 years ago",
     "thumbnail": "https://i.ytimg.com/vi/xTCv8WiT6DA/hqdefault.jpg",
     "category": "Others"

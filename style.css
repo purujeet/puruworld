@@ -1594,3 +1594,79 @@ footer p {
   font-size: 0.95rem;
   color: var(--text-muted);
 }
+
+/* Responsive SEO Comparison Table */
+.seo-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 30px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+.seo-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+}
+.seo-comparison-table th, 
+.seo-comparison-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+.seo-comparison-table th {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+.seo-comparison-table tr:last-child td {
+  border-bottom: none;
+}
+.seo-comparison-table tr:hover {
+  background-color: rgba(139, 92, 246, 0.03);
+}
+
+/* FAQ Section Design */
+.faq-section {
+  margin-top: 40px;
+  padding: 30px;
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+.faq-section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+.faq-item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+.faq-item:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.faq-question {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+.faq-answer {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}

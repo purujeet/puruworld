@@ -1,5 +1,15 @@
 window.postsData = [
   {
+    "title": "Top 10 Television Brands in India (2026 Reviewed & Ranked)",
+    "date": "2026-07-25T09:21:00.000Z",
+    "formattedDate": "Jul 25, 2026",
+    "url": "/2024/05/top-10-television-brands-in-india.html",
+    "readTime": 2,
+    "coverImage": null,
+    "excerpt": "Looking for the best TV brand in India? Discover the top 10 television brands of 2026 ranked by picture quality, reliability, and value. Compare now!",
+    "tags": []
+  },
+  {
     "title": "How to Develop Healthy Boundaries with Technology in Your Teenagers",
     "date": "2026-04-09T02:30:36.944Z",
     "formattedDate": "Apr 9, 2026",
@@ -15123,16 +15133,6 @@ window.postsData = [
     "readTime": 2,
     "coverImage": null,
     "excerpt": "Whether you are a seasoned entrepreneur or just starting out in the business world, having the right tools at your disposal can make all the difference in your...",
-    "tags": []
-  },
-  {
-    "title": "Top 10 Television Brands in India",
-    "date": "2024-05-02T15:17:00.005Z",
-    "formattedDate": "May 2, 2024",
-    "url": "/2024/05/top-10-television-brands-in-india.html",
-    "readTime": 2,
-    "coverImage": null,
-    "excerpt": "In India, television is an essential part of every household. With numerous brands offering a wide range of options, it can be overwhelming to decide which one...",
     "tags": []
   },
   {

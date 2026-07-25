@@ -1911,6 +1911,82 @@ footer p {
   font-size: 0.95rem;
   color: var(--text-muted);
 }
+
+/* Responsive SEO Comparison Table */
+.seo-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 30px 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+.seo-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+}
+.seo-comparison-table th, 
+.seo-comparison-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+.seo-comparison-table th {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+.seo-comparison-table tr:last-child td {
+  border-bottom: none;
+}
+.seo-comparison-table tr:hover {
+  background-color: rgba(139, 92, 246, 0.03);
+}
+
+/* FAQ Section Design */
+.faq-section {
+  margin-top: 40px;
+  padding: 30px;
+  background-color: var(--bg-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+.faq-section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+.faq-item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+.faq-item:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.faq-question {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+.faq-answer {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
 """
 
 # --- SHARED JAVASCRIPT ---
@@ -3261,7 +3337,107 @@ def get_footer(rel_path):
 def make_post_html(post_title, post_date, post_tags, post_content, read_time, cover_image, rel_path, filename, related_posts_html):
   post_tmpl = load_template('post.html')
   
-  head = get_head(f"{post_title} - puru world official", clean_excerpt(post_content, 150), rel_path, filename)
+  if filename == '/2024/05/top-10-television-brands-in-india.html':
+    seo_title = "10 Best TV Brands in India (2026): Expert Buyer's Guide"
+    seo_desc = "Looking for the best TV brand in India? Discover the top 10 television brands of 2026 ranked by picture quality, reliability, and value. Compare now!"
+    
+    item_list_json = """{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Samsung"},
+    {"@type": "ListItem", "position": 2, "name": "Sony"},
+    {"@type": "ListItem", "position": 3, "name": "LG"},
+    {"@type": "ListItem", "position": 4, "name": "Panasonic"},
+    {"@type": "ListItem", "position": 5, "name": "TCL"},
+    {"@type": "ListItem", "position": 6, "name": "Vu"},
+    {"@type": "ListItem", "position": 7, "name": "Xiaomi"},
+    {"@type": "ListItem", "position": 8, "name": "Philips"},
+    {"@type": "ListItem", "position": 9, "name": "Micromax"},
+    {"@type": "ListItem", "position": 10, "name": "Haier"}
+  ]
+}"""
+
+    faq_json = """{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is the #1 TV brand in India in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Samsung and Sony lead the premium market with their QLED and OLED lineups, while LG is highly preferred for OLED displays and WebOS interface."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OLED or QLED better for Indian living rooms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For bright living rooms with natural light, QLED is generally better due to its higher peak brightness. For dark rooms or cinema viewing, OLED offers superior contrast and perfect blacks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best budget-friendly TV brand in India?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Xiaomi (Mi TV), TCL, and Vu offer excellent smart features and high-quality displays at highly competitive prices, making them the best budget choices."
+      }
+    }
+  ]
+}"""
+    
+    additional_scripts = f'<script type="application/ld+json">{item_list_json}</script>\n<script type="application/ld+json">{faq_json}</script>'
+    head = get_head(seo_title, seo_desc, rel_path, filename, additional_scripts)
+    
+    comparison_table = """<div class="seo-table-container">
+  <table class="seo-comparison-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Brand</th>
+        <th>Best For</th>
+        <th>Key Feature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Samsung</td><td>Smart Features & Brightness</td><td>QLED Technology & Tizen OS</td></tr>
+      <tr><td>2</td><td>Sony</td><td>Premium Cinema & Sound</td><td>XR Cognitive Processor</td></tr>
+      <tr><td>3</td><td>LG</td><td>OLED Display & Gaming</td><td>Self-lit Pixels & WebOS</td></tr>
+      <tr><td>4</td><td>Panasonic</td><td>Durability & Value</td><td>Vivid Digital Pro displays</td></tr>
+      <tr><td>5</td><td>TCL</td><td>Affordable Mini-LED</td><td>High refresh rate QLED panels</td></tr>
+      <tr><td>6</td><td>Vu</td><td>Budget Cinema Experience</td><td>GloLED Panel & high audio output</td></tr>
+      <tr><td>7</td><td>Xiaomi</td><td>Budget Smart Home Integration</td><td>PatchWall UI & Google TV</td></tr>
+      <tr><td>8</td><td>Philips</td><td>Ambilight & Sound Quality</td><td>Unique Ambilight backlighting</td></tr>
+      <tr><td>9</td><td>Micromax</td><td>Entry-level Value</td><td>Extremely low price tag</td></tr>
+      <tr><td>10</td><td>Haier</td><td>Energy Efficiency</td><td>Smart Google TV ecosystem</td></tr>
+    </tbody>
+  </table>
+</div>"""
+
+    faq_section = """<div class="faq-section">
+  <h2>Frequently Asked Questions (FAQ)</h2>
+  <div class="faq-item">
+    <h3 class="faq-question">Which is the #1 TV brand in India in 2026?</h3>
+    <p class="faq-answer">Samsung and Sony lead the premium market with their QLED and OLED lineups, while LG is highly preferred for OLED displays and WebOS interface.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-question">Is OLED or QLED better for Indian living rooms?</h3>
+    <p class="faq-answer">For bright living rooms with natural light, QLED is generally better due to its higher peak brightness. For dark rooms or cinema viewing, OLED offers superior contrast and perfect blacks.</p>
+  </div>
+  <div class="faq-item">
+    <h3 class="faq-question">What is the best budget-friendly TV brand in India?</h3>
+    <p class="faq-answer">Xiaomi (Mi TV), TCL, and Vu offer excellent smart features and high-quality displays at highly competitive prices, making them the best budget choices.</p>
+  </div>
+</div>"""
+
+    if '1. Samsung' in post_content:
+      post_content = post_content.replace('1. Samsung', comparison_table + '1. Samsung')
+    post_content += faq_section
+  else:
+    head = get_head(f"{post_title} - puru world official", clean_excerpt(post_content, 150), rel_path, filename)
   header = get_header(rel_path, has_progress=True, id_val="Detail")
   footer = get_footer(rel_path)
   
@@ -3419,6 +3595,12 @@ def main():
       excerpt = clean_excerpt(content)
       formatted_date = format_date(published)
       
+      if filename == '/2024/05/top-10-television-brands-in-india.html':
+        title = "Top 10 Television Brands in India (2026 Reviewed & Ranked)"
+        published = "2026-07-25T09:21:00.000Z"
+        formatted_date = "Jul 25, 2026"
+        excerpt = "Looking for the best TV brand in India? Discover the top 10 television brands of 2026 ranked by picture quality, reliability, and value. Compare now!"
+
       raw_posts.append({
         'title': title,
         'date': published,
