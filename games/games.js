@@ -92,14 +92,73 @@
           location.href = 'play.html?id=' + encodeURIComponent(g.id) + (view === 'trailer' ? '' : '&view=trailer');
         };
       }
-      frame.addEventListener('load', function () { try { frame.focus(); } catch (e) {} });
+      frame.addEventListener('load', function () {
+        try { frame.focus(); } catch (e) {}
+        // Every game shows "Built by puruworld.com". If a game file forgot the badge script, add it here.
+        try {
+          var d = frame.contentDocument;
+          if (d && d.body && !d.querySelector('.pw-badge') && !d.querySelector('script[src*="puruworld-badge.js"]')) {
+            var sc = d.createElement('script');
+            sc.src = new URL('puruworld-badge.js', location.href).href;
+            d.body.appendChild(sc);
+          }
+        } catch (e) {}
+      });
     }).catch(notFound);
 
-    fsBtn.addEventListener('click', function () {
-      var el = wrap;
-      var req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (req) req.call(el); else frame.focus();
+    // Full screen: the real Fullscreen API where the browser has it, otherwise
+    // (for example on iPhone) the game fills the whole window until you exit.
+    var corner = document.getElementById('games-fs-corner');
+    function nativeEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+    function isFull() { return nativeEl() === wrap || wrap.classList.contains('is-max'); }
+    function paint() {
+      var on = isFull();
+      fsBtn.innerHTML = '<span class="material-icons" style="font-size: 1rem; margin: 0;">' + (on ? 'fullscreen_exit' : 'fullscreen') + '</span> ' + (on ? 'Exit full screen' : 'Full screen');
+      corner.innerHTML = '<span class="material-icons" aria-hidden="true">' + (on ? 'fullscreen_exit' : 'fullscreen') + '</span>';
+      corner.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      corner.title = on ? 'Exit full screen (Esc)' : 'Full screen (F)';
+      document.documentElement.classList.toggle('games-no-scroll', wrap.classList.contains('is-max'));
+    }
+    function enter() {
+      var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+      if (req) {
+        try {
+          var r = req.call(wrap);
+          if (r && r.catch) r.catch(function () { wrap.classList.add('is-max'); paint(); });
+        } catch (e) { wrap.classList.add('is-max'); }
+      } else {
+        wrap.classList.add('is-max');
+      }
+      paint();
+      setTimeout(function () { try { frame.focus(); } catch (e) {} }, 50);
+    }
+    function exit() {
+      if (nativeEl()) {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) ex.call(document);
+      }
+      wrap.classList.remove('is-max');
+      paint();
+    }
+    function toggle() { if (isFull()) exit(); else enter(); }
+    fsBtn.addEventListener('click', toggle);
+    corner.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    document.addEventListener('fullscreenchange', paint);
+    document.addEventListener('webkitfullscreenchange', paint);
+    function onKey(e) {
+      if (e.key === 'Escape' && wrap.classList.contains('is-max')) { exit(); }
+      else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var t = e.target && e.target.tagName;
+        if (t === 'INPUT' || t === 'TEXTAREA') return;
+        toggle();
+      }
+    }
+    document.addEventListener('keydown', onKey);
+    // Keys pressed while the game has focus happen inside its frame, so listen there too.
+    frame.addEventListener('load', function () {
+      try { frame.contentWindow.addEventListener('keydown', onKey); } catch (e) {}
     });
+    paint();
     wrap.addEventListener('click', function () { try { frame.focus(); } catch (e) {} });
   }
 

@@ -47,3 +47,18 @@
   .games-frame-wrap { height: 70vh; min-height: 360px; border-radius: 12px; }
   .games-play-title { font-size: 1.6rem; }
 }
+
+/* Full screen button in the corner of the game, and the fallback full-window mode */
+.games-fs-corner {
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(139, 92, 246, 0.55);
+  background: rgba(11, 15, 25, 0.72); color: #fff; cursor: pointer; opacity: 0.75;
+  display: inline-flex; align-items: center; justify-content: center; transition: opacity 0.2s, box-shadow 0.2s;
+}
+.games-fs-corner:hover, .games-fs-corner:focus-visible { opacity: 1; box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45); }
+.games-fs-corner .material-icons { font-size: 22px; margin: 0; }
+.games-frame-wrap.is-max {
+  position: fixed; inset: 0; z-index: 100000; width: 100vw; height: 100vh; height: 100dvh;
+  min-height: 0; border-radius: 0; border: 0;
+}
+html.games-no-scroll, html.games-no-scroll body { overflow: hidden; }
