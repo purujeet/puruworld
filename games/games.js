@@ -28,10 +28,17 @@
     return '' +
       '<article class="post-card' + (live ? '' : ' games-card-soon') + '" style="display: flex; flex-direction: column;">' +
         '<div class="card-image-wrapper">' +
-          '<div class="card-image-fallback" style="background: var(--accent-gradient); min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; border-radius: 12px 12px 0 0; position: relative;">' +
-            '<span class="material-icons" style="font-size: 3rem; margin-bottom: 8px;">' + esc(g.icon || 'sports_esports') + '</span>' +
-            '<span class="card-tag" style="background: rgba(255,255,255,0.25); color: white; border-color: transparent; font-family: \'Outfit\', sans-serif;">' + esc(g.tag || 'Game') + '</span>' +
-          '</div>' +
+          (g.image
+            // A picture of the game, with its tag on top. If the picture can't load, the icon tile shows instead.
+            ? '<a href="' + (live ? 'play.html?id=' + encodeURIComponent(g.id) : '#') + '" class="games-cover"' + (live ? '' : ' tabindex="-1" aria-hidden="true" onclick="return false"') + '>' +
+                '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + ' game picture" loading="lazy" width="800" height="450" onerror="this.parentNode.classList.add(\'games-cover-failed\')">' +
+                '<span class="material-icons games-cover-icon" aria-hidden="true">' + esc(g.icon || 'sports_esports') + '</span>' +
+                '<span class="card-tag games-cover-tag">' + esc(g.tag || 'Game') + '</span>' +
+              '</a>'
+            : '<div class="card-image-fallback" style="background: var(--accent-gradient); min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; border-radius: 12px 12px 0 0; position: relative;">' +
+                '<span class="material-icons" style="font-size: 3rem; margin-bottom: 8px;">' + esc(g.icon || 'sports_esports') + '</span>' +
+                '<span class="card-tag" style="background: rgba(255,255,255,0.25); color: white; border-color: transparent; font-family: \'Outfit\', sans-serif;">' + esc(g.tag || 'Game') + '</span>' +
+              '</div>') +
         '</div>' +
         '<div class="card-content" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px;">' +
           '<h2 class="card-title" style="margin: 0 0 10px 0;">' + title + '</h2>' +

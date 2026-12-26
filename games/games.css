@@ -65,3 +65,13 @@ html.games-no-scroll, html.games-no-scroll body { overflow: hidden; }
 .games-btn[hidden], .games-fs-corner[hidden] { display: none; }
 /* The site's chat bubble would cover the game's own buttons while playing */
 .games-playing #ai-chat-widget { display: none !important; }
+
+/* Game pictures on the games page tiles */
+.games-cover { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px 12px 0 0; background: var(--accent-gradient); }
+.games-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.post-card:hover .games-cover img { transform: scale(1.04); }
+.games-cover-icon { display: none; position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; font-size: 48px; color: #fff; }
+.games-cover-failed img { display: none; }
+.games-cover-failed .games-cover-icon { display: block; }
+.games-cover-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(11, 15, 25, 0.72) !important; color: #fff !important; border-color: transparent !important; font-family: 'Outfit', sans-serif; backdrop-filter: blur(4px); }
+.games-card-soon .games-cover img { filter: grayscale(0.4); }

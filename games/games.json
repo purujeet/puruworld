@@ -10,7 +10,8 @@
     "game": "last-parcel/game.html",
     "trailer": "last-parcel/trailer.html",
     "controls": "Arrow keys or WASD to fly and Space to continue. On a phone, drag to steer.",
-    "ownFullscreen": false
+    "ownFullscreen": false,
+    "image": "last-parcel/cover.jpg"
   },
   {
     "id": "siren-saathi",
@@ -23,6 +24,7 @@
     "game": "siren-saathi/game.html",
     "trailer": "siren-saathi/trailer.html",
     "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera.",
-    "ownFullscreen": true
+    "ownFullscreen": true,
+    "image": "siren-saathi/cover.jpg"
   }
 ]
