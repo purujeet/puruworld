@@ -159,12 +159,12 @@ const SHOTS=[
   if(S.drops.length<240)for(let i=0;i<14;i++)S.drops.push({x:rand(0,W*1.2),y:rand(-H,0),v:rand(900,1300)});cx.strokeStyle='rgba(210,235,255,.55)';cx.lineWidth=1.5;cx.beginPath();for(const d of S.drops){d.y+=d.v*dt;d.x-=d.v*0.25*dt;if(d.y>H){d.y=rand(-60,0);d.x=rand(0,W*1.2)}cx.moveTo(d.x,d.y);cx.lineTo(d.x+8,d.y-26)}cx.stroke();
   if(Math.random()<dt*0.3){flash=0.5}
   card([{t:'Monsoon on Samudra Marg',size:40,col:'#bfe8ff'}],ease((lt-0.4)/0.5)*ease((5.9-lt)/0.5),{y:H*0.16})}},
- // 7. Night in Chakra Nagar, beat the clock
+ // 7. Night in Chakreshpur, beat the clock
  {d:6,enter(){S={};rainOff()},draw(lt,dt,time){sky('#0a1430','#1b2a55');for(let i=0;i<40;i++){const R=rng(i+1);cx.fillStyle=`rgba(255,255,255,${0.3+0.5*Math.abs(Math.sin(time+i))})`;cx.fillRect(R()*W,R()*H*0.4,2,2)}
   const gy=H*0.6;buildings(ROW_GLASS,lt*140,gy,'glass',true,Math.min(1,H/700));const rt=gy+8,rh=Math.min(H*0.3,200);road(rt,rh,lt*560,true,false);const s=Math.min(1.2,W/760);ambulance(W*0.28,rt+rh*0.6,s,time,true,true);
   const left=Math.max(0,24-lt*3.2);const tw=Math.min(220,W*0.4);cx.save();cx.fillStyle='rgba(8,44,51,.85)';rr(W-tw-16,16+barH(),tw,62,16);cx.fill();cx.textAlign='center';cx.textBaseline='middle';cx.font=`800 ${fitFont(36)}px 'Baloo 2',sans-serif`;cx.fillStyle=left<8&&Math.floor(time*4)%2?'#ff6b6b':'#ffd36b';cx.fillText('0:'+String(Math.ceil(left)).padStart(2,'0'),W-tw/2-16,47+barH());cx.restore();
   if(Math.floor(lt*2)!==S.tk){S.tk=Math.floor(lt*2);tone(1000,0.04,'square',0.025)}
-  card([{t:'Night runs in Chakra Nagar.',size:38,col:'#9fe6ff'},{t:'Beat the clock!',size:38,col:'#ffd36b'}],ease((lt-0.4)/0.5)*ease((5.9-lt)/0.5),{y:H*0.22})}},
+  card([{t:'Night runs in Chakreshpur.',size:38,col:'#9fe6ff'},{t:'Beat the clock!',size:38,col:'#ffd36b'}],ease((lt-0.4)/0.5)*ease((5.9-lt)/0.5),{y:H*0.22})}},
  // 8. Safe at the hospital
  {d:5.6,enter(){S={c:false};sirenOff();musicOn=false},draw(lt,dt,time){sky('#ffc48a','#ffeccf');const gy=H*0.74;const hs=Math.min(1.1,H/560);hospital(W*0.55,gy,hs,false);cx.fillStyle='#c9b79a';cx.fillRect(0,gy,W,H-gy);const s=Math.min(1.1,W/800);const ax=lerp(-200,W*0.55-210*s,ease(lt/1.6));ambulance(ax,gy-4,s,time,lt<1.6,false);
   if(lt>1.8){person(W*0.55+90*hs,gy,hs*1.1,'#3ad1b8','#c98d63',false,time);person(W*0.55+130*hs,gy,hs*0.8,'#ffb21e','#d9a074',true,time)}

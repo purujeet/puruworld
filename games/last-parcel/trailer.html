@@ -188,7 +188,7 @@ const SHOTS=[
    engine(tx,ty,false);ship(tx,ty,Math.cos(lt*2.6)*0.8,time,1.25,false);
    card([{t:'Through the storm.',size:34,w:600,col:'#d9c8ff',glow:'rgba(180,140,255,.8)'}],ease((lt-0.3)/0.5)*ease((2.4-lt)/0.4),{y:H*0.16+barH()})}},
  {d:6.2,enter(){tone(261.6,3,'sine',0.08);tone(329.6,3,'sine',0.06,0,0.5);tone(392,3,'sine',0.05,0,1)},draw(lt,dt,time){bg(NEB.ember,dt,0.15,0.5);starfield(dt,0.15,time,0.5);
-   letter('Hal Vesper, Ostrava Ring','Sent 4 years ago','Hey, kiddo. It\'s Dad. I\'m proud of you for flying. Come home when you can.',lt-0.5,ease(lt/0.6)*ease((6.1-lt)/0.5))}},
+   letter('Hal Vesper, Ostrel Ring','Sent 4 years ago','Hey, kiddo. It\'s Dad. I\'m proud of you for flying. Come home when you can.',lt-0.5,ease(lt/0.6)*ease((6.1-lt)/0.5))}},
  {d:5.8,enter(){S={beams:[{y:H*0.55,t:-0.2},{y:H*0.74,t:-1.4},{y:H*0.62,t:-2.6}],gy:-160};tone(55,4,'sawtooth',0.12,1)},draw(lt,dt,time){
    bg(NEB.ember,dt,1.4,1);starfield(dt,1.8,time,1);
    S.gy=lerp(S.gy,H*0.16+barH(),dt*1.5);gunship(W/2+Math.sin(lt)*W*0.08,S.gy,time,Math.min(1.3,W/420));
@@ -203,7 +203,7 @@ const SHOTS=[
    cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba(71,245,184,.8)';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,R,0,7);cx.stroke();cx.strokeStyle='rgba(94,242,255,.35)';cx.lineWidth=1;cx.beginPath();cx.arc(x,y,R*0.7,0,7);cx.stroke();cx.globalCompositeOperation='source-over';
    for(let i=0;i<12;i++){const a=i/12*Math.PI*2+time*0.2;cx.save();cx.translate(x+Math.cos(a)*R,y+Math.sin(a)*R);cx.rotate(a);cx.fillStyle='#1b2a34';cx.fillRect(-7,-12,14,24);cx.strokeStyle='#47f5b8';cx.strokeRect(-7,-12,14,24);cx.restore()}
    const sy=lerp(H*0.95,H*0.7,ease(lt/3));engine(W/2,sy,false);ship(W/2,sy,0,time,0.9,false);
-   card([{t:'Harrow Beacon',size:16,w:600,col:'#47f5b8',glow:'rgba(71,245,184,.8)'}],ease((lt-0.3)/0.5)*ease((5.5-lt)/0.4),{y:y});
+   card([{t:'Varrow Beacon',size:16,w:600,col:'#47f5b8',glow:'rgba(71,245,184,.8)'}],ease((lt-0.3)/0.5)*ease((5.5-lt)/0.4),{y:y});
    subtitle('JUNIPER',[71,245,184],'Here\'s the last part. And it\'s your choice.',lt-1.2,ease((lt-1.2)/0.3)*ease((5.5-lt)/0.4),28)}},
  {d:6.5,enter(){S={};flash=0.8;flashCol=[255,255,255];boom();tone(130.8,5,'sawtooth',0.1);tone(196,5,'triangle',0.1);tone(261.6,5,'triangle',0.08);burst(W/2,H/2,140,[94,242,255],520,7,1.4);burst(W/2,H/2,60,[255,200,120],380,6,1.2)},draw(lt,dt,time){
    bg(NEB.blue,dt,0.3,1);starfield(dt,0.3,time,1);

@@ -158,11 +158,11 @@ function h2(i,j){let h=(i*374761393+j*668265263)|0;h=Math.imul(h^(h>>>13),127412
 
 // ---------- data
 const DIST={
- gulabi:{name:'Gulabi Bazaar',hi:'गुलाबी बाज़ार',blurb:'Pink old city with narrow lanes and a grand gate',kind:'old',walls:['#d9876f','#e29a83','#cf7866','#e6a98f','#d38c78','#c9705e'],trim:'#f6e9d6',roof:'#c6a58a',hmin:7,hmax:15,median:false,gully:true,park:.07,rb:[[3,3]],gate:[5,2],limit:40,hosp:[4,5],ground:'#c9a77d',pave:'#b98e72',seed:11,
+ gulabi:{name:'Phoolrang Bazaar',hi:'फूलरंग बाज़ार',blurb:'Pink old city with narrow lanes and a grand gate',kind:'old',walls:['#d9876f','#e29a83','#cf7866','#e6a98f','#d38c78','#c9705e'],trim:'#f6e9d6',roof:'#c6a58a',hmin:7,hmax:15,median:false,gully:true,park:.07,rb:[[3,3]],gate:[5,2],limit:40,hosp:[4,5],ground:'#c9a77d',pave:'#b98e72',seed:11,
   roads:['Kesar Chowk','Moti Marg','Haveli Lane','Rangrez Gali','Patang Path','Kangan Marg','Mehendi Gali','Chandni Path','Gulmohar Gali']},
  samudra:{name:'Samudra Marg',hi:'समुद्र मार्ग',blurb:'Breezy sea-face drive lined with palm trees',kind:'deco',walls:['#f1e6cc','#cfe2e6','#f3d2c4','#e5ebcc','#d9d3e8','#f6efe4'],trim:'#ffffff',roof:'#b9b4aa',hmin:12,hmax:30,median:true,gully:false,park:.09,rb:[[4,3]],limit:60,hosp:[3,5],sea:true,ground:'#b7b08f',pave:'#a9a39a',seed:23,
   roads:['Lehar Marg','Naariyal Road','Seep Lane','Kinara Drive','Machhli Marg','Toofan Road','Moja Lane','Sagar Path','Sea Face Drive']},
- chakra:{name:'Chakra Nagar',hi:'चक्र नगर',blurb:'Roundabouts, wide roads and glass towers',kind:'glass',walls:['#c9ccd2','#b9c6cf','#d8cfc2','#a9b8c8','#cfc7b8','#e0ddd5'],trim:'#eeeeee',roof:'#9d9d98',hmin:14,hmax:44,median:true,gully:false,park:.11,rb:[[4,4],[2,2],[6,6],[2,6]],limit:70,hosp:[5,3],ground:'#9fae7f',pave:'#a7a7a2',seed:37,
+ chakra:{name:'Chakreshpur',hi:'चक्रेशपुर',blurb:'Roundabouts, wide roads and glass towers',kind:'glass',walls:['#c9ccd2','#b9c6cf','#d8cfc2','#a9b8c8','#cfc7b8','#e0ddd5'],trim:'#eeeeee',roof:'#9d9d98',hmin:14,hmax:44,median:true,gully:false,park:.11,rb:[[4,4],[2,2],[6,6],[2,6]],limit:70,hosp:[5,3],ground:'#9fae7f',pave:'#a7a7a2',seed:37,
   roads:['Vikas Marg','Pragati Path','Udyog Road','Sitara Avenue','Metro Marg','Nehar Road','Kamal Path','Tarang Road','Vayu Marg']},
 };
 const COND={
@@ -432,7 +432,7 @@ function facadeTex(kind,wall,trim){
  const emi=ctex(256,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);let n=0;for(let f=0;f<4;f++)for(let b=0;b<4;b++){const[x,y,ww,hh]=winRect(kind,b*128,f*128);if(lit[n++]){g.fillStyle=rnd()<.8?'#ffcf7a':'#cfe6ff';g.fillRect(x/2,y/2,ww/2,hh/2)}}},true);
  return {map,emi};
 }
-const SHOPS=[['चाय','Chai Adda','#c8102e','#fff'],['किराना','Kirana Store','#1f7a3a','#fff'],['मिठाई','Sweets & Namkeen','#f2a10c','#3a1a00'],['दवाई','Medical Store','#0d6e9e','#fff'],['जूस','Fresh Juice','#e8227a','#fff'],['दर्ज़ी','Tailor','#5a3ab0','#fff'],['पुस्तक','Book Corner','#0b3d46','#ffd36a'],['Mobile','Phone Repair','#222','#ffb21e'],['डोसा','Dosa Corner','#d9480f','#fff'],['कपड़े','Cloth House','#2b8a3e','#fff']];
+const SHOPS=[['चाय','Chai Stall','#c8102e','#fff'],['किराना','Kirana Store','#1f7a3a','#fff'],['मिठाई','Sweets & Namkeen','#f2a10c','#3a1a00'],['दवाई','Medical Store','#0d6e9e','#fff'],['जूस','Fresh Juice','#e8227a','#fff'],['दर्ज़ी','Tailor','#5a3ab0','#fff'],['पुस्तक','Book Corner','#0b3d46','#ffd36a'],['Mobile','Phone Repair','#222','#ffb21e'],['डोसा','Dosa Corner','#d9480f','#fff'],['कपड़े','Cloth House','#2b8a3e','#fff']];
 function signTex(s){return ctex(512,128,(g,w,h)=>{g.fillStyle=s[2];g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=6;g.strokeRect(6,6,w-12,h-12);g.fillStyle=s[3];g.textBaseline='middle';g.font='800 58px "Baloo 2",sans-serif';g.textAlign='left';g.fillText(s[0],26,h/2+4);g.font='700 40px "Baloo 2",sans-serif';g.textAlign='right';g.fillText(s[1],w-24,h/2+4)})}
 function shopTex(){return ctex(256,128,(g,w,h)=>{const c=pick(['#5a6b7a','#3a6a8a','#6a7a4a','#7a5a4a','#4a4a6a']);if(rnd()<.45){g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<h;y+=7)g.fillRect(0,y,w,2)}else{g.fillStyle='#2a1e18';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.fillStyle=pick(['#e8227a','#f2b134','#2f8a5c','#3c6fb6','#e8e1d0','#d96f2a']);g.fillRect(rnd()*w,30+rnd()*(h-40),10+rnd()*16,8+rnd()*14)}g.fillStyle='#8a6a4a';g.fillRect(0,h-26,w,26)}})}
 
@@ -605,7 +605,7 @@ function buildHospital(G,b,D){
  const t=ctex(512,512,(g,W,H)=>{g.fillStyle='#eef4f1';g.fillRect(0,0,W,H);for(let f=0;f<4;f++){g.fillStyle='#7fc7b6';g.fillRect(0,f*128+118,W,10);for(let k=0;k<4;k++){g.fillStyle='#2f5b6a';g.fillRect(k*128+14,f*128+22,100,78);g.fillStyle='rgba(255,255,255,.2)';g.fillRect(k*128+14,f*128+22,40,78)}}},true);
  const fm=track(new T.MeshStandardMaterial({map:t,roughness:.6}));const geo=new T.BoxGeometry(w,h,d);const uv=geo.attributes.uv;for(let f=0;f<6;f++){if(f===2||f===3)continue;const fw=f<2?d:w;for(let v=0;v<4;v++){const k=f*4+v;uv.setXY(k,uv.getX(k)*fw/12,uv.getY(k)*h/12)}}
  const rm=track(new T.MeshStandardMaterial({color:0xd8dcd8}));const m=new T.Mesh(geo,[fm,fm,rm,rm,fm,fm]);m.position.set(x0+w/2,h/2+.2,z0+d/2);m.castShadow=m.receiveShadow=true;G.add(m);addRect(x0,z0,x0+w,z0+d);
- const sg=ctex(1024,192,(g,W,H)=>{g.fillStyle='#0b3d46';g.fillRect(0,0,W,H);g.drawImage(logoTex().image,24,16,160,160);g.fillStyle='#fff';g.font='800 84px "Baloo 2",sans-serif';g.textBaseline='middle';g.fillText('Sanjeevani Hospital',210,80);g.fillStyle='#ffb21e';g.font='700 46px "Baloo 2",sans-serif';g.fillText('संजीवनी अस्पताल · Emergency',212,148)});
+ const sg=ctex(1024,192,(g,W,H)=>{g.fillStyle='#0b3d46';g.fillRect(0,0,W,H);g.drawImage(logoTex().image,24,16,160,160);g.fillStyle='#fff';g.font='800 84px "Baloo 2",sans-serif';g.textBaseline='middle';g.fillText('Rangvela Hospital',210,80);g.fillStyle='#ffb21e';g.font='700 46px "Baloo 2",sans-serif';g.fillText('रंगवेला अस्पताल · Emergency',212,148)});
  const sm=track(new T.MeshStandardMaterial({map:sg,emissiveMap:sg,emissive:0xffffff,emissiveIntensity:.15}));signMats.push(sm);
  const sign=new T.Mesh(new T.PlaneGeometry(22,4.1),sm);sign.position.set(x0+w/2,h-2.6,z0+d+.08);G.add(sign);
  // helipad roof
@@ -949,7 +949,7 @@ function show(html,onPrimary){card.innerHTML=html;ov.hidden=false;const b=card.q
 function hide(){ov.hidden=true;game.primary=null}
 function hudShow(v){$('hud').hidden=!v;$('spd').hidden=!v;mini.hidden=!v}
 function showTitle(){game.state='title';hudShow(false);
- show(`${LOGO}<h1>Siren Saathi</h1><p class="hi">सायरन साथी</p><p>Drive the city's ambulance through busy Indian streets. Keep left, wave through the traffic with your siren, and get every patient to Sanjeevani Hospital before the clock runs out.</p>
+ show(`${LOGO}<h1>Siren Saathi</h1><p class="hi">सायरन साथी</p><p>Drive the city's ambulance through busy Indian streets. Keep left, wave through the traffic with your siren, and get every patient to Rangvela Hospital before the clock runs out.</p>
  <div class="keys"><span><kbd>↑ ↓ ← →</kbd> or <kbd>WASD</kbd> drive</span><span><kbd>Shift</kbd> drift</span><span><kbd>Space</kbd> siren</span><span><kbd>H</kbd> horn</span><span><kbd>C</kbd> camera</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> sound</span><span><kbd>F</kbd> full screen</span></div>
  <button data-act="new" data-go>${save.lvl>0&&save.lvl<CALLS.length?'New shift':'Start shift'}</button>${save.lvl>0&&save.lvl<CALLS.length?`<button class="alt" data-act="cont">Continue: call ${save.lvl+1} of ${CALLS.length}</button>`:''}
  ${save.best?`<p class="mut">Best shift: ${save.best} points</p>`:''}<a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act(save.lvl>0&&save.lvl<CALLS.length?'cont':'new'))}
@@ -963,7 +963,7 @@ function showIntro(){game.state='intro';hudShow(false);const c=CALLS[game.lvl],D
 function showResult(){const c=CALLS[game.lvl];const frac=game.tl/game.lim;const stars=1+(frac>.2?1:0)+(game.health>70?1:0);
  const pts=Math.round(600+game.tl*25+game.health*6);save.pts+=pts;save.total+=pts;save.lvl=game.lvl+1;persist();
  const last=game.lvl===CALLS.length-1;
- show(`<h2>${c.name} is safe!</h2><p class="mut">Delivered to Sanjeevani Hospital</p><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>
+ show(`<h2>${c.name} is safe!</h2><p class="mut">Delivered to Rangvela Hospital</p><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>
  <div class="row"><div><b>${Math.floor(game.tl)} sec</b><span>time to spare</span></div><div><b>${Math.round(game.health)}%</b><span>patient comfort</span></div><div><b>+${pts}</b><span>seva points</span></div></div>
  ${last?'':`<button class="alt" data-act="shop">Upgrades (${save.pts} pts)</button>`}<button data-act="${last?'done':'next'}" data-go>${last?'Finish shift':'Next call'}</button><a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act(last?'done':'next'))}
 function showLose(){sfx('soft');game.state='lost';hudShow(false);const c=CALLS[game.lvl];
@@ -971,7 +971,7 @@ function showLose(){sfx('soft');game.state='lost';hudShow(false);const c=CALLS[g
 function showShop(){game.state='shop';
  show(`<h2>Ambulance upgrades</h2><p class="mut">Spend the seva points you earn from saves.</p><div class="big" style="font-size:30px">${save.pts} pts</div><div class="shop">${UPG.map(u=>`<div class="it"><div><b>${u.name}</b><small>${u.desc}</small></div>${save.up[u.id]?'<span class="tag">Owned</span>':`<button data-act="buy" data-v="${u.id}" ${save.pts<u.cost?'disabled':''}>${u.cost}</button>`}</div>`).join('')}</div><button data-act="next" data-go>Next call</button>`,()=>act('next'))}
 function showDone(){game.state='done';hudShow(false);save.best=Math.max(save.best,save.total);const tot=save.total;save.lvl=0;persist();sfx('win');
- show(`${LOGO}<h2>Shift complete!</h2><p>Every patient got to Sanjeevani Hospital. The city thanks its Siren Saathi.</p><div class="big">${tot} pts</div><p class="mut">Best shift: ${save.best}</p><button data-act="new" data-go>Play another shift</button><a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act('new'))}
+ show(`${LOGO}<h2>Shift complete!</h2><p>Every patient got to Rangvela Hospital. The city thanks its Siren Saathi.</p><div class="big">${tot} pts</div><p class="mut">Best shift: ${save.best}</p><button data-act="new" data-go>Play another shift</button><a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act('new'))}
 function showPause(){game.state='pause';show(`<h2>Paused</h2><p class="mut">Sound is ${muted?'off':'on'} · Graphics ${quality?'high':'fast'}</p><button class="alt" data-act="mute">${muted?'Sound on':'Sound off'}</button><button class="alt" data-act="qual">${quality?'Faster graphics':'Prettier graphics'}</button><button class="alt" data-act="quit">Main menu</button><button data-act="resume" data-go>Resume</button>`,()=>act('resume'))}
 function act(a,v){
  if(a==='new'){save.lvl=0;save.pts=0;save.total=0;save.up={};save.veh='van';persist();startLevel(0)}
@@ -995,7 +995,7 @@ function updHud(){
  const m=Math.max(0,Math.ceil(game.tl));setTxt('tnum',String(m));
  const frac=clamp(game.tl/game.lim,0,1);$('arc').setAttribute('stroke-dashoffset',String(326.7*(1-frac)));$('arc').style.stroke=frac<.22?'#e8227a':'#ffb21e';$('dial').classList.toggle('low',game.tl<10);
  const tg=target();const d=Math.round(Math.hypot(tg[0]-amb.x,tg[1]-amb.z));
- setTxt('obj',game.picked?`Drive to Sanjeevani Hospital · ${d} m`:`Pick up on ${game.spot.road} · ${d} m`);
+ setTxt('obj',game.picked?`Drive to Rangvela Hospital · ${d} m`:`Pick up on ${game.spot.road} · ${d} m`);
  const hb=$('hbar').firstChild;hb.style.width=game.health+'%';hb.style.background=game.health>60?'#4fd67a':game.health>30?'#ffb21e':'#e8227a';
  $('hwrap').style.opacity=game.picked?1:.45;
  setTxt('pts',String(save.pts));setTxt('kmh',String(Math.round(amb.speed*3.6)));
