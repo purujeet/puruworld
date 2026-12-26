@@ -112,7 +112,7 @@ button[disabled]{opacity:.45;cursor:default}
   <div id="hwrap"><span>Health</span><div id="hbar"><i></i></div></div>
   <div id="obj">Pick up the patient</div>
  </div>
- <div id="dial"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div id="tnum">45</div><div id="tlab">min left</div></div>
+ <div id="dial"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div id="tnum">45</div><div id="tlab">sec left</div></div>
  <div id="rt" class="pan"><div id="pts">0</div><div class="sm">seva points</div><div id="sir" class="pill on">Siren on</div><div id="lim">40</div></div>
 </div>
 <div id="spd" hidden><b id="kmh">0</b><span>km/h</span></div>
@@ -775,16 +775,18 @@ function physics(dt){
  const turbo=save.up.turbo?1.15:1,brk=save.up.brakes?1.4:1;
  let MAX=(bike?27:25)*turbo;if(grass)MAX*=.55;
  const acc=(bike?10.5:8.5)*(save.up.turbo?1.2:1);
- if(up)vf+=acc*dt*Math.max(0,1-vf/MAX);
- if(dn){if(vf>.5)vf-=20*brk*dt;else vf=Math.max(-6,vf-7*dt)}
+ // throttle and brake build up over a moment instead of snapping on, so keys feel smooth
+ amb.th=(amb.th||0)+((up?1:0)-(amb.th||0))*Math.min(1,dt*(up?3.2:7));amb.bk=(amb.bk||0)+((dn?1:0)-(amb.bk||0))*Math.min(1,dt*(dn?4:9));
+ if(amb.th>.01)vf+=acc*amb.th*dt*Math.max(0,1-vf/MAX);
+ if(amb.bk>.01){if(vf>.5)vf-=20*brk*amb.bk*dt;else if(dn)vf=Math.max(-6,vf-7*amb.bk*dt)}
  if(!up&&!dn)vf*=1-Math.min(1,.35*dt);
  if(vf>MAX)vf-=(vf-MAX)*Math.min(1,2*dt);
  if(inP){vf*=1-Math.min(1,1.6*dt);if(Math.abs(vf)>6&&Math.random()<.6)for(let i=0;i<3;i++)spawnP(amb.x+rr(-1,1),.3,amb.z+rr(-1,1),rr(-2,2),rr(2,4),rr(-2,2),'#d7e6f2',rr(.35,.6),.7);if(game.splash<=0&&Math.abs(vf)>6){sfx('splash',.4);game.splash=1.2}}
  const wetF=SKY[game.sky].rain?.7:1;
  const grip=(hb?1.6:grass?5:10)*wetF*(save.up.brakes?1.15:1)*(bike?1.2:1);
  vr*=Math.exp(-grip*dt);
- amb.st+=(steerIn-amb.st)*Math.min(1,dt*(steerIn?6:9));
- const sp=Math.abs(vf);const turn=(bike?2.7:2.25)*(hb?1.35:1)*(1-.35*Math.min(1,sp/25));
+ amb.st+=(steerIn-amb.st)*Math.min(1,dt*(steerIn?(steerIn*amb.st<0?8:4):7));
+ const sp=Math.abs(vf);const turn=(bike?2.6:2.1)*(hb?1.35:1)*(1-.45*Math.min(1,sp/25));
  amb.a+=amb.st*turn*clamp(vf/5,-1,1)*dt;
  if(hb)vf*=1-Math.min(1,.5*dt);
  const ovx=amb.vx,ovz=amb.vz;
@@ -844,17 +846,20 @@ function updAudio(){if(!AC)return;const t=AC.currentTime;const on=(game.state===
 const game={state:'load',lvl:0,siren:true,sky:'day',tl:0,lim:45,picked:false,health:100,spot:null,hold:0,crashes:0,cool:{},jerk:0,lastVf:0,hornT:0,splash:0,cam:'chase',shake:0,toastT:0,cutT:0,route:[],routeT:0,lastBox:null,limT:0,sideT:0,tickM:0,earned:0,timeUsed:0};
 function shake(v){game.shake=Math.max(game.shake,v)}
 function toast(t,col){const el=$('toast');el.textContent=t;el.style.color=col||'#fff';el.classList.add('show');game.toastT=1.6}
-function penalty(msg,mins,key){const now=performance.now();if(game.cool[key]&&now-game.cool[key]<2200)return;game.cool[key]=now;game.tl=Math.max(0,game.tl-mins);game.crashes++;toast(`${msg}  −${mins} min`,'#ffd36a')}
+function penalty(msg,secs,key){secs=secs*2;const now=performance.now();if(game.cool[key]&&now-game.cool[key]<2200)return;game.cool[key]=now;game.tl=Math.max(0,game.tl-secs);game.crashes++;toast(`${msg}  −${secs} sec`,'#ffd36a')}
 function hurt(v){if(!game.picked)return;game.health=Math.max(3,game.health-v*COND[CALLS[game.lvl].cond].gentle)}
 
 function pickSpot(call){const target=call.lim/GMPS*call.pace;const H=world.hosp;let best=null,bs=1e9;
  for(const s of world.pickSpots){const dh=Math.abs(s.x-H.x)+Math.abs(s.z-H.z);if(dh<220)continue;const d=dh*2;const sc=Math.abs(d-target)+Math.random()*120;if(sc<bs){bs=sc;best=s}}return best}
+// Time for one leg of a call, in seconds: the GPS route length at an easy average speed, plus a cushion.
+function routeLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return L}
+function legTime(tx,tz){const v=8.5+game.lvl*.25;return Math.max(25,Math.ceil(routeLen(route(tx,tz))/v+14))}
 function startLevel(n){
  game.lvl=n;const call=CALLS[n];game.sky=call.sky;
  buildWorld(call.d,call.sky);applySky(call.sky);
  setVehicle(save.veh);
- amb.x=world.hosp.x;amb.z=world.hosp.z;amb.a=world.hosp.a;amb.vx=amb.vz=0;amb.st=0;
- game.spot=pickSpot(call);game.picked=false;game.health=100;game.tl=call.lim;game.lim=call.lim;game.hold=0;game.crashes=0;game.siren=true;game.cool={};game.lastBox=null;game.earned=0;
+ amb.x=world.hosp.x;amb.z=world.hosp.z;amb.a=world.hosp.a;amb.vx=amb.vz=0;amb.st=0;amb.th=0;amb.bk=0;
+ game.spot=pickSpot(call);game.picked=false;game.health=100;game.lim=legTime(game.spot.x,game.spot.z);game.tl=game.lim;game.tickM=null;game.hold=0;game.crashes=0;game.siren=true;game.cool={};game.lastBox=null;game.earned=0;
  makePatient(call,game.spot);
  camera.position.set(amb.x-Math.cos(amb.a)*10,6,amb.z-Math.sin(amb.a)*10);
  $('lim').textContent=world.d.limit;
@@ -951,15 +956,15 @@ function showTitle(){game.state='title';hudShow(false);
 function showIntro(){game.state='intro';hudShow(false);const c=CALLS[game.lvl],D=world.d,cd=COND[c.cond];
  show(`<p class="mut">Call ${game.lvl+1} of ${CALLS.length}</p><h2>${D.name}</h2><p class="hi" style="margin:0">${D.hi}</p><p class="mut">${D.blurb}</p><span class="tag">${SKYLBL[c.sky]}</span><span class="tag">Limit ${D.limit} km/h</span>
  <div class="pat"><div class="ic">${condIcon(c.cond,'#3a2300')}</div><div><b>${c.name}, ${c.age}</b><br><span style="color:var(--gold)">${cd.label}</span> · waiting on ${game.spot.road}<br><span class="mut">${cd.tip}</span></div></div>
- <p>Reach them and bring them to hospital within</p><div class="big">${c.lim} min</div>
+ <p>Reach ${c.name.split(' ')[0]} within</p><div class="big">${Math.ceil(game.lim)} seconds</div><p class="mut">The clock resets for the drive to hospital once they are on board.</p>
  <p class="mut">Siren on means right of way. Siren off means normal rules: stop at red, keep left, stay under the limit.</p>
  ${save.up.bike?`<div><button class="alt" data-act="veh" data-v="van">${save.veh==='van'?'✓ ':''}Van</button><button class="alt" data-act="veh" data-v="bike">${save.veh==='bike'?'✓ ':''}Bike</button></div>`:''}
  <button data-act="go" data-go>Chalo! Roll out</button>`,()=>act('go'))}
-function showResult(){const c=CALLS[game.lvl];const frac=game.tl/c.lim;const stars=1+(frac>.2?1:0)+(game.health>70?1:0);
+function showResult(){const c=CALLS[game.lvl];const frac=game.tl/game.lim;const stars=1+(frac>.2?1:0)+(game.health>70?1:0);
  const pts=Math.round(600+game.tl*25+game.health*6);save.pts+=pts;save.total+=pts;save.lvl=game.lvl+1;persist();
  const last=game.lvl===CALLS.length-1;
  show(`<h2>${c.name} is safe!</h2><p class="mut">Delivered to Sanjeevani Hospital</p><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>
- <div class="row"><div><b>${Math.floor(game.tl)} min</b><span>time to spare</span></div><div><b>${Math.round(game.health)}%</b><span>patient comfort</span></div><div><b>+${pts}</b><span>seva points</span></div></div>
+ <div class="row"><div><b>${Math.floor(game.tl)} sec</b><span>time to spare</span></div><div><b>${Math.round(game.health)}%</b><span>patient comfort</span></div><div><b>+${pts}</b><span>seva points</span></div></div>
  ${last?'':`<button class="alt" data-act="shop">Upgrades (${save.pts} pts)</button>`}<button data-act="${last?'done':'next'}" data-go>${last?'Finish shift':'Next call'}</button><a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act(last?'done':'next'))}
 function showLose(){sfx('soft');game.state='lost';hudShow(false);const c=CALLS[game.lvl];
  show(`<h2>A little late this time</h2><p>${c.name} got to the doctor with another crew and is doing fine. Let's try that call again!</p><p class="mut">Tip: keep the siren on, follow the yellow GPS line, and try the drift (Shift) on tight corners.</p><button data-act="retry" data-go>Try again</button><a class="credit" href="https://puruworld.com" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>`,()=>act('retry'))}
@@ -1021,7 +1026,7 @@ function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/
   if(game.state==='play')playLogic(dt);
   if(game.state==='cut'){game.cutT+=dt;const po=patientObj;if(po){animWalk(po.fam.p||po.fam,clock*6,.0);po.fam.rA.rotation.x=0;po.fam.rA.rotation.z=Math.PI*.85+Math.sin(clock*10)*.3;
     if(game.cutT>2.6){const t=Math.min(1,(game.cutT-2.6)/1);const bx=amb.x-Math.cos(amb.a)*3,bz=amb.z-Math.sin(amb.a)*3;po.p.g.position.set(lerp(0,0,t),0,0);po.grp.position.set(lerp(po.spot.px,bx,t),.2,lerp(po.spot.pz,bz,t));po.p.g.scale.setScalar(1-t*.6)}
-    if(game.cutT>3.6){po.grp.visible=false;game.state='play';hide();hudShow(true);game.picked=true;camInit=false;sfx('chime');toast('Patient on board! Go go go','#2bd4c0')}}}
+    if(game.cutT>3.6){po.grp.visible=false;game.state='play';hide();hudShow(true);game.picked=true;camInit=false;sfx('chime');const lt=legTime(world.hosp.x,world.hosp.z);game.lim=lt+Math.min(10,Math.max(0,Math.floor(game.tl)));game.tl=game.lim;game.tickM=null;game.routeT=0;toast(`Patient on board! ${Math.ceil(game.tl)} sec to hospital`,'#2bd4c0')}}}
   if(game.state==='deliver'){game.cutT+=dt;if(game.cutT>2.4&&!game.resShown){game.resShown=true;game.state='result';showResult()}}
   updParts(dt);
  }
@@ -1095,9 +1100,15 @@ touch.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.k,t=b.dataset.t;
  const up=()=>{b.classList.remove('on');if(k)keys[k]=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)});
 
 // ---------- full screen
-function toggleFS(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(!r){toast('Full screen is not available here');return}const p=r.call(el);if(p&&p.catch)p.catch(()=>toast('Open the game in its own tab for full screen'))}}catch(e){toast('Open the game in its own tab for full screen')}}
+// Full screen also counts when the page around the game (puruworld.com's play page) is in full screen.
+const FS_ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+function fsDocs(){const ds=[document];try{if(window.parent!==window&&window.parent.document)ds.push(window.parent.document)}catch(e){}return ds}
+function fsActive(){return fsDocs().some(d=>d.fullscreenElement||d.webkitFullscreenElement)}
+function fsPaint(){const on=fsActive(),b=$('fs');b.querySelector('svg').innerHTML=on?FS_OFF:FS_ON;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (F or Esc)':'Full screen (F)'}
+function toggleFS(){const d=document,el=d.documentElement;try{if(fsActive()){for(const x of fsDocs()){if(x.fullscreenElement||x.webkitFullscreenElement){(x.exitFullscreen||x.webkitExitFullscreen).call(x);break}}}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(!r){toast('Full screen is not available here');return}const p=r.call(el);if(p&&p.catch)p.catch(()=>toast('Open the game in its own tab for full screen'))}}catch(e){toast('Open the game in its own tab for full screen')}}
 $('fs').addEventListener('click',e=>{e.stopPropagation();toggleFS()});
 addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat)toggleFS()});
+for(const d of fsDocs()){d.addEventListener('fullscreenchange',fsPaint);d.addEventListener('webkitfullscreenchange',fsPaint)}
 document.addEventListener('fullscreenchange',()=>setTimeout(resize,60));
 // ---------- boot
 window.__siren={game,amb,cars,world,act};

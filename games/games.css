@@ -62,3 +62,6 @@
   min-height: 0; border-radius: 0; border: 0;
 }
 html.games-no-scroll, html.games-no-scroll body { overflow: hidden; }
+.games-btn[hidden], .games-fs-corner[hidden] { display: none; }
+/* The site's chat bubble would cover the game's own buttons while playing */
+.games-playing #ai-chat-widget { display: none !important; }
