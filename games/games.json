@@ -1,0 +1,25 @@
+[
+  {
+    "id": "last-parcel",
+    "title": "Last Parcel",
+    "description": "Fly a courier ship through four sectors of asteroids, mines, hunter drones and ion storms while your talking cargo AI tells its story. Three endings.",
+    "tag": "Space Arcade",
+    "icon": "rocket_launch",
+    "status": "live",
+    "added": "2026-12-26",
+    "game": "last-parcel/game.html",
+    "trailer": "last-parcel/trailer.html",
+    "controls": "Arrow keys or WASD to fly and Space to continue. On a phone, drag to steer."
+  },
+  {
+    "id": "ambulance-rush",
+    "title": "Ambulance Rush",
+    "description": "Race an ambulance through busy Indian city streets to get patients to hospital in time.",
+    "tag": "Driving Game",
+    "icon": "local_hospital",
+    "status": "coming-soon",
+    "added": "",
+    "game": "",
+    "trailer": ""
+  }
+]
