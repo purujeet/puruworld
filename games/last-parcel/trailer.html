@@ -24,6 +24,7 @@ button:focus-visible,a.b:focus-visible{outline:2px solid var(--cy);outline-offse
 #bar{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#47f5b8,#5ef2ff);width:0;z-index:3}
 #ctl{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:4}
 #ctl button{min-height:44px;padding:8px 14px;font-size:14px;background:rgba(0,0,0,.4)}
+.pw-credit{font-size:14px!important;letter-spacing:.3px;color:#9aa8c7!important}.pw-credit a{color:#c4b5fd;font-weight:600;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -34,10 +35,12 @@ button:focus-visible,a.b:focus-visible{outline:2px solid var(--cy);outline-offse
   <h1>Last Parcel</h1>
   <p>The trailer runs about a minute, with sound.</p>
   <div class="row"><button class="pri" id="bPlay">Play trailer</button></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
 </div>
 <div class="ov" id="end" hidden>
   <h1>Last Parcel</h1>
   <div class="row"><button class="pri" id="bReplay">Watch again</button><a class="b" href="../play.html?id=last-parcel" target="_top">Play the game</a></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
 </div>
 <script>
 {
@@ -247,5 +250,6 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&playing&&!ended){e.preventDe
 resize();requestAnimationFrame(frame);
 }
 </script>
+<script src="../puruworld-badge.js" defer></script>
 </body>
 </html>
