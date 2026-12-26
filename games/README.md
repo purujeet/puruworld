@@ -29,6 +29,6 @@ The page at https://puruworld.com/games/ lists every game in `games.json` and pl
 }
 ```
 
-`icon` is any [Material Icons](https://fonts.google.com/icons) name. Use `"status": "coming-soon"` to show a card without a Play button. Newest live games show first.
+`icon` is any [Material Icons](https://fonts.google.com/icons) name. Use `"status": "coming-soon"` to show a card without a Play button. If the game has its own full screen button and F key, set `"ownFullscreen": true` so the play page leaves those to the game. Newest live games show first.
 
 Nothing outside the `games/` folder needs to change, and `generator.py` doesn't touch this folder.
