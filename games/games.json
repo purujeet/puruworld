@@ -9,17 +9,20 @@
     "added": "2026-12-26",
     "game": "last-parcel/game.html",
     "trailer": "last-parcel/trailer.html",
-    "controls": "Arrow keys or WASD to fly and Space to continue. On a phone, drag to steer."
+    "controls": "Arrow keys or WASD to fly and Space to continue. On a phone, drag to steer.",
+    "ownFullscreen": false
   },
   {
-    "id": "ambulance-rush",
-    "title": "Ambulance Rush",
-    "description": "Race an ambulance through busy Indian city streets to get patients to hospital in time.",
-    "tag": "Driving Game",
+    "id": "siren-saathi",
+    "title": "Siren Saathi",
+    "description": "Drive an ambulance through three made-up Indian city districts, sound the siren so traffic pulls over, and get patients to hospital in time. Monsoon and night runs, plus upgrades.",
+    "tag": "3D Driving Game",
     "icon": "local_hospital",
-    "status": "coming-soon",
-    "added": "",
-    "game": "",
-    "trailer": ""
+    "status": "live",
+    "added": "2026-12-26",
+    "game": "siren-saathi/game.html",
+    "trailer": "",
+    "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera.",
+    "ownFullscreen": true
   }
 ]

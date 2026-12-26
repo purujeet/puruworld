@@ -82,6 +82,8 @@
       descEl.textContent = g.description || '';
       ctrlEl.textContent = view === 'game' && g.controls ? 'Controls: ' + g.controls : '';
       frame.title = g.title;
+      ownFs = !!g.ownFullscreen && view === 'game';
+      if (ownFs) corner.hidden = true;
       frame.src = view === 'trailer' ? g.trailer : g.game;
       if (g.trailer) {
         toggle.hidden = false;
@@ -97,7 +99,7 @@
         // Every game shows "Built by puruworld.com". If a game file forgot the badge script, add it here.
         try {
           var d = frame.contentDocument;
-          if (d && d.body && !d.querySelector('.pw-badge') && !d.querySelector('script[src*="puruworld-badge.js"]')) {
+          if (d && d.body && !d.querySelector('.pw-badge, a[href^="https://puruworld.com"]') && !d.querySelector('script[src*="puruworld-badge.js"]')) {
             var sc = d.createElement('script');
             sc.src = new URL('puruworld-badge.js', location.href).href;
             d.body.appendChild(sc);
@@ -109,6 +111,8 @@
     // Full screen: the real Fullscreen API where the browser has it, otherwise
     // (for example on iPhone) the game fills the whole window until you exit.
     var corner = document.getElementById('games-fs-corner');
+    // Games with their own full screen button and F key handle it themselves inside the frame.
+    var ownFs = false;
     function nativeEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
     function isFull() { return nativeEl() === wrap || wrap.classList.contains('is-max'); }
     function paint() {
@@ -156,6 +160,7 @@
     document.addEventListener('keydown', onKey);
     // Keys pressed while the game has focus happen inside its frame, so listen there too.
     frame.addEventListener('load', function () {
+      if (ownFs) return;
       try { frame.contentWindow.addEventListener('keydown', onKey); } catch (e) {}
     });
     paint();
