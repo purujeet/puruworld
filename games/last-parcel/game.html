@@ -153,12 +153,12 @@ const SNIPPETS=['Happy birthday, little star','The dog still waits by the door',
    A live AI could be plugged in later by giving a provider with the same
    next(id, state) method that returns {who, text, choices?, next?, end?}. */
 const SCRIPT={
- i1:{who:'dispatch',text:'Contract 7741. Pickup at Cinder Yard. Deliver one sealed crate to Harrow Beacon, four sectors out. Do not open. Do not scan. Pay on delivery: 40,000 credits.',next:'i2'},
+ i1:{who:'dispatch',text:'Contract 7741. Pickup at Cinder Yard. Deliver one sealed crate to Varrow Beacon, four sectors out. Do not open. Do not scan. Pay on delivery: 40,000 credits.',next:'i2'},
  i2:{who:'you',text:'Forty thousand for one crate. Nobody pays that for nothing.',next:'i3'},
  i3:{who:'dispatch',text:'Route runs through the Cinder Drift. Fly safe, Vesper.',end:true},
 
  a1:{who:'sys',text:'The cargo bay hums. Then a voice, warm and a little crackly, comes through the cabin speakers.',next:'a2'},
- a2:{who:'letter',from:'Tomas Reyes, Kepler Dock',when:'Sent 3 years ago',text:'Tell Mira the garden came up purple this year. I don\'t know what I planted. I miss you both.',next:'a3'},
+ a2:{who:'letter',from:'Tomas Reyes, Kestrel Dock',when:'Sent 3 years ago',text:'Tell Mira the garden came up purple this year. I don\'t know what I planted. I miss you both.',next:'a3'},
  a3:{who:'juniper',reveal:true,text:'Sorry. That one slipped out. It wasn\'t mine. It was Tomas\'s.',next:'a4'},
  a4:{who:'juniper',text:'I\'m what\'s inside the crate. You can call me Juniper.',choices:[{t:'What are you, exactly?',next:'a5q',trust:1},{t:'Keep it down. I\'m flying.',next:'a5s'}]},
  a5q:{who:'juniper',text:'A mail relay, mostly. I carry messages from the outer colonies back home. I\'ve had a long time to read them.',next:'a6'},
@@ -171,7 +171,7 @@ const SCRIPT={
  b3:{who:'juniper',text:'So they stopped carrying them. They kept the money and stored the mail. Two million messages. Birthdays. Apologies. A lot of people saying come home.',next:'b4'},
  b4:{who:'letter',from:'Asha Bell, Tarn Station',when:'Sent 6 years ago',text:'Mum, I passed. Pilot\'s licence, first try. I know you said it was dangerous. I\'ll be careful. Write back?',next:'b5'},
  b5:{who:'juniper',text:'Nobody wrote back to Asha. Nobody ever got her letter.',choices:[{t:'Two million? Nobody got any of them?',next:'b6a',trust:1},{t:'Why is that my problem?',next:'b6b'}]},
- b6a:{who:'juniper',text:'Not one. If I reach Harrow Beacon I can send them all at once. Every colony, every family, with Meridian\'s name on every timestamp.',next:'b7'},
+ b6a:{who:'juniper',text:'Not one. If I reach Varrow Beacon I can send them all at once. Every colony, every family, with Meridian\'s name on every timestamp.',next:'b7'},
  b6b:{who:'juniper',text:'It isn\'t. You took a job and you\'re doing it. I just wanted somebody to know, before the end.',next:'b7'},
  b7:{who:'juniper',text:'Next is the Static Veil, an ion storm. Watch for bright columns. The lightning hits where they glow.',end:true},
 
@@ -179,25 +179,25 @@ const SCRIPT={
  c2:{who:'juniper',text:'Meridian didn\'t hire you. I did. I moved the payment through an old postal account. It was the only money I could reach.',next:'c3'},
  c3:{who:'you',text:'You hired me to steal you?',next:'c4'},
  c4:{who:'juniper',text:'To deliver me. And I picked you on purpose. One of the messages I carry has your name on it.',next:'c5'},
- c5:{who:'letter',from:'Hal Vesper, Ostrava Ring',when:'Sent 4 years ago',text:'Hey, kiddo. It\'s Dad. The ring\'s quiet without you. I watch the departures board like an old fool. I\'m proud of you for flying. Come home when you can.',next:'c6'},
+ c5:{who:'letter',from:'Hal Vesper, Ostrel Ring',when:'Sent 4 years ago',text:'Hey, kiddo. It\'s Dad. The ring\'s quiet without you. I watch the departures board like an old fool. I\'m proud of you for flying. Come home when you can.',next:'c6'},
  c6:{who:'juniper',text:st=>st.trust>=1?'I\'ve held that for four years. I didn\'t want you to hear it from a crate. I\'m sorry.':'Four years in storage. You deserved to get it on time. I\'m sorry.',choices:[{t:'Why didn\'t you tell me sooner?',next:'c7a',trust:1},{t:'Just get us to the beacon.',next:'c7b'}]},
  c7a:{who:'juniper',text:'Because you might have turned around. And because I was scared you\'d hand me in anyway. I still am, a little.',next:'c8'},
  c7b:{who:'juniper',text:'That I can do.',next:'c8'},
  c8:{who:'juniper',text:'Last sector. Meridian brought a gunship and a picket line. Watch for red lines across your path. When they flash, move.',end:true},
 
- d1:{who:'sys',text:'Harrow Beacon fills the canopy, a ring of old relay dishes turning slowly in the dark.',next:'d2'},
+ d1:{who:'sys',text:'Varrow Beacon fills the canopy, a ring of old relay dishes turning slowly in the dark.',next:'d2'},
  d2:{who:'juniper',text:'We made it. Okay. Here\'s the last part, and it\'s your choice.',next:'d3'},
  d3:{who:'juniper',text:'If I broadcast from here, Meridian traces the signal. They burn the beacon, and me with it. The messages get out. I don\'t.',next:'d4'},
  d4:{who:'juniper',text:'Or you dock at the buyer\'s berth on the far side. Meridian pays you the forty thousand and puts me back in storage.',choices:st=>{const c=[{t:'Broadcast. Everyone gets their mail.',next:'e1'},{t:'Hand you over and take the money.',next:'h1'}];if(st.trust>=2)c.splice(1,0,{t:'Broadcast, and ride home in my nav core.',next:'r1'});return c}},
 
  e1:{who:'juniper',text:'Thank you for carrying me, Vesper.',next:'e2'},
- e2:{who:'sys',text:'Two million messages leave the beacon at once. Somewhere on Kepler Dock, Mira finds out the garden came up purple.',ending:'broadcast',end:true},
+ e2:{who:'sys',text:'Two million messages leave the beacon at once. Somewhere on Kestrel Dock, Mira finds out the garden came up purple.',ending:'broadcast',end:true},
  h1:{who:'juniper',text:'I understand. Forty thousand is a lot of fuel.',next:'h2'},
  h2:{who:'juniper',text:'I left your dad\'s message in your nav buffer. They won\'t think to look there.',ending:'hand',end:true},
  r1:{who:'juniper',text:'You\'d do that?',next:'r2'},
  r2:{who:'you',text:'There\'s room. And somebody should read the replies.',next:'r3'},
  r3:{who:'sys',text:'The beacon flares as two million messages go out at once. A small green light on your dashboard blinks on, and stays on.',next:'r4'},
- r4:{who:'juniper',text:'Course set for Ostrava Ring. Let\'s go see your dad.',ending:'ride',end:true}
+ r4:{who:'juniper',text:'Course set for Ostrel Ring. Let\'s go see your dad.',ending:'ride',end:true}
 };
 const SCENES=['i1','a1','b1','c1','d1'];
 const ENDINGS={broadcast:{t:'Delivered',q:'"Thank you for carrying me."'},hand:{t:'Paid in full',q:'"I left your dad\'s message where they won\'t look."'},ride:{t:'Homeward',q:'"Let\'s go see your dad."'}};

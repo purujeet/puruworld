@@ -21,7 +21,7 @@
     "status": "live",
     "added": "2026-12-26",
     "game": "siren-saathi/game.html",
-    "trailer": "",
+    "trailer": "siren-saathi/trailer.html",
     "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera.",
     "ownFullscreen": true
   }

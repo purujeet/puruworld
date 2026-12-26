@@ -94,7 +94,10 @@
           location.href = 'play.html?id=' + encodeURIComponent(g.id) + (view === 'trailer' ? '' : '&view=trailer');
         };
       }
+      document.body.classList.add('games-playing');
       frame.addEventListener('load', function () {
+        // On a phone the game sits below the page title, so bring it into view.
+        if (window.innerWidth < 760) { try { wrap.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
         try { frame.focus(); } catch (e) {}
         // Every game shows "Built by puruworld.com". If a game file forgot the badge script, add it here.
         try {
@@ -114,7 +117,8 @@
     // Games with their own full screen button and F key handle it themselves inside the frame.
     var ownFs = false;
     function nativeEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
-    function isFull() { return nativeEl() === wrap || wrap.classList.contains('is-max'); }
+    // The game itself can also put its own frame in full screen (Siren Saathi's own button does).
+    function isFull() { var n = nativeEl(); return n === wrap || n === frame || wrap.classList.contains('is-max'); }
     function paint() {
       var on = isFull();
       fsBtn.innerHTML = '<span class="material-icons" style="font-size: 1rem; margin: 0;">' + (on ? 'fullscreen_exit' : 'fullscreen') + '</span> ' + (on ? 'Exit full screen' : 'Full screen');
@@ -144,9 +148,9 @@
       wrap.classList.remove('is-max');
       paint();
     }
-    function toggle() { if (isFull()) exit(); else enter(); }
-    fsBtn.addEventListener('click', toggle);
-    corner.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    function toggleFs() { if (isFull()) exit(); else enter(); }
+    fsBtn.addEventListener('click', toggleFs);
+    corner.addEventListener('click', function (e) { e.stopPropagation(); toggleFs(); });
     document.addEventListener('fullscreenchange', paint);
     document.addEventListener('webkitfullscreenchange', paint);
     function onKey(e) {
@@ -154,10 +158,29 @@
       else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var t = e.target && e.target.tagName;
         if (t === 'INPUT' || t === 'TEXTAREA') return;
-        toggle();
+        toggleFs();
       }
     }
     document.addEventListener('keydown', onKey);
+    // If the page has focus instead of the game, arrow keys would scroll the page.
+    // Send game keys on to the game and give it focus, so arrows and WASD always drive.
+    var GAME_CODES = /^(Arrow(Up|Down|Left|Right)|Key[WASDHCPM]|Space|Shift(Left|Right)|Enter)$/;
+    function forward(e) {
+      if (!GAME_CODES.test(e.code) || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target && e.target.tagName;
+      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || t === 'BUTTON' || t === 'A') {
+        if (e.code === 'Space' || e.code === 'Enter') return;
+      }
+      var w; try { w = frame.contentWindow; if (!w || !w.document) return; } catch (err) { return; }
+      e.preventDefault();
+      try {
+        var ev = new w.KeyboardEvent(e.type, { key: e.key, code: e.code, repeat: e.repeat, shiftKey: e.shiftKey, bubbles: true, cancelable: true });
+        (w.document.activeElement || w.document.body || w.document).dispatchEvent(ev);
+      } catch (err) {}
+      if (e.type === 'keydown') { try { frame.focus(); } catch (err) {} }
+    }
+    document.addEventListener('keydown', forward);
+    document.addEventListener('keyup', forward);
     // Keys pressed while the game has focus happen inside its frame, so listen there too.
     frame.addEventListener('load', function () {
       if (ownFs) return;
