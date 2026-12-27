@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hawa Heights</title>
+<meta name="description" content="Hawa Heights is an original kite-flying climb. Ride warm wind streams up from the pink rooftops, catch marigold petals and golden wish tags, dodge branches, washing lines and friendly flocks of birds, and reach the Moon Gate before the sun sets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff7ea;--mut:#d6c9e8;--gold:#ffc43d;--pink:#ff5d8f;--teal:#3fd6c4;--pan:rgba(32,18,58,.82);--line:rgba(255,196,61,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1a1033;color:var(--ink);font:16px/1.45 'Baloo 2',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:6;background:radial-gradient(ellipse at center,rgba(26,16,51,.25),rgba(14,8,30,.78))}
+.ov[hidden]{display:none}
+.card{width:min(560px,100%);text-align:center;padding:26px 24px 20px;border-radius:22px;background:var(--pan);border:2px solid var(--line);box-shadow:0 12px 50px rgba(0,0,0,.4)}
+h1{font:800 clamp(42px,8vw,76px)/1 'Baloo 2',sans-serif;margin:4px 0 6px;background:linear-gradient(180deg,#fff7ea 10%,#ffd36b 55%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,180,60,.35))}
+h2{font:800 34px/1.1 'Baloo 2',sans-serif;margin:0 0 6px;color:var(--gold)}
+.card p{margin:6px auto;max-width:30em}
+.mut{color:var(--mut)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:14px 0 4px;font-size:15px;color:var(--mut)}
+kbd{font:700 14px 'Baloo 2',sans-serif;color:var(--gold);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:0 6px;margin-right:4px}
+button{font:800 19px 'Baloo 2',system-ui,sans-serif;padding:8px 26px;min-height:50px;border-radius:16px;border:0;background:var(--gold);color:#3a2300;cursor:pointer;margin:12px 4px 0;box-shadow:0 4px 0 #b97a00}
+button.alt{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;border:2px solid rgba(255,255,255,.2)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.credit{display:block;margin-top:14px;font-size:14px;color:var(--mut);text-decoration:none}.credit b{color:var(--gold)}.credit:hover b{text-decoration:underline}
+.stats{display:flex;justify-content:center;gap:12px;margin:12px 0 4px;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.06);border-radius:14px;padding:8px 14px;min-width:96px}
+.stats b{display:block;font-size:26px;color:var(--gold);line-height:1.1}.stats span{font-size:13px;color:var(--mut)}
+.stars{font-size:34px;color:var(--gold);letter-spacing:4px}.stars i{color:rgba(255,255,255,.2);font-style:normal}
+#hud{position:fixed;inset:10px 10px auto 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:3}
+#hud[hidden]{display:none}
+.pill{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:6px 14px;line-height:1.15}
+.pill b{font-size:26px;color:var(--gold)}.pill span{font-size:13px;color:var(--mut);display:block}
+#threads{font-size:20px;letter-spacing:2px;margin-top:2px}
+#timeP.low b{color:var(--pink);animation:beat .5s infinite alternate}
+@keyframes beat{to{transform:scale(1.12)}}
+#alt{position:fixed;left:12px;top:50%;transform:translateY(-50%);width:12px;height:42vh;border-radius:8px;background:rgba(255,255,255,.12);z-index:3;pointer-events:none}
+#alt[hidden]{display:none}
+#altFill{position:absolute;left:0;right:0;bottom:0;border-radius:8px;background:linear-gradient(0deg,#ff8a3d,#ffc43d,#9fe6ff);height:0}
+#altGate{position:absolute;left:-6px;top:-10px;font-size:16px}
+#fs{position:fixed;right:12px;bottom:12px;width:46px;height:46px;border-radius:14px;background:var(--pan);border:2px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;box-shadow:none;min-height:0;z-index:7}
+#fs svg{width:24px;height:24px}
+#pauseBtn{position:fixed;right:68px;bottom:12px;height:46px;min-height:0;margin:0;padding:0 14px;font-size:15px;border-radius:14px;background:var(--pan);border:2px solid var(--line);color:var(--ink);box-shadow:none;z-index:7}
+#pauseBtn[hidden]{display:none}
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);font-weight:800;font-size:20px;text-shadow:0 2px 6px rgba(0,0,0,.6);opacity:0;transition:opacity .25s;pointer-events:none;z-index:4;white-space:nowrap}
+#toast.show{opacity:1}
+#touch{position:fixed;inset:auto 0 0 0;height:150px;z-index:5;pointer-events:none}
+#touch[hidden]{display:none}
+.tb{position:absolute;bottom:22px;width:78px;height:78px;border-radius:50%;background:rgba(255,196,61,.16);border:2px solid var(--line);color:var(--ink);display:grid;place-items:center;font:800 18px 'Baloo 2',sans-serif;pointer-events:auto;touch-action:none}
+.tb.on{background:rgba(255,196,61,.4)}
+#touch .tb[data-k=left],#touch .tb[data-k=right]{bottom:50px}
+@media (pointer:coarse){#fs,#pauseBtn{bottom:auto;top:96px}#alt{top:56%}}
+@media (max-width:600px){.pill b{font-size:20px}.pill{padding:4px 10px}h2{font-size:28px}.card{padding:20px 16px 16px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Hawa Heights game"></canvas>
+<div id="hud" hidden>
+  <div class="pill"><b id="hgt">0</b><span>metres up</span><div id="threads" aria-label="Threads left">🪁🪁🪁</div></div>
+  <div class="pill" id="timeP" style="text-align:center"><b id="tnum">70</b><span>sec of sunlight</span></div>
+  <div class="pill" style="text-align:right"><b id="pet">0</b><span>petals</span></div>
+</div>
+<div id="alt" hidden><div id="altFill"></div><div id="altGate">🌙</div></div>
+<div id="toast"></div>
+<div id="touch" hidden>
+  <div class="tb" data-k="left" style="left:16px">◀</div>
+  <div class="tb" data-k="right" style="left:104px">▶</div>
+  <div class="tb" data-k="down" style="right:104px;width:66px;height:66px;bottom:28px">Dive</div>
+  <div class="tb" data-k="up" style="right:16px">Tug</div>
+</div>
+<button id="pauseBtn" hidden aria-label="Pause">Pause</button>
+<button id="fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('c'),cx=cv.getContext('2d');
+let W=1,H=1,DPR=1;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const GOAL=1200;          // metres to the Moon Gate
+const TIME=70;            // seconds of sunlight
+const PX=4;               // screen pixels per metre of height
+
+/* ---------- state ---------- */
+const keys={left:false,right:false,up:false,down:false};
+const G={state:'title',t:TIME,h:0,best:0,petals:0,tags:0,threads:3,k:null,objs:[],parts:[],spawnH:0,toastT:0,inv:0,shake:0,clock:0,reason:''};
+/*hook*/
+try{G.best=+localStorage.getItem('hawaheights.best')||0}catch(e){}
+
+function resetRun(){
+  G.t=TIME;G.h=0;G.petals=0;G.tags=0;G.threads=3;G.objs=[];G.parts=[];G.spawnH=60;G.inv=0;G.shake=0;G.reason='';
+  // kite: x in px across the screen, y = height in metres; tail is a chain of points
+  G.k={x:W/2,vx:0,y:6,vy:0,tilt:0,tension:1,tail:[]};
+  for(let i=0;i<10;i++)G.k.tail.push({x:W/2,y:0});
+}
+
+/* ---------- world spawning ---------- */
+// Everything sits at a height (metres) and an x (fraction of screen width), so the world scrolls as the kite climbs.
+function spawnUpTo(top){
+  while(G.spawnH<top){
+    const h=G.spawnH,d=clamp(h/GOAL,0,1);
+    const r=Math.random();
+    if(r<.34)G.objs.push({type:'petal',x:rand(.08,.92),h:h+rand(0,20),ph:rand(0,7)});
+    else if(r<.44)G.objs.push({type:'tag',x:rand(.12,.88),h:h+rand(0,20),ph:rand(0,7)});
+    else if(r<.62)G.objs.push({type:'stream',x:rand(.15,.85),h,len:rand(70,120),w:rand(.09,.14)});
+    else if(r<.70&&h>300)G.objs.push({type:'down',x:rand(.15,.85),h,len:rand(50,80),w:rand(.1,.16)});
+    else if(h<260)G.objs.push(Math.random()<.5?{type:'line',x:rand(.1,.6),w:rand(.25,.45),h}:{type:'branch',x:Math.random()<.5?0:1,w:rand(.22,.36),h});
+    else if(r<.86)G.objs.push({type:'flock',x:Math.random()<.5?-.1:1.1,dir:0,h,sp:rand(.06,.11)+d*.05,n:3+(Math.random()*3|0)});
+    else G.objs.push({type:'drift',x:rand(.1,.9),h,sp:rand(-.05,.05),col:['#5fd3ff','#9b7bff','#55e08a','#ff8ac8'][Math.random()*4|0],ph:rand(0,7)});
+    G.spawnH+=lerp(30,20,d);
+  }
+}
+
+/* ---------- audio ---------- */
+let AC=null,master=null,muted=false,windG=null,windF=null;
+function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination);
+ const len=AC.sampleRate*2,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;s.loop=true;windF=AC.createBiquadFilter();windF.type='bandpass';windF.frequency.value=500;windF.Q.value=.7;windG=AC.createGain();windG.gain.value=0;s.connect(windF);windF.connect(windG);windG.connect(master);s.start()}catch(e){AC=null}}
+function tone(f,d,type,v,at,to){if(!AC||muted)return;const n=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(master);o.start(n);o.stop(n+d+.05)}
+const sfx={petal(){tone(rand(880,1040),.18,'sine',.08)},tag(){tone(784,.4,'triangle',.08);tone(1175,.5,'triangle',.06,.08)},tangle(){tone(220,.35,'sawtooth',.06,0,110);tone(160,.4,'sine',.1)},gust(){tone(300,.6,'sine',.03,0,520)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.6,'triangle',.08,i*.12))},lose(){[392,330,262].forEach((f,i)=>tone(f,.5,'sine',.07,i*.16))},tick(){tone(1000,.05,'square',.03)},tug(){tone(420,.08,'triangle',.04,0,620)}};
+
+/* ---------- input ---------- */
+const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
+addEventListener('keydown',e=>{
+ if(KM[e.code]){keys[KM[e.code]]=true;e.preventDefault()}
+ if(e.repeat)return;
+ if(e.code==='Space'){e.preventDefault();if(G.state==='play')keys.up=true}
+ if(e.code==='KeyF')toggleFS();
+ else if(e.code==='KeyM'){muted=!muted;if(master)master.gain.value=muted?0:.5;toast(muted?'Sound off':'Sound on')}
+ else if(e.code==='KeyP'){if(G.state==='play')pause();else if(G.state==='pause')resume()}
+ else if(e.code==='Enter'&&G.primary){e.preventDefault();G.primary()}
+ audioInit();
+});
+addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=false;if(e.code==='Space')keys.up=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(G.state==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.state==='play')pause()});
+const isTouch=matchMedia('(pointer: coarse)').matches||'ontouchstart' in window;
+document.querySelectorAll('#touch .tb').forEach(b=>{const k=b.dataset.k;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();b.setPointerCapture&&b.setPointerCapture(e.pointerId);b.classList.add('on');keys[k]=true});
+ const up=()=>{b.classList.remove('on');keys[k]=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)});
+$('pauseBtn').addEventListener('click',()=>{if(G.state==='play')pause()});
+
+/* ---------- full screen (also counts when the page around the game is full screen) ---------- */
+const FS_ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+function fsDocs(){const ds=[document];try{if(window.parent!==window&&window.parent.document)ds.push(window.parent.document)}catch(e){}return ds}
+function fsActive(){return fsDocs().some(d=>d.fullscreenElement||d.webkitFullscreenElement)}
+function fsPaint(){const on=fsActive(),b=$('fs');b.querySelector('svg').innerHTML=on?FS_OFF:FS_ON;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (F or Esc)':'Full screen (F)';setTimeout(resize,60)}
+function toggleFS(){try{if(fsActive()){for(const d of fsDocs()){if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);break}}}else{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(!r){toast('Full screen is not available here');return}const p=r.call(el);if(p&&p.catch)p.catch(()=>toast('Open the game in its own tab for full screen'))}}catch(e){toast('Open the game in its own tab for full screen')}}
+$('fs').addEventListener('click',e=>{e.stopPropagation();toggleFS()});
+for(const d of fsDocs()){d.addEventListener('fullscreenchange',fsPaint);d.addEventListener('webkitfullscreenchange',fsPaint)}
+
+/* ---------- screens ---------- */
+const CREDIT='<a class="credit" href="https://puruworld.com/" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>';
+function show(html,primary){$('card').innerHTML=html;$('ov').hidden=false;G.primary=primary||null;$('card').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{audioInit();act(b.dataset.act)}));setTimeout(()=>{const p=$('card').querySelector('[data-go]');p&&p.focus()},30)}
+function hide(){$('ov').hidden=true;G.primary=null}
+function hudShow(on){$('hud').hidden=!on;$('alt').hidden=!on;$('pauseBtn').hidden=!on;$('touch').hidden=!(on&&isTouch)}
+function showTitle(){G.state='title';hudShow(false);
+ show(`<p class="mut" style="margin:0">A kite climb at golden hour</p><h1>Hawa Heights</h1>
+ <p>Fly your kite up from the pink rooftops to the Moon Gate before the sun sets. Ride the glowing wind streams, catch marigold petals and golden wish tags, and keep your string clear of branches, washing lines and passing birds.</p>
+ <div class="keys"><span><kbd>← →</kbd>or<kbd>A D</kbd> steer</span><span><kbd>↑</kbd><kbd>W</kbd> or <kbd>Space</kbd> tug up</span><span><kbd>↓</kbd><kbd>S</kbd> dive</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> sound</span><span><kbd>F</kbd> full screen</span></div>
+ <button data-act="start" data-go>Let's fly!</button>${G.best?`<p class="mut">Best climb: ${G.best} m</p>`:''}${CREDIT}`,()=>act('start'))}
+function showWin(){G.state='won';hudShow(false);sfx.win();const left=Math.ceil(G.t);const stars=1+(left>=15?1:0)+(G.threads===3?1:0);G.best=Math.max(G.best,GOAL);try{localStorage.setItem('hawaheights.best',G.best)}catch(e){}
+ show(`<h2>You reached the Moon Gate!</h2><p class="mut">Your kite is the highest in the evening sky.</p><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div>
+ <div class="stats"><div><b>${left} sec</b><span>sunlight left</span></div><div><b>${G.petals}</b><span>petals</span></div><div><b>${G.threads}/3</b><span>threads left</span></div></div>
+ <button data-act="start" data-go>Fly again</button><button class="alt" data-act="menu">Main menu</button>${CREDIT}`,()=>act('start'))}
+function showLose(){G.state='lost';hudShow(false);sfx.lose();const hgt=Math.floor(G.h);G.best=Math.max(G.best,hgt);try{localStorage.setItem('hawaheights.best',G.best)}catch(e){}
+ const why=G.reason==='time'?'The sun went down before the kite reached the Moon Gate.':'The string got tangled three times, so the kite floated gently down to the rooftops.';
+ show(`<h2>${G.reason==='time'?'The sun set first':'All tangled up'}</h2><p>${why}</p><div class="stats"><div><b>${hgt} m</b><span>highest climb</span></div><div><b>${G.petals}</b><span>petals</span></div></div>
+ <p class="mut">Tip: glowing blue streams lift you fast, and golden wish tags add 3 seconds of sunlight.</p><button data-act="start" data-go>Try again</button><button class="alt" data-act="menu">Main menu</button>${CREDIT}`,()=>act('start'))}
+function pause(){G.state='pause';for(const k in keys)keys[k]=false;show(`<h2>Paused</h2><p class="mut">Sound is ${muted?'off':'on'}</p><button class="alt" data-act="mute">${muted?'Sound on':'Sound off'}</button><button class="alt" data-act="menu">Main menu</button><button data-act="resume" data-go>Resume</button>`,()=>resume())}
+function resume(){hide();G.state='play'}
+function act(a){
+ if(a==='start'){resetRun();hide();G.state='play';hudShow(true);toast('Ride the blue wind streams!','#9fe6ff')}
+ else if(a==='menu')showTitle();
+ else if(a==='resume')resume();
+ else if(a==='mute'){muted=!muted;if(master)master.gain.value=muted?0:.5;pause()}}
+function toast(t,col){const el=$('toast');el.textContent=t;el.style.color=col||'#fff';el.classList.add('show');G.toastT=1.8}
+
+/* ---------- update ---------- */
+function update(dt){
+ const k=G.k;G.clock+=dt;
+ if(G.state==='play'){
+  G.t-=dt;
+  if(G.t<10&&Math.floor(G.t)!==G.tick){G.tick=Math.floor(G.t);sfx.tick()}
+  if(G.t<=0){G.t=0;G.reason='time';showLose();return}
+ }
+ if(!k)return;
+ const play=G.state==='play';
+ // steering eases in and out, so keys feel smooth
+ const steer=play?(keys.right?1:0)-(keys.left?1:0):0;
+ k.vx+=(steer*W*.55-k.vx)*Math.min(1,dt*(steer?3.2:2.4));
+ // lift: a gentle base climb, tugging pulls up while the string has tension, diving drops you
+ let lift=8;
+ if(play&&keys.up&&k.tension>0){lift+=26;k.tension=Math.max(0,k.tension-dt*.45);if(!G.tugT||G.clock-G.tugT>.6){G.tugT=G.clock;sfx.tug()}}
+ else k.tension=Math.min(1,k.tension+dt*.3);
+ if(play&&keys.down)lift-=34;
+ // wind streams and downdrafts
+ const kxf=k.x/W;let inStream=false;
+ for(const o of G.objs){if(o.type==='stream'&&Math.abs(kxf-o.x)<o.w/2&&k.y>o.h&&k.y<o.h+o.len){lift+=42;inStream=true}
+  if(o.type==='down'&&Math.abs(kxf-o.x)<o.w/2&&k.y>o.h&&k.y<o.h+o.len)lift-=30}
+ if(inStream&&!G.wasIn)sfx.gust();G.wasIn=inStream;
+ if(!play)lift=G.state==='title'?Math.sin(G.clock)*4:0;
+ k.vy+=(lift-k.vy)*Math.min(1,dt*2.2);
+ k.x=clamp(k.x+k.vx*dt,W*.05,W*.95);
+ k.y=Math.max(4,k.y+k.vy*dt);
+ if(k.x<=W*.05||k.x>=W*.95)k.vx*=.5;
+ k.tilt=lerp(k.tilt,clamp(k.vx/(W*.55),-1,1)*.5,Math.min(1,dt*6));
+ if(play){G.h=Math.max(G.h,k.y);if(G.h>=GOAL){G.h=GOAL;showWin();return}}
+ // spawn ahead of the kite and drop what's far below
+ spawnUpTo(k.y+H/PX+80);
+ G.objs=G.objs.filter(o=>o.h>k.y-H/PX&&!o.gone);
+ // objects move and collide
+ G.inv=Math.max(0,G.inv-dt);
+ for(const o of G.objs){
+  if(o.type==='flock'){if(!o.dir)o.dir=o.x<0?1:-1;o.x+=o.dir*o.sp*dt*3}
+  if(o.type==='drift'){o.x+=o.sp*dt;o.ph+=dt}
+  if(o.type==='petal'||o.type==='tag')o.ph+=dt*2;
+  if(!play)continue;
+  const dx=(o.x-kxf)*W,dy=(o.h-k.y)*PX;
+  if(o.type==='petal'&&Math.hypot(dx,dy)<34){o.gone=1;G.petals++;sfx.petal();burst(k.x,ky(),8,'#ffb43a')}
+  if(o.type==='tag'&&Math.hypot(dx,dy)<36){o.gone=1;G.tags++;G.t=Math.min(TIME,G.t+3);sfx.tag();burst(k.x,ky(),14,'#ffd36b');toast('+3 sec of sunlight','#ffd36b')}
+  if(G.inv>0)continue;
+  let hit=false;
+  if(o.type==='line'&&Math.abs(dy)<12&&kxf>o.x&&kxf<o.x+o.w)hit=true;
+  if(o.type==='branch'&&Math.abs(dy)<16&&(o.x===0?kxf<o.w:kxf>1-o.w))hit=true;
+  if(o.type==='flock'){for(let i=0;i<o.n;i++){const bx=(o.x-kxf)*W+i*-o.dir*26,by=dy+Math.sin(i*1.7)*14;if(Math.hypot(bx,by)<26)hit=true}}
+  if(o.type==='drift'&&Math.hypot(dx,dy)<30)hit=true;
+  if(hit)tangle(o);
+ }
+ // tail follows the kite
+ const anchorX=k.x-Math.sin(k.tilt)*10,anchorY=k.y-6/PX;let px=anchorX,py=anchorY;
+ for(const p of k.tail){p.x+=(px-p.x)*Math.min(1,dt*14);p.y+=(py-8/PX-p.y)*Math.min(1,dt*14);px=p.x+Math.sin(G.clock*4+p.y)*1.5;py=p.y}
+ // particles
+ for(const p of G.parts){p.life-=dt;p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+ G.parts=G.parts.filter(p=>p.life>0);
+ G.shake=Math.max(0,G.shake-dt*30);
+ if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$('toast').classList.remove('show')}
+ if(windG&&AC){const v=G.state==='play'?.03+Math.min(.07,Math.abs(k.vy)/600)+(inStream?.04:0):0;windG.gain.setTargetAtTime(v,AC.currentTime,.2);windF.frequency.setTargetAtTime(400+Math.abs(k.vy)*8,AC.currentTime,.2)}
+}
+function tangle(o){G.threads--;G.inv=1.6;G.shake=10;G.k.vy=-30;sfx.tangle();burst(G.k.x,ky(),16,'#fff7ea');
+ if(o.type==='drift'||o.type==='flock')o.gone=1;
+ toast(G.threads>0?`Tangled! ${G.threads} ${G.threads===1?'thread':'threads'} left`:'Tangled!','#ff9ab8');
+ if(G.threads<=0){G.reason='tangle';showLose()}}
+function burst(x,y,n,col){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(60,220);G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,life:rand(.5,1),col,r:rand(2,5)})}}
+
+/* ---------- drawing ---------- */
+const camY=()=>G.k?G.k.y:0;                 // camera height in metres
+const ky=()=>H*.58;                         // kite sits a bit below centre on screen
+const sy=h=>ky()-(h-camY())*PX;            // world height -> screen y
+function skyCols(t){ // t: 0 ground .. 1 goal; afternoon -> sunset -> night
+ const stops=[[0,[255,204,140],[255,238,206]],[.45,[255,128,110],[255,196,140]],[.75,[96,64,160],[236,120,120]],[1,[22,18,64],[70,50,130]]];
+ let a=stops[0],b=stops[stops.length-1];for(let i=0;i<stops.length-1;i++){if(t>=stops[i][0]&&t<=stops[i+1][0]){a=stops[i];b=stops[i+1];break}}
+ const f=(t-a[0])/((b[0]-a[0])||1),mix=(p,q)=>p.map((v,i)=>Math.round(lerp(v,q[i],f)));return[mix(a[1],b[1]),mix(a[2],b[2])]}
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+let clouds=[],stars=[],roofs=[];
+function buildScenery(){clouds=[];for(let i=0;i<14;i++)clouds.push({x:Math.random(),h:rand(80,GOAL),s:rand(.6,1.4),par:rand(.3,.7)});
+ stars=[];for(let i=0;i<90;i++)stars.push({x:Math.random(),y:Math.random(),tw:rand(0,6)});
+ roofs=[];let x=-20;while(x<W+40){const w=rand(70,150);roofs.push({x,w,h:rand(60,150),col:['#d9876f','#e29a83','#cf7866','#e6a98f','#d38c78'][Math.random()*5|0],dome:Math.random()<.3,flag:Math.random()<.35});x+=w+rand(2,10)}}
+function draw(){
+ const t=clamp(camY()/GOAL,0,1);const [top,bot]=skyCols(t);
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(bot));cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const shk=G.shake?(Math.random()-.5)*G.shake:0;cx.save();cx.translate(shk,0);
+ // stars fade in near the top, sun sinks as you climb
+ if(t>.55){cx.fillStyle='#fff';for(const s of stars){cx.globalAlpha=(t-.55)*2*(0.4+0.6*Math.abs(Math.sin(G.clock+s.tw)));cx.fillRect(s.x*W,s.y*H*.8,2,2)}cx.globalAlpha=1}
+ const sunY=lerp(H*.25,H*.95,t);cx.save();const sg=cx.createRadialGradient(W*.8,sunY,0,W*.8,sunY,140);sg.addColorStop(0,'rgba(255,240,190,.9)');sg.addColorStop(1,'rgba(255,200,120,0)');cx.fillStyle=sg;cx.fillRect(W*.8-140,sunY-140,280,280);cx.fillStyle='#fff3c4';cx.beginPath();cx.arc(W*.8,sunY,32,0,7);cx.fill();cx.restore();
+ // clouds with parallax
+ for(const c of clouds){const y=ky()-(c.h-camY())*PX*c.par;if(y<-80||y>H+80)continue;cx.fillStyle=t>.7?'rgba(200,190,255,.35)':'rgba(255,255,255,.6)';const x=((c.x*W+G.clock*8*c.s)%(W+200))-100;for(let i=0;i<4;i++){cx.beginPath();cx.ellipse(x+i*28*c.s,y+Math.sin(i)*6,34*c.s,18*c.s,0,0,7);cx.fill()}}
+ // moon gate at the goal
+ const gy=sy(GOAL+20);if(gy>-200){cx.save();const mg=cx.createRadialGradient(W/2,gy,10,W/2,gy,170);mg.addColorStop(0,'rgba(255,246,210,.95)');mg.addColorStop(.35,'rgba(255,230,160,.45)');mg.addColorStop(1,'rgba(255,220,150,0)');cx.fillStyle=mg;cx.fillRect(W/2-170,gy-170,340,340);cx.strokeStyle='rgba(255,236,180,.9)';cx.lineWidth=6;cx.beginPath();cx.arc(W/2,gy,70,0,7);cx.stroke();cx.lineWidth=2;cx.beginPath();cx.arc(W/2,gy,90+Math.sin(G.clock*3)*4,0,7);cx.stroke();cx.fillStyle='#fff6d6';cx.font="800 18px 'Baloo 2',sans-serif";cx.textAlign='center';cx.fillText('MOON GATE',W/2,gy+120);cx.restore()}
+ // rooftops at the bottom of the world
+ const ry=sy(0);if(ry<H+200){for(const r of roofs){const y=ry-r.h+60;cx.fillStyle=r.col;cx.fillRect(r.x,y,r.w,H-y+10);cx.fillStyle='#f6e9d6';cx.fillRect(r.x,y,r.w,6);for(let i=0;i<3;i++){cx.fillStyle='#8a4a3c';const ax=r.x+r.w*(.18+i*.3);cx.beginPath();cx.moveTo(ax,y+r.h*.75);cx.lineTo(ax,y+r.h*.38);cx.arc(ax+r.w*.08,y+r.h*.38,r.w*.08,Math.PI,0);cx.lineTo(ax+r.w*.16,y+r.h*.75);cx.fill()}if(r.dome){cx.fillStyle='#f6e9d6';cx.beginPath();cx.arc(r.x+r.w/2,y,r.w*.18,Math.PI,0);cx.fill()}if(r.flag){cx.strokeStyle='#5a3a2a';cx.lineWidth=2;cx.beginPath();cx.moveTo(r.x+10,y);cx.lineTo(r.x+10,y-30);cx.stroke();cx.fillStyle=['#ff5d8f','#ffc43d','#3fd6c4'][(r.x|0)%3];cx.beginPath();cx.moveTo(r.x+10,y-30);cx.lineTo(r.x+30,y-25);cx.lineTo(r.x+10,y-20);cx.fill()}}
+  // the flyer on the rooftop holding the spool
+  const fx=W*.5,under=roofs.find(r=>fx>=r.x&&fx<=r.x+r.w),fy=under?ry-under.h+60:ry-60;G.flyY=fy;cx.fillStyle='#3a3f5a';cx.fillRect(fx-6,fy-26,5,26);cx.fillRect(fx+1,fy-26,5,26);cx.fillStyle='#ffc43d';cx.beginPath();cx.roundRect?cx.roundRect(fx-9,fy-52,18,28,6):cx.rect(fx-9,fy-52,18,28);cx.fill();cx.fillStyle='#c98d63';cx.beginPath();cx.arc(fx,fy-60,8,0,7);cx.fill();cx.fillStyle='#ff5d8f';cx.beginPath();cx.arc(fx+10,fy-44,5,0,7);cx.fill()}
+ // world objects
+ for(const o of G.objs)drawObj(o);
+ // string from the rooftop to the kite
+ const k=G.k;if(k){const kyS=ky();const baseY=sy(0)<H+200&&G.flyY?G.flyY-44:H+20,baseX=W*.5+10;cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(baseX,baseY);cx.quadraticCurveTo((baseX+k.x)/2+k.vx*.05,(baseY+kyS)/2+40,k.x,kyS+12);cx.stroke();
+  // tail
+  cx.strokeStyle='#ff5d8f';cx.lineWidth=3;cx.beginPath();cx.moveTo(k.x,kyS+18);for(const p of k.tail){cx.lineTo(p.x,sy(p.y)+18)}cx.stroke();
+  k.tail.forEach((p,i)=>{if(i%3===2){cx.fillStyle=i%2?'#ffc43d':'#3fd6c4';cx.save();cx.translate(p.x,sy(p.y)+18);cx.rotate(.6);cx.fillRect(-4,-4,8,8);cx.restore()}});
+  drawKite(k.x,kyS,k.tilt,G.inv>0&&Math.floor(G.clock*12)%2?.4:1)}
+ // particles
+ for(const p of G.parts){cx.globalAlpha=clamp(p.life,0,1);cx.fillStyle=p.col;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.globalAlpha=1;
+ cx.restore();
+}
+function drawKite(x,y,tilt,a){cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.rotate(tilt);cx.scale(1.3,1.3);
+ cx.fillStyle='rgba(0,0,0,.15)';cx.beginPath();cx.moveTo(3,-26);cx.lineTo(25,3);cx.lineTo(3,23);cx.lineTo(-19,3);cx.fill();
+ const quad=[['#ff5d8f',[0,-28],[22,0],[0,0]],['#ffc43d',[22,0],[0,20],[0,0]],['#3fd6c4',[0,20],[-22,0],[0,0]],['#9b7bff',[-22,0],[0,-28],[0,0]]];
+ for(const [c,p,q,r] of quad){cx.fillStyle=c;cx.beginPath();cx.moveTo(...p);cx.lineTo(...q);cx.lineTo(...r);cx.fill()}
+ cx.strokeStyle='#fff7ea';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,-28);cx.lineTo(0,20);cx.moveTo(-22,0);cx.quadraticCurveTo(0,-8,22,0);cx.stroke();
+ cx.fillStyle='#fff7ea';cx.beginPath();cx.arc(0,-4,3.5,0,7);cx.fill();cx.restore()}
+function drawObj(o){const y=sy(o.h),x=o.x*W;if(y<-140||y>H+140)return;
+ if(o.type==='stream'){const yt=sy(o.h+o.len),w=o.w*W;const gr=cx.createLinearGradient(0,y,0,yt);gr.addColorStop(0,'rgba(120,220,255,0)');gr.addColorStop(.5,'rgba(150,235,255,.42)');gr.addColorStop(1,'rgba(120,220,255,0)');cx.fillStyle=gr;cx.fillRect(x-w/2,yt,w,y-yt);cx.strokeStyle='rgba(225,250,255,.85)';cx.lineWidth=3;for(let i=0;i<4;i++){const lx=x-w/2+w*(i+.5)/4;const off=((G.clock*120+i*40)%(y-yt+1));cx.beginPath();cx.moveTo(lx,y-off);cx.lineTo(lx,y-off-26);cx.stroke()}}
+ else if(o.type==='down'){const yt=sy(o.h+o.len),w=o.w*W;cx.fillStyle='rgba(60,50,90,.22)';cx.fillRect(x-w/2,yt,w,y-yt);cx.strokeStyle='rgba(40,30,70,.4)';cx.lineWidth=2;for(let i=0;i<3;i++){const lx=x-w/2+w*(i+.5)/3;const off=((G.clock*90+i*30)%(y-yt+1));cx.beginPath();cx.moveTo(lx,yt+off);cx.lineTo(lx,yt+off+20);cx.stroke()}}
+ else if(o.type==='petal'){cx.save();cx.translate(x+Math.sin(o.ph)*6,y);cx.rotate(o.ph);cx.scale(1.5,1.5);cx.fillStyle='#ff9f1c';for(let i=0;i<5;i++){cx.rotate(1.2566);cx.beginPath();cx.ellipse(0,-6,4,7,0,0,7);cx.fill()}cx.fillStyle='#ffd166';cx.beginPath();cx.arc(0,0,3.5,0,7);cx.fill();cx.restore()}
+ else if(o.type==='tag'){cx.save();cx.translate(x,y+Math.sin(o.ph)*5);cx.rotate(Math.sin(o.ph)*.2);const gl=cx.createRadialGradient(0,0,0,0,0,30);gl.addColorStop(0,'rgba(255,220,120,.6)');gl.addColorStop(1,'rgba(255,220,120,0)');cx.fillStyle=gl;cx.fillRect(-30,-30,60,60);cx.fillStyle='#ffc43d';cx.beginPath();cx.moveTo(-9,-12);cx.lineTo(9,-12);cx.lineTo(9,10);cx.lineTo(0,16);cx.lineTo(-9,10);cx.fill();cx.fillStyle='#b97a00';cx.beginPath();cx.arc(0,-6,2.5,0,7);cx.fill();cx.strokeStyle='#ff5d8f';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-12);cx.lineTo(0,-22);cx.stroke();cx.restore()}
+ else if(o.type==='line'){const x1=o.x*W,x2=(o.x+o.w)*W;cx.strokeStyle='#5a3a2a';cx.lineWidth=4;cx.beginPath();cx.moveTo(x1,y-30);cx.lineTo(x1,y+40);cx.moveTo(x2,y-30);cx.lineTo(x2,y+40);cx.stroke();cx.strokeStyle='#eee';cx.lineWidth=2;cx.beginPath();cx.moveTo(x1,y-24);cx.quadraticCurveTo((x1+x2)/2,y+10,x2,y-24);cx.stroke();const cols=['#ff5d8f','#3fd6c4','#ffc43d','#9b7bff'];for(let i=1;i<6;i++){const t=i/6,lx=lerp(x1,x2,t),ly=y-24+Math.sin(t*Math.PI)*17;cx.fillStyle=cols[i%4];cx.fillRect(lx-7,ly,14,16+Math.sin(G.clock*3+i)*2)}}
+ else if(o.type==='branch'){const left=o.x===0,len=o.w*W;cx.save();cx.translate(left?0:W,y);cx.scale(left?1:-1,1);cx.strokeStyle='#6b4a2a';cx.lineWidth=10;cx.lineCap='round';cx.beginPath();cx.moveTo(-10,10);cx.quadraticCurveTo(len*.5,-6,len,4);cx.stroke();cx.lineWidth=5;cx.beginPath();cx.moveTo(len*.5,0);cx.lineTo(len*.62,-26);cx.stroke();cx.fillStyle='#3f9a54';for(let i=0;i<6;i++){cx.beginPath();cx.ellipse(len*(.3+i*.13),Math.sin(i*2)*10-6,16,10,i,0,7);cx.fill()}cx.restore()}
+ else if(o.type==='flock'){for(let i=0;i<o.n;i++){const bx=x+i*-o.dir*26,by=y+Math.sin(i*1.7)*14,fl=Math.sin(G.clock*12+i)*6;cx.strokeStyle='#3a2a4a';cx.lineWidth=3;cx.beginPath();cx.moveTo(bx-10,by-fl);cx.quadraticCurveTo(bx-4,by-4,bx,by);cx.quadraticCurveTo(bx+4,by-4,bx+10,by-fl);cx.stroke()}}
+ else if(o.type==='drift'){cx.save();cx.translate(x,y);cx.rotate(Math.sin(o.ph)*.4);cx.fillStyle=o.col;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(14,0);cx.lineTo(0,14);cx.lineTo(-14,0);cx.fill();cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(0,14);cx.stroke();cx.strokeStyle=o.col;cx.lineWidth=2;cx.beginPath();cx.moveTo(0,14);cx.quadraticCurveTo(8,26,0,38);cx.stroke();cx.restore()}}
+function updHud(){$('hgt').textContent=Math.floor(G.h);$('tnum').textContent=Math.max(0,Math.ceil(G.t));$('timeP').classList.toggle('low',G.t<10);$('pet').textContent=G.petals;$('threads').textContent='🪁'.repeat(Math.max(0,G.threads))+'·'.repeat(3-Math.max(0,G.threads));$('altFill').style.height=(G.h/GOAL*100)+'%'}
+
+/* ---------- loop ---------- */
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);const ow=W;W=innerWidth;H=innerHeight;cv.width=W*DPR|0;cv.height=H*DPR|0;cx.setTransform(DPR,0,0,DPR,0,0);if(G.k&&ow>1)G.k.x*=W/ow;buildScenery()}
+addEventListener('resize',resize);
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(G.state!=='pause')update(dt);
+ draw();if(G.state==='play')updHud();}
+resize();resetRun();showTitle();requestAnimationFrame(frame);
+}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>

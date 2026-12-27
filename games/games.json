@@ -26,5 +26,19 @@
     "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera.",
     "ownFullscreen": true,
     "image": "siren-saathi/cover.jpg"
+  },
+  {
+    "id": "hawa-heights",
+    "title": "Hawa Heights",
+    "description": "Fly a kite up from the pink rooftops to the Moon Gate before sunset. Ride glowing wind streams, catch marigold petals and wish tags, and keep your string clear of branches and birds.",
+    "tag": "Kite Climb",
+    "icon": "air",
+    "status": "live",
+    "added": "2026-12-27",
+    "game": "hawa-heights/game.html",
+    "trailer": "hawa-heights/trailer.html",
+    "controls": "Arrow keys or WASD to steer, Up, W or Space to tug the kite up, Down or S to dive.",
+    "ownFullscreen": true,
+    "image": "hawa-heights/cover.jpg"
   }
 ]
