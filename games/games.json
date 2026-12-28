@@ -1,5 +1,19 @@
 [
   {
+    "id": "imli-hop",
+    "title": "Imli Hop",
+    "description": "Help Tufli the palm squirrel hop home through a sunny tamarind grove. Glide on her bushy tail, bounce on giant flowers, ride floating leaves over the stream, gather mangoes and hop over the busy bees before lunchtime.",
+    "tag": "Platformer",
+    "icon": "pets",
+    "status": "live",
+    "added": "2026-12-28",
+    "game": "imli-hop/game.html",
+    "trailer": "imli-hop/trailer.html",
+    "controls": "Arrow keys or WASD to run, Up, W or Space to hop (hold it to glide), Down or S to drop through a branch. On a phone, use the buttons.",
+    "ownFullscreen": true,
+    "image": "imli-hop/cover.jpg"
+  },
+  {
     "id": "last-parcel",
     "title": "Last Parcel",
     "description": "Fly a courier ship through four sectors of asteroids, mines, hunter drones and ion storms while your talking cargo AI tells its story. Three endings.",
