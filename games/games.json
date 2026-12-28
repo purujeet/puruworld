@@ -2,14 +2,14 @@
   {
     "id": "imli-hop",
     "title": "Imli Hop",
-    "description": "Help Tufli the palm squirrel hop home through a sunny tamarind grove. Glide on her bushy tail, bounce on giant flowers, ride floating leaves over the stream, gather mangoes and hop over the busy bees before lunchtime.",
+    "description": "Hop, glide and bounce with Tufli the palm squirrel through a tamarind grove that never ends. Every home tree is a new level, from sunny morning to firefly night and monsoon rain, with wider streams, moving branches and more busy bees. Catch mangoes in a row for combos and beat your own best score.",
     "tag": "Platformer",
     "icon": "pets",
     "status": "live",
     "added": "2026-12-28",
     "game": "imli-hop/game.html",
     "trailer": "imli-hop/trailer.html",
-    "controls": "Arrow keys or WASD to run, Up, W or Space to hop (hold it to glide), Down or S to drop through a branch. On a phone, use the buttons.",
+    "controls": "Arrow keys or WASD to run, Up, W or Space to hop (hold it to glide), Down or S to drop through a branch. On a phone, tilt to run and tap anywhere to hop, or switch to on-screen buttons.",
     "ownFullscreen": true,
     "image": "imli-hop/cover.jpg"
   },
