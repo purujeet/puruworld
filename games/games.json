@@ -30,14 +30,14 @@
   {
     "id": "siren-saathi",
     "title": "Siren Saathi",
-    "description": "Drive an ambulance through three made-up Indian city districts, sound the siren so traffic pulls over, and get patients to hospital in time. Monsoon and night runs, plus upgrades.",
+    "description": "An endless ambulance shift through three made-up Indian city districts. Sound the siren so traffic pulls over, pick up patients and race them to hospital. Every save is a new level with more traffic and a tighter clock, through sunny days, golden hours, monsoon rain and night runs. Grab stars and clocks, zip past cars for bonus points, keep 3 lives and beat your own best score.",
     "tag": "3D Driving Game",
     "icon": "local_hospital",
     "status": "live",
     "added": "2026-12-26",
     "game": "siren-saathi/game.html",
     "trailer": "siren-saathi/trailer.html",
-    "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera.",
+    "controls": "Arrow keys or WASD to drive, Shift to drift, Space for the siren, H for the horn, C to change camera, P to pause. On phones, tilt to steer and hold GO or STOP (or switch to touch buttons).",
     "ownFullscreen": true,
     "image": "siren-saathi/cover.jpg"
   },
