@@ -44,14 +44,14 @@
   {
     "id": "hawa-heights",
     "title": "Hawa Heights",
-    "description": "Fly a kite up from the pink rooftops to the Moon Gate before sunset. Ride glowing wind streams, catch marigold petals and wish tags, and keep your string clear of branches and birds.",
+    "description": "An endless kite climb from the pink rooftops into new skies. Pass Moon Gate after Moon Gate through sunset, starry night, festival fireworks and monsoon clouds. Chain marigold petals, catch wish tags for more sunlight, dodge birds and rain clouds, and beat your own best score.",
     "tag": "Kite Climb",
     "icon": "air",
     "status": "live",
     "added": "2026-12-27",
     "game": "hawa-heights/game.html",
     "trailer": "hawa-heights/trailer.html",
-    "controls": "Arrow keys or WASD to steer, Up, W or Space to tug the kite up, Down or S to dive.",
+    "controls": "Arrow keys or WASD to steer, Up, W or Space to tug the kite up, Down or S to dive. On phones, tilt to steer and hold anywhere to tug, or switch to touch buttons.",
     "ownFullscreen": true,
     "image": "hawa-heights/cover.jpg"
   }
