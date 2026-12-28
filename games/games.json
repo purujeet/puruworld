@@ -16,14 +16,14 @@
   {
     "id": "last-parcel",
     "title": "Last Parcel",
-    "description": "Fly a courier ship through four sectors of asteroids, mines, hunter drones and ion storms while your talking cargo AI tells its story. Three endings.",
+    "description": "Fly a courier ship through endless sectors of asteroids, mines, hunter drones and ion storms while Juniper, your talking cargo AI, chats along the way. Every sector gets faster, with new nebulas and planets. Chain close calls for combos and beat your personal best. Story mode with three endings included.",
     "tag": "Space Arcade",
     "icon": "rocket_launch",
     "status": "live",
     "added": "2026-12-26",
     "game": "last-parcel/game.html",
     "trailer": "last-parcel/trailer.html",
-    "controls": "Arrow keys or WASD to fly and Space to continue. On a phone, drag to steer.",
+    "controls": "Arrow keys or WASD to fly, Shift to boost, Space for the pulse, P to pause. On a phone, tilt to fly (or switch to touch and drag to steer).",
     "ownFullscreen": false,
     "image": "last-parcel/cover.jpg"
   },
