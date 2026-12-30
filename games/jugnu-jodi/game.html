@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jugnu Jodi</title>
+<meta name="description" content="Jugnu Jodi is an original two-player co-op game by puruworld.com. Two glowing fireflies share one thread: catch falling stars together, dodge grumpy storm clouds and beat your team best. Play with a friend on two devices using a room code, or both on one device.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0730;--ink:#fff6e6;--soft:#d9c9ff;--gold:#ffd15c;--mint:#6ff2cf;--card:rgba(24,12,64,.92);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+main{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100dvh * 16 / 9));max-height:100dvh}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;z-index:5}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,10,56,.7);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.ib.on{background:var(--mint);color:#04261d}
+.ib[hidden]{display:none}
+#toast{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:999px;font-weight:600;z-index:6;pointer-events:none;text-align:center;max-width:90%}
+#toast[hidden]{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+.panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:rgba(10,4,34,.45)}
+.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;width:min(460px,100%);box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center;margin:auto}
+h1{font-size:46px;line-height:1.05;margin:0;color:var(--gold);letter-spacing:.5px}
+h1 span{color:var(--mint)}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px;color:var(--gold)}
+.tag{margin:6px 0 14px;color:var(--soft)}
+label{display:block;text-align:left;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:600 18px "Baloo 2",system-ui,sans-serif;padding:0 14px;outline:none}
+input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#codeIn{text-transform:uppercase;letter-spacing:6px;text-align:center}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:14px;font:800 18px "Baloo 2",system-ui,sans-serif;cursor:pointer;margin-top:10px;padding:6px 14px;color:#2a1600;background:var(--gold)}
+.btn.alt{background:var(--mint);color:#04261d}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;align-items:end}
+.row>*{flex:1}
+.row .btn{flex:0 0 auto;width:auto;padding:6px 20px}
+.or{margin:14px 0 2px;color:var(--soft);font-size:14px}
+.how{text-align:left;margin:16px 0 4px;padding:0;list-style:none;font-size:15px;color:#efe3ff}
+.how li{margin:4px 0;padding-left:26px;position:relative}
+.how li::before{content:"";position:absolute;left:6px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.how li:nth-child(2)::before{background:#8ea0e0;box-shadow:none}
+.how li:nth-child(3)::before{background:#ff8fc0;box-shadow:0 0 10px #ff8fc0}
+.code{font-size:58px;font-weight:800;letter-spacing:10px;color:var(--mint);line-height:1.1;margin:4px 0}
+.status{color:var(--soft);min-height:24px}
+.status b{color:var(--ink)}
+.err{color:#ffb0b0;font-size:15px;min-height:0;margin-top:8px}
+.err:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 4px}
+.stats b{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.stats span{font-size:13px;color:var(--soft)}
+.best{color:var(--soft);font-size:15px;margin-top:10px}
+.newbest{color:var(--mint);font-weight:800;font-size:20px}
+.credit{margin-top:12px;font-size:13px;color:var(--soft)}
+.credit a{color:var(--gold)}
+.credit b{color:var(--gold)}
+.copynote{font-size:14px;color:var(--mint);min-height:0;margin:4px 0 0}
+.copynote:empty{display:none}
+#wait{inset:auto 0 12% 0;background:none;pointer-events:none}
+#wait .card{padding:10px 18px;width:auto;border-radius:999px;font-weight:600}
+#turn{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--card);padding:4px 14px;border-radius:999px;font-size:13px;color:var(--soft);pointer-events:none}
+@media (orientation:landscape){#turn{display:none}}
+@media (max-height:520px){.card{padding:14px 18px}h1{font-size:34px}.how{display:none}.code{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main>
+  <div id="stage">
+    <canvas id="cv" aria-label="Game area: two fireflies joined by a glowing thread under a night sky"></canvas>
+    <div id="turn" hidden>Turn your phone sideways for a bigger sky</div>
+    <div id="toast" hidden></div>
+    <div class="tools">
+      <button class="ib" id="tiltBtn" type="button" hidden aria-pressed="false" aria-label="Tilt your phone to fly"><svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h8V5H8z"/></svg></button>
+      <button class="ib" id="muteBtn" type="button" aria-label="Turn sound off (M)"><svg viewBox="0 0 24 24"></svg></button>
+      <button class="ib" id="fsBtn" type="button" aria-label="Full screen (F)"><svg viewBox="0 0 24 24"></svg></button>
+    </div>
+
+    <section class="panel" id="home">
+      <div class="card">
+        <h1>Jugnu <span>Jodi</span></h1>
+        <p class="tag">Two fireflies, one glowing thread. Catch the falling stars together.</p>
+        <label for="nameIn">Your name</label>
+        <input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="Type your name">
+        <button class="btn" id="createBtn" type="button">Create a room</button>
+        <p class="or">Got a code from your friend?</p>
+        <div class="row">
+          <div><label for="codeIn">Room code</label><input id="codeIn" maxlength="4" autocomplete="off" inputmode="text" placeholder="ABCD"></div>
+          <button class="btn alt" id="joinBtn" type="button">Join</button>
+        </div>
+        <button class="btn ghost" id="localBtn" type="button">Play both fireflies on one device</button>
+        <p class="err" id="homeErr"></p>
+        <ul class="how">
+          <li>Steer your firefly with your mouse, your finger, the arrow keys or by tilting your phone.</li>
+          <li>Stars that touch the thread are caught. Grumpy storm clouds snap it, so lift the thread out of their way.</li>
+          <li>Fly too far apart and the thread breaks too. A pink lotus gives a heart back.</li>
+        </ul>
+        <p class="best" id="homeBest"></p>
+        <p class="credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener"><b>puruworld.com</b></a></p>
+      </div>
+    </section>
+
+    <section class="panel" id="lobby" hidden>
+      <div class="card">
+        <h2 id="lobbyTitle">Your room</h2>
+        <div id="lobbyCodeBox">
+          <p class="status">Tell your friend this code</p>
+          <div class="code" id="lobbyCode">----</div>
+        </div>
+        <p class="status" id="lobbyStatus">Connecting…</p>
+        <button class="btn alt" id="copyBtn" type="button">Copy invite for your call chat</button>
+        <p class="copynote" id="copyNote"></p>
+        <button class="btn" id="startBtn" type="button" disabled>Start game</button>
+        <button class="btn ghost" id="leaveBtn" type="button">Leave room</button>
+        <p class="err" id="lobbyErr"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="over" hidden>
+      <div class="card">
+        <h2>Thread's tired!</h2>
+        <p class="newbest" id="overNew" hidden>New team best!</p>
+        <div class="stats">
+          <div><b id="oScore">0</b><span>team stars</span></div>
+          <div><b id="oLevel">1</b><span>level reached</span></div>
+          <div><b id="oCombo">0</b><span>best streak</span></div>
+        </div>
+        <p class="best" id="overBest"></p>
+        <button class="btn" id="againBtn" type="button">Play again</button>
+        <p class="status" id="againStatus"></p>
+        <button class="btn ghost" id="homeBtn" type="button">Back to start</button>
+        <p class="credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener"><b>puruworld.com</b></a></p>
+      </div>
+    </section>
+
+    <section class="panel" id="wait" hidden><div class="card" id="waitText">Waiting for your friend…</div></section>
+  </div>
+</main>
+<script>
+/* Jugnu Jodi - game rules and simulation (no DOM). Made by puruworld.com */
+(function (root) {
+  'use strict';
+  const W = 960, H = 540;
+  const SNAP_LEN = 480;   // thread snaps past this length
+  const WARN_LEN = 390;   // thread starts to glow red
+  const BROKEN_T = 0.8;   // seconds the thread stays broken after a snap
+  const SAFE_T = 1.8;     // seconds clouds can't hurt after a snap
+  const MAX_HEARTS = 5;
+
+  // item types
+  const STAR = 0, BIG = 1, LOTUS = 2, CLOUD = 3, COMET = 4;
+  const RADIUS = [15, 22, 17, 30, 12];
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  function levelTarget(lv) { // score needed to reach level lv+1
+    let t = 0;
+    for (let i = 1; i <= lv; i++) t += 15 + 6 * (i - 1);
+    return t;
+  }
+
+  function newGame(round) {
+    return {
+      rd: round || 1, ph: 'count', cd: 3, t: 0,
+      sc: 0, hr: 3, lv: 1, cb: 0, lastCatch: -9,
+      snapT: -9, overT: 0, spawnT: 0.6, nextId: 1, evId: 0,
+      items: [], ev: [], caught: 0, snaps: 0, bestCombo: 0,
+      over: 0
+    };
+  }
+
+  // Thread: a sagging quadratic curve between the two fireflies
+  function threadPoints(a, b, n) {
+    n = n || 14;
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy);
+    const sag = clamp((SNAP_LEN - len) * 0.22, 0, 80);
+    const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 + sag;
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = 1 - t;
+      pts.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]);
+    }
+    return { pts, len };
+  }
+
+  function distToSeg(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const l2 = dx * dx + dy * dy || 1;
+    const t = clamp(((px - ax) * dx + (py - ay) * dy) / l2, 0, 1);
+    const qx = ax + dx * t, qy = ay + dy * t;
+    return [Math.hypot(px - qx, py - qy), qx, qy];
+  }
+
+  function distToThread(px, py, pts) {
+    let best = [1e9, 0, 0];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = distToSeg(px, py, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+      if (d[0] < best[0]) best = d;
+    }
+    return best;
+  }
+
+  function pushEv(g, k, x, y, v) {
+    g.evId++;
+    g.ev.push([g.evId, k, Math.round(x), Math.round(y), v || 0]);
+    if (g.ev.length > 12) g.ev.shift();
+  }
+
+  function spawn(g, rnd) {
+    const lv = g.lv;
+    const r = rnd();
+    let type = STAR;
+    const cloudP = Math.min(0.13 + lv * 0.035, 0.4);
+    if (r < cloudP) type = CLOUD;
+    else if (r < cloudP + 0.06) type = BIG;
+    else if (r < cloudP + 0.085 && g.hr < MAX_HEARTS) type = LOTUS;
+    else if (lv >= 3 && r < cloudP + 0.17) type = COMET;
+    const rad = RADIUS[type];
+    const x = rad + rnd() * (W - rad * 2);
+    let vy = 85 + lv * 13 + rnd() * 45;
+    let vx = (rnd() - 0.5) * (20 + lv * 6);
+    if (type === CLOUD) vy *= 0.8;
+    if (type === BIG) vy *= 0.85;
+    if (type === COMET) { vy *= 1.9; vx = (x < W / 2 ? 1 : -1) * (120 + rnd() * 80); }
+    g.items.push([g.nextId++, type, x, -rad - 4, vx, vy]);
+  }
+
+  // a = host firefly [x,y], b = guest firefly [x,y]
+  function step(g, dt, a, b, rnd) {
+    rnd = rnd || Math.random;
+    g.t += dt;
+    if (g.ph === 'count') {
+      g.cd -= dt;
+      if (g.cd <= 0) { g.ph = 'play'; g.cd = 0; pushEv(g, 'go', W / 2, H / 2); }
+      return;
+    }
+    if (g.ph !== 'play') return;
+
+    const th = threadPoints(a, b);
+    const broken = g.t - g.snapT < BROKEN_T;
+    const safe = g.t - g.snapT < SAFE_T;
+
+    // stretched too far -> snap
+    if (!safe && th.len > SNAP_LEN) {
+      snap(g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 'stretch');
+      if (g.ph !== 'play') return;
+    }
+
+    // spawn
+    g.spawnT -= dt;
+    if (g.spawnT <= 0) {
+      spawn(g, rnd);
+      if (g.lv >= 4 && rnd() < 0.25) spawn(g, rnd);
+      g.spawnT = Math.max(0.32, 0.95 - g.lv * 0.065) * (0.75 + rnd() * 0.5);
+    }
+
+    // move and test items
+    const keep = [];
+    for (const it of g.items) {
+      it[2] += it[4] * dt;
+      it[3] += it[5] * dt;
+      if (it[2] < RADIUS[it[1]] && it[4] < 0) it[4] = -it[4];
+      if (it[2] > W - RADIUS[it[1]] && it[4] > 0) it[4] = -it[4];
+      if (it[3] > H + 40) { if (it[1] !== CLOUD && it[1] !== LOTUS) g.cb = 0; continue; }
+      const d = distToThread(it[2], it[3], th.pts);
+      const rad = RADIUS[it[1]];
+      if (it[1] === CLOUD) {
+        if (!safe && d[0] < rad - 4) { snap(g, d[1], d[2], 'cloud'); if (g.ph !== 'play') return; continue; }
+      } else if (!broken && d[0] < rad + 5) {
+        catchItem(g, it);
+        continue;
+      }
+      keep.push(it);
+    }
+    g.items = keep;
+    if (g.items.length > 40) g.items.splice(0, g.items.length - 40);
+  }
+
+  function catchItem(g, it) {
+    const type = it[1];
+    if (type === LOTUS) {
+      g.hr = Math.min(MAX_HEARTS, g.hr + 1);
+      pushEv(g, 'h', it[2], it[3], 1);
+      return;
+    }
+    if (g.t - g.lastCatch < 2.2) g.cb++; else g.cb = 1;
+    g.lastCatch = g.t;
+    g.bestCombo = Math.max(g.bestCombo, g.cb);
+    const mult = Math.min(1 + Math.floor((g.cb - 1) / 4), 5);
+    const base = type === BIG ? 5 : type === COMET ? 3 : 1;
+    const pts = base * mult;
+    g.sc += pts;
+    g.caught++;
+    pushEv(g, type === BIG ? 'b' : type === COMET ? 'm' : 'c', it[2], it[3], pts);
+    while (g.sc >= levelTarget(g.lv)) {
+      g.lv++;
+      pushEv(g, 'l', W / 2, H / 2, g.lv);
+    }
+  }
+
+  function snap(g, x, y, why) {
+    g.snapT = g.t;
+    g.hr--;
+    g.cb = 0;
+    g.snaps++;
+    pushEv(g, why === 'cloud' ? 's' : 'x', x, y, g.hr);
+    if (g.hr <= 0) {
+      g.hr = 0;
+      g.ph = 'over';
+      g.overT = g.t;
+      g.over = 1;
+      pushEv(g, 'o', W / 2, H / 2, g.sc);
+    }
+  }
+
+  // ---- compact wire format (sent in presence) ----
+  function encode(g, hostPos) {
+    return {
+      v: 1, rd: g.rd, ph: g.ph, cd: Math.round(g.cd * 10), sc: g.sc, hr: g.hr, lv: g.lv, cb: g.cb,
+      br: (g.t - g.snapT < BROKEN_T) ? 1 : 0, sf: (g.t - g.snapT < SAFE_T) ? 1 : 0,
+      ca: g.caught, sn: g.snaps, bc: g.bestCombo,
+      it: g.items.map(i => [i[0], i[1], Math.round(i[2]), Math.round(i[3]), Math.round(i[4]), Math.round(i[5])]),
+      ev: g.ev.slice(),
+      hp: [Math.round(hostPos[0]), Math.round(hostPos[1])]
+    };
+  }
+
+  function valid(s) {
+    return s && typeof s === 'object' && s.v === 1 && Array.isArray(s.it) && Array.isArray(s.ev) && Array.isArray(s.hp);
+  }
+
+  const api = { W, H, SNAP_LEN, WARN_LEN, MAX_HEARTS, STAR, BIG, LOTUS, CLOUD, COMET, RADIUS,
+    newGame, step, threadPoints, encode, valid, levelTarget, clamp };
+  root.JJ = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Jugnu Jodi - drawing. Made by puruworld.com */
+(function (root) {
+  'use strict';
+  const JJ = root.JJ;
+  const W = JJ.W, H = JJ.H;
+  const TAU = Math.PI * 2;
+  const FONT = '"Baloo 2", "Trebuchet MS", system-ui, sans-serif';
+  const COLORS = [
+    { body: '#ffd15c', glow: 'rgba(255,200,80,', wing: 'rgba(255,240,200,0.55)', name: '#ffe39a' },
+    { body: '#6ff2cf', glow: 'rgba(90,240,200,', wing: 'rgba(210,255,245,0.55)', name: '#a9ffe9' }
+  ];
+
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function Renderer(opts) {
+    this.mk = opts.createCanvas;
+    this.parts = [];
+    this.pops = [];
+    this.shake = 0;
+    this.flash = 0;
+    this.banner = null;
+    const r = mulberry(7);
+    this.twinkles = [];
+    for (let i = 0; i < 70; i++) this.twinkles.push([r() * W, r() * H * 0.62, 0.6 + r() * 1.6, r() * TAU, 0.8 + r() * 2]);
+    this.drifters = [];
+    for (let i = 0; i < 14; i++) this.drifters.push([r() * W, H * 0.45 + r() * H * 0.3, r() * TAU, 0.3 + r() * 0.7]);
+    this.bg = this.buildBackground();
+  }
+
+  Renderer.prototype.buildBackground = function () {
+    const c = this.mk(W, H);
+    const g = c.getContext('2d');
+    const r = mulberry(42);
+    // sky
+    let gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, '#0d0730');
+    gr.addColorStop(0.45, '#2a1660');
+    gr.addColorStop(0.72, '#7a3a8c');
+    gr.addColorStop(0.8, '#c0628f');
+    gr.addColorStop(1, '#2b1650');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // faint milky band
+    g.save(); g.translate(W * 0.45, 120); g.rotate(-0.22); g.scale(1, 0.18);
+    gr = g.createRadialGradient(0, 0, 0, 0, 0, W * 0.6);
+    gr.addColorStop(0, 'rgba(190,170,255,0.22)'); gr.addColorStop(1, 'rgba(190,170,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, W * 0.6, 0, TAU); g.fill();
+    g.restore();
+    // tiny static stars
+    for (let i = 0; i < 260; i++) {
+      const x = r() * W, y = r() * H * 0.68, s = r() * 1.2 + 0.2;
+      g.fillStyle = 'rgba(255,255,255,' + (0.25 + r() * 0.6).toFixed(2) + ')';
+      g.fillRect(x, y, s, s);
+    }
+    // moon
+    const mx = W * 0.8, my = 105;
+    gr = g.createRadialGradient(mx, my, 20, mx, my, 170);
+    gr.addColorStop(0, 'rgba(255,240,210,0.55)'); gr.addColorStop(1, 'rgba(255,240,210,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(mx, my, 170, 0, TAU); g.fill();
+    gr = g.createRadialGradient(mx - 14, my - 14, 6, mx, my, 52);
+    gr.addColorStop(0, '#fffaf0'); gr.addColorStop(1, '#f3dcae');
+    g.fillStyle = gr; g.beginPath(); g.arc(mx, my, 50, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(200,170,130,0.35)';
+    [[-16, -8, 9], [12, 10, 12], [8, -20, 6], [-8, 20, 5]].forEach(c2 => { g.beginPath(); g.arc(mx + c2[0], my + c2[1], c2[2], 0, TAU); g.fill(); });
+    // far hills
+    const horizon = H * 0.8;
+    g.fillStyle = '#3a1d5c';
+    g.beginPath(); g.moveTo(0, horizon);
+    for (let x = 0; x <= W; x += 20) g.lineTo(x, horizon - 50 - Math.sin(x * 0.006) * 30 - Math.sin(x * 0.017 + 1) * 12);
+    g.lineTo(W, horizon); g.fill();
+    // near hills with a little pavilion (chhatri) and palms
+    g.fillStyle = '#1d0f38';
+    g.beginPath(); g.moveTo(0, horizon);
+    for (let x = 0; x <= W; x += 16) g.lineTo(x, horizon - 18 - Math.max(0, Math.sin((x - 120) * 0.007)) * 60 - Math.sin(x * 0.03) * 5);
+    g.lineTo(W, horizon); g.fill();
+    const px = 255, py = horizon - 72;
+    g.fillRect(px - 26, py, 52, 8);
+    g.fillRect(px - 22, py - 30, 5, 30); g.fillRect(px + 17, py - 30, 5, 30); g.fillRect(px - 3, py - 30, 5, 30);
+    g.fillRect(px - 30, py - 36, 60, 7);
+    g.beginPath(); g.arc(px, py - 36, 24, Math.PI, 0); g.fill();
+    g.fillRect(px - 1.5, py - 70, 3, 12);
+    g.beginPath(); g.arc(px, py - 72, 3.5, 0, TAU); g.fill();
+    function palm(x, y, h) {
+      g.strokeStyle = '#1d0f38'; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y - h * 0.5, x + 4, y - h); g.stroke();
+      g.lineWidth = 4;
+      for (let k = 0; k < 6; k++) {
+        const a = -Math.PI / 2 + (k - 2.5) * 0.55;
+        g.beginPath(); g.moveTo(x + 4, y - h);
+        g.quadraticCurveTo(x + 4 + Math.cos(a) * 26, y - h + Math.sin(a) * 26 - 8, x + 4 + Math.cos(a) * 44, y - h + Math.sin(a) * 30 + 14);
+        g.stroke();
+      }
+    }
+    palm(640, horizon - 10, 70); palm(690, horizon - 6, 52); palm(90, horizon - 4, 58);
+    // lake
+    gr = g.createLinearGradient(0, horizon, 0, H);
+    gr.addColorStop(0, '#4b2a6e'); gr.addColorStop(1, '#120a2e');
+    g.fillStyle = gr; g.fillRect(0, horizon, W, H - horizon);
+    // moon reflection
+    g.save(); g.globalAlpha = 0.35;
+    for (let i = 0; i < 9; i++) {
+      const w = 70 - i * 6;
+      g.fillStyle = '#ffe9c2';
+      g.fillRect(mx - w / 2 + (r() - 0.5) * 10, horizon + 6 + i * 11, w, 2);
+    }
+    g.restore();
+    // lotus leaves
+    g.fillStyle = '#1f4a4a';
+    [[120, H - 30, 26], [180, H - 18, 18], [820, H - 26, 24], [520, H - 14, 16]].forEach(l => {
+      g.beginPath(); g.ellipse(l[0], l[1], l[2], l[2] * 0.32, 0, 0.25, TAU - 0.1); g.lineTo(l[0], l[1]); g.fill();
+    });
+    return c;
+  };
+
+  // ---------- effects ----------
+  Renderer.prototype.event = function (ev) {
+    const k = ev[1], x = ev[2], y = ev[3], v = ev[4];
+    const burst = (n, cols, sp, life) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * TAU, s = sp * (0.3 + Math.random());
+        this.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 30, life, max: life, c: cols[i % cols.length], r: 1.5 + Math.random() * 2.5 });
+      }
+    };
+    if (k === 'c') { burst(14, ['#fff3b0', '#ffd15c', '#ffffff'], 140, 0.7); this.pops.push({ x, y, t: 0, txt: '+' + v, c: '#ffe58a' }); }
+    else if (k === 'm') { burst(18, ['#bde8ff', '#ffffff', '#8fd3ff'], 170, 0.8); this.pops.push({ x, y, t: 0, txt: '+' + v, c: '#bde8ff' }); }
+    else if (k === 'b') { burst(34, ['#ff6b6b', '#ffd15c', '#6ff2cf', '#7aa8ff', '#e38bff'], 220, 1.1); this.pops.push({ x, y, t: 0, txt: '+' + v + '!', c: '#ffffff', big: 1 }); }
+    else if (k === 'h') { burst(16, ['#ff8fc0', '#ffd1e6'], 120, 0.9); this.pops.push({ x, y, t: 0, txt: '+1 heart', c: '#ffb3d6' }); }
+    else if (k === 's' || k === 'x') {
+      burst(26, k === 's' ? ['#9fb4ff', '#d8e0ff', '#5d6fb8'] : ['#ff8a8a', '#ffd1d1'], 200, 0.9);
+      this.shake = 0.45; this.flash = 0.35;
+      this.pops.push({ x, y, t: 0, txt: k === 's' ? 'Snap! Storm cloud' : 'Snap! Too far apart', c: '#ffb0b0' });
+    }
+    else if (k === 'l') this.banner = { txt: 'Level ' + v, t: 0 };
+    else if (k === 'go') this.banner = { txt: 'Go!', t: 0 };
+  };
+
+  Renderer.prototype.update = function (dt) {
+    for (const p of this.parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt; p.vx *= 0.98; }
+    this.parts = this.parts.filter(p => p.life > 0);
+    if (this.parts.length > 400) this.parts.splice(0, this.parts.length - 400);
+    for (const p of this.pops) p.t += dt;
+    this.pops = this.pops.filter(p => p.t < 1.1);
+    this.shake = Math.max(0, this.shake - dt);
+    this.flash = Math.max(0, this.flash - dt);
+    if (this.banner) { this.banner.t += dt; if (this.banner.t > 1.6) this.banner = null; }
+  };
+
+  // ---------- shapes ----------
+  function starPath(g, r, inner) {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * inner : r;
+      if (i) g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else g.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    g.closePath();
+  }
+
+  function glow(g, x, y, r, rgba, a) {
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, rgba + a + ')'); gr.addColorStop(1, rgba + '0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+
+  function drawItem(g, it, time) {
+    const id = it[0], type = it[1], x = it[2], y = it[3];
+    const rot = time * (0.8 + (id % 5) * 0.2) * (id % 2 ? 1 : -1);
+    g.save(); g.translate(x, y);
+    if (type === JJ.STAR || type === JJ.COMET) {
+      if (type === JJ.COMET) {
+        const vx = it[4], vy = it[5], l = Math.hypot(vx, vy) || 1;
+        const tx = -vx / l * 70, ty = -vy / l * 70;
+        const gr = g.createLinearGradient(0, 0, tx, ty);
+        gr.addColorStop(0, 'rgba(190,230,255,0.9)'); gr.addColorStop(1, 'rgba(190,230,255,0)');
+        g.strokeStyle = gr; g.lineWidth = 10; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(tx, ty); g.stroke();
+      }
+      const r = JJ.RADIUS[type];
+      glow(g, 0, 0, r * 2.6, type === JJ.COMET ? 'rgba(160,220,255,' : 'rgba(255,220,120,', 0.45);
+      g.rotate(rot);
+      const gr = g.createRadialGradient(-3, -4, 1, 0, 0, r);
+      gr.addColorStop(0, '#fffbe6'); gr.addColorStop(0.5, type === JJ.COMET ? '#bfe6ff' : '#ffe066'); gr.addColorStop(1, type === JJ.COMET ? '#5fb3ff' : '#ffab2e');
+      g.fillStyle = gr; starPath(g, r, 0.48); g.fill();
+      g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.stroke();
+      g.rotate(-rot);
+      // smile
+      g.fillStyle = '#7a4300';
+      g.beginPath(); g.arc(-4, -1, 1.6, 0, TAU); g.arc(4, -1, 1.6, 0, TAU); g.fill();
+      g.strokeStyle = '#7a4300'; g.lineWidth = 1.4; g.beginPath(); g.arc(0, 1.5, 3.2, 0.2, Math.PI - 0.2); g.stroke();
+    } else if (type === JJ.BIG) {
+      const r = JJ.RADIUS[type];
+      const hue = (time * 120 + id * 40) % 360;
+      glow(g, 0, 0, r * 3, 'hsla(' + hue.toFixed(0) + ',100%,70%,', 0.5);
+      g.rotate(rot * 0.6);
+      for (let k = 0; k < 3; k++) {
+        g.fillStyle = 'hsl(' + ((hue + k * 60) % 360).toFixed(0) + ',95%,' + (62 + k * 10) + '%)';
+        starPath(g, r * (1 - k * 0.27), 0.5); g.fill();
+      }
+      g.fillStyle = '#ffffff'; starPath(g, r * 0.25, 0.5); g.fill();
+    } else if (type === JJ.LOTUS) {
+      const r = JJ.RADIUS[type];
+      glow(g, 0, 0, r * 2.4, 'rgba(255,140,200,', 0.45);
+      const bob = Math.sin(time * 3 + id) * 0.15;
+      g.rotate(bob);
+      for (let k = -2; k <= 2; k++) {
+        g.save(); g.rotate(k * 0.42);
+        const gr = g.createLinearGradient(0, -r, 0, r * 0.4);
+        gr.addColorStop(0, '#ffe3f1'); gr.addColorStop(1, '#ff6fae');
+        g.fillStyle = gr;
+        g.beginPath(); g.moveTo(0, r * 0.4); g.quadraticCurveTo(-r * 0.45, -r * 0.3, 0, -r); g.quadraticCurveTo(r * 0.45, -r * 0.3, 0, r * 0.4); g.fill();
+        g.restore();
+      }
+      // little heart in the middle
+      g.fillStyle = '#ff2f7d';
+      g.beginPath(); g.moveTo(0, 6); g.bezierCurveTo(-9, -1, -4, -8, 0, -3); g.bezierCurveTo(4, -8, 9, -1, 0, 6); g.fill();
+    } else if (type === JJ.CLOUD) {
+      const wob = Math.sin(time * 4 + id) * 1.5;
+      const zap = (Math.sin(time * 9 + id * 3) > 0.75);
+      if (zap) glow(g, 0, 10, 60, 'rgba(180,200,255,', 0.35);
+      g.fillStyle = '#3c4470';
+      [[-18, 4, 16], [0, -6, 20], [18, 4, 16], [0, 10, 16], [-30, 10, 10], [30, 10, 10]].forEach(c => { g.beginPath(); g.arc(c[0], c[1] + wob * (c[0] > 0 ? 1 : -1) * 0.3, c[2], 0, TAU); g.fill(); });
+      g.fillStyle = '#58629a';
+      [[-12, -2, 9], [4, -12, 10]].forEach(c => { g.beginPath(); g.arc(c[0], c[1], c[2], 0, TAU); g.fill(); });
+      // grumpy face
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(-8, 4, 4, 0, TAU); g.arc(8, 4, 4, 0, TAU); g.fill();
+      g.fillStyle = '#1b1f3a';
+      g.beginPath(); g.arc(-7, 5, 2, 0, TAU); g.arc(9, 5, 2, 0, TAU); g.fill();
+      g.strokeStyle = '#1b1f3a'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(-13, -2); g.lineTo(-4, 1); g.moveTo(13, -2); g.lineTo(4, 1); g.stroke();
+      g.beginPath(); g.arc(0, 16, 5, Math.PI + 0.4, -0.4); g.stroke();
+      if (zap) {
+        g.fillStyle = '#ffe766';
+        g.beginPath(); g.moveTo(4, 22); g.lineTo(-6, 38); g.lineTo(1, 38); g.lineTo(-5, 52); g.lineTo(10, 33); g.lineTo(3, 33); g.lineTo(9, 22); g.fill();
+      }
+    }
+    g.restore();
+  }
+
+  function drawFirefly(g, p, idx, time) {
+    const c = COLORS[idx];
+    const x = p.x, y = p.y;
+    const pulse = 0.75 + Math.sin(time * 5 + idx * 2) * 0.25;
+    glow(g, x, y + 8, 70, c.glow, 0.42 * pulse);
+    g.save(); g.translate(x, y); g.scale(1.45, 1.45);
+    const tilt = Math.max(-0.4, Math.min(0.4, (p.vx || 0) / 900));
+    g.rotate(tilt);
+    // wings
+    const flap = Math.sin(time * 38 + idx) * 0.5 + 0.5;
+    g.fillStyle = c.wing;
+    g.save(); g.rotate(-0.5 - flap * 0.6); g.beginPath(); g.ellipse(-8, -12, 7, 15, -0.3, 0, TAU); g.fill(); g.restore();
+    g.save(); g.rotate(0.5 + flap * 0.6); g.beginPath(); g.ellipse(8, -12, 7, 15, 0.3, 0, TAU); g.fill(); g.restore();
+    // glowing tail
+    let gr = g.createRadialGradient(0, 10, 1, 0, 10, 11);
+    gr.addColorStop(0, '#fffde8'); gr.addColorStop(0.6, c.body); gr.addColorStop(1, c.glow + '0.2)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(0, 9, 8, 10, 0, 0, TAU); g.fill();
+    // head + body
+    g.fillStyle = '#2b1d3d';
+    g.beginPath(); g.ellipse(0, -2, 8, 7, 0, 0, TAU); g.fill();
+    g.fillStyle = '#3a2952';
+    g.beginPath(); g.arc(0, -9, 7.5, 0, TAU); g.fill();
+    // eyes
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.arc(-3, -10, 2.8, 0, TAU); g.arc(3.5, -10, 2.8, 0, TAU); g.fill();
+    g.fillStyle = '#16101f';
+    g.beginPath(); g.arc(-2.5, -9.6, 1.4, 0, TAU); g.arc(4, -9.6, 1.4, 0, TAU); g.fill();
+    // cheeks
+    g.fillStyle = 'rgba(255,120,160,0.6)';
+    g.beginPath(); g.arc(-5.5, -6.5, 1.5, 0, TAU); g.arc(6, -6.5, 1.5, 0, TAU); g.fill();
+    // antennae
+    g.strokeStyle = '#3a2952'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(-2, -15); g.quadraticCurveTo(-6, -24, -9, -23); g.moveTo(2, -15); g.quadraticCurveTo(6, -24, 9, -23); g.stroke();
+    g.fillStyle = c.body; g.beginPath(); g.arc(-9, -23, 2, 0, TAU); g.arc(9, -23, 2, 0, TAU); g.fill();
+    g.restore();
+    // name tag
+    if (p.name) {
+      g.font = '600 14px ' + FONT;
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(15,8,40,0.55)';
+      const w = g.measureText(p.name).width + 14;
+      roundRect(g, x - w / 2, y + 32, w, 20, 10); g.fill();
+      g.fillStyle = c.name;
+      g.fillText(p.name, x, y + 47);
+    }
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+
+  function heart(g, x, y, s, fill) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.beginPath(); g.moveTo(0, 6); g.bezierCurveTo(-10, -1, -5, -9, 0, -3.5); g.bezierCurveTo(5, -9, 10, -1, 0, 6);
+    g.fillStyle = fill; g.fill(); g.restore();
+  }
+
+  function drawThread(g, a, b, v, time) {
+    const th = JJ.threadPoints([a.x, a.y], [b.x, b.y], 20);
+    const pts = th.pts;
+    const strain = Math.max(0, (th.len - JJ.WARN_LEN) / (JJ.SNAP_LEN - JJ.WARN_LEN));
+    if (v.br) {
+      // two dangling halves
+      g.strokeStyle = 'rgba(255,190,190,0.6)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo(a.x + 8, a.y + 30, a.x + 4, a.y + 50 + Math.sin(time * 6) * 4); g.stroke();
+      g.beginPath(); g.moveTo(b.x, b.y); g.quadraticCurveTo(b.x - 8, b.y + 30, b.x - 4, b.y + 50 + Math.cos(time * 6) * 4); g.stroke();
+      return;
+    }
+    const jitter = strain > 0 ? strain * 3 : 0;
+    const path = () => {
+      g.beginPath();
+      pts.forEach((p, i) => {
+        const jx = jitter ? (Math.random() - 0.5) * jitter : 0, jy = jitter ? (Math.random() - 0.5) * jitter : 0;
+        if (i) g.lineTo(p[0] + jx, p[1] + jy); else g.moveTo(p[0], p[1]);
+      });
+    };
+    const gr = g.createLinearGradient(a.x, a.y, b.x, b.y);
+    if (strain > 0) {
+      const red = 'rgba(255,' + Math.round(120 - strain * 80) + ',' + Math.round(120 - strain * 80) + ',';
+      gr.addColorStop(0, red + '1)'); gr.addColorStop(1, red + '1)');
+    } else {
+      gr.addColorStop(0, '#ffe08a'); gr.addColorStop(1, '#9cffe6');
+    }
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.globalAlpha = v.sf ? 0.45 + Math.sin(time * 20) * 0.25 : 0.28;
+    g.strokeStyle = gr; g.lineWidth = 12 - strain * 6; path(); g.stroke();
+    g.globalAlpha = 1;
+    g.lineWidth = Math.max(1.4, 3.6 - strain * 2); path(); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 1; path(); g.stroke();
+    // glowing beads along the thread
+    for (let i = 2; i < pts.length - 1; i += 3) {
+      const p = pts[i];
+      const tw = 0.5 + Math.sin(time * 6 + i) * 0.5;
+      g.fillStyle = 'rgba(255,255,255,' + (0.4 + tw * 0.5).toFixed(2) + ')';
+      g.beginPath(); g.arc(p[0], p[1], 1.6 + tw, 0, TAU); g.fill();
+    }
+  }
+
+  // v: view of the game; players: [{x,y,name,vx}] in host/guest order
+  Renderer.prototype.draw = function (g, v, time) {
+    g.save();
+    if (this.shake > 0) g.translate((Math.random() - 0.5) * this.shake * 22, (Math.random() - 0.5) * this.shake * 22);
+    g.drawImage(this.bg, 0, 0, W, H);
+    // twinkling stars
+    for (const s of this.twinkles) {
+      const a = 0.35 + 0.65 * Math.abs(Math.sin(time * s[4] + s[3]));
+      g.fillStyle = 'rgba(255,250,235,' + a.toFixed(2) + ')';
+      g.beginPath(); g.arc(s[0], s[1], s[2] * a, 0, TAU); g.fill();
+    }
+    // tiny background fireflies over the lake
+    for (const d of this.drifters) {
+      const x = (d[0] + Math.sin(time * d[3] + d[2]) * 40 + time * 8 * d[3]) % W;
+      const y = d[1] + Math.cos(time * d[3] * 1.3 + d[2]) * 14;
+      const a = 0.3 + 0.5 * Math.abs(Math.sin(time * 2 + d[2]));
+      glow(g, x, y, 9, 'rgba(255,230,140,', a * 0.6);
+      g.fillStyle = 'rgba(255,240,180,' + a.toFixed(2) + ')';
+      g.beginPath(); g.arc(x, y, 1.6, 0, TAU); g.fill();
+    }
+    // items
+    for (const it of v.items) drawItem(g, it, time);
+    // thread + fireflies
+    const P = v.players;
+    if (P[0] && P[1]) drawThread(g, P[0], P[1], v, time);
+    P.forEach((p, i) => p && drawFirefly(g, p, i, time));
+    // particles
+    for (const p of this.parts) {
+      g.globalAlpha = Math.max(0, p.life / p.max);
+      g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 1;
+    // score pop-ups
+    g.textAlign = 'center';
+    for (const p of this.pops) {
+      const k = p.t / 1.1;
+      g.globalAlpha = 1 - k * k;
+      g.font = '800 ' + (p.big ? 30 : 20) + 'px ' + FONT;
+      g.lineWidth = 4; g.strokeStyle = 'rgba(20,8,50,0.7)';
+      g.strokeText(p.txt, p.x, p.y - 20 - k * 40);
+      g.fillStyle = p.c; g.fillText(p.txt, p.x, p.y - 20 - k * 40);
+    }
+    g.globalAlpha = 1;
+    g.restore();
+
+    if (this.flash > 0) { g.fillStyle = 'rgba(255,80,80,' + (this.flash * 0.5).toFixed(2) + ')'; g.fillRect(0, 0, W, H); }
+    this.hud(g, v, time);
+  };
+
+  Renderer.prototype.hud = function (g, v, time) {
+    if (v.ph === 'lobby') return;
+    g.textAlign = 'left';
+    g.font = '800 40px ' + FONT;
+    g.lineWidth = 5; g.strokeStyle = 'rgba(20,8,50,0.55)';
+    g.strokeText(String(v.sc), 22, 52); g.fillStyle = '#fff3c4'; g.fillText(String(v.sc), 22, 52);
+    g.font = '600 14px ' + FONT; g.fillStyle = 'rgba(255,240,220,0.85)';
+    g.fillText('team stars', 24, 72);
+    for (let i = 0; i < JJ.MAX_HEARTS; i++) heart(g, 32 + i * 26, 94, 1.15, i < v.hr ? '#ff5a92' : 'rgba(255,255,255,0.18)');
+    g.textAlign = 'right';
+    g.font = '800 24px ' + FONT; g.fillStyle = '#d9c9ff';
+    g.fillText('Level ' + v.lv, W - 22, 40);
+    g.font = '600 14px ' + FONT; g.fillStyle = 'rgba(255,240,220,0.8)';
+    g.fillText('Team best ' + (v.best || 0), W - 22, 62);
+    // level progress bar
+    const prev = JJ.levelTarget(v.lv - 1), next = JJ.levelTarget(v.lv);
+    const k = Math.max(0, Math.min(1, (v.sc - prev) / (next - prev)));
+    g.fillStyle = 'rgba(255,255,255,0.15)'; roundRect(g, W - 152, 72, 130, 7, 3.5); g.fill();
+    g.fillStyle = '#ffd15c'; roundRect(g, W - 152, 72, Math.max(7, 130 * k), 7, 3.5); g.fill();
+    if (v.cb >= 2 && v.ph === 'play') {
+      const mult = Math.min(1 + Math.floor((v.cb - 1) / 4), 5);
+      g.textAlign = 'center';
+      g.font = '800 22px ' + FONT;
+      g.fillStyle = mult > 1 ? '#ffd15c' : 'rgba(255,255,255,0.85)';
+      g.fillText(v.cb + ' in a row' + (mult > 1 ? '  ·  x' + mult + ' points' : ''), W / 2, 36);
+    }
+    if (v.ph === 'count' && v.cd > 0) {
+      g.textAlign = 'center';
+      const n = Math.ceil(v.cd);
+      const f = v.cd - Math.floor(v.cd);
+      g.font = '800 ' + Math.round(90 + f * 40) + 'px ' + FONT;
+      g.lineWidth = 8; g.strokeStyle = 'rgba(20,8,50,0.6)';
+      g.strokeText(String(n), W / 2, H / 2 + 30);
+      g.fillStyle = '#fff3c4'; g.fillText(String(n), W / 2, H / 2 + 30);
+    }
+    if (this.banner) {
+      const b = this.banner, k2 = b.t / 1.6;
+      g.globalAlpha = k2 < 0.8 ? 1 : (1 - k2) * 5;
+      g.textAlign = 'center';
+      g.font = '800 ' + Math.round(54 + Math.min(1, b.t * 6) * 10) + 'px ' + FONT;
+      g.lineWidth = 8; g.strokeStyle = 'rgba(20,8,50,0.6)';
+      g.strokeText(b.txt, W / 2, H * 0.4);
+      g.fillStyle = '#ffe58a'; g.fillText(b.txt, W / 2, H * 0.4);
+      g.globalAlpha = 1;
+    }
+    if (this.noCredit) return;
+    // credit
+    g.textAlign = 'right'; g.font = '600 12px ' + FONT; g.fillStyle = 'rgba(255,240,220,0.55)';
+    g.fillText('puruworld.com', W - 14, H - 12);
+  };
+
+  root.JJRender = { Renderer, COLORS, FONT };
+  if (typeof module !== 'undefined') module.exports = root.JJRender;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Jugnu Jodi - online play over the page's live room (no DOM). Made by puruworld.com
+   The host runs the game; the guest sends its firefly position and draws what the host sends. */
+(function (root) {
+  'use strict';
+  const JJ = root.JJ;
+  const SEND_MS = 50;
+
+  function cleanName(n) {
+    return String(n || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').trim().slice(0, 16);
+  }
+
+  function Session(role, code, name) {
+    this.role = role;            // 'h' host or 'g' guest
+    this.code = code;
+    this.name = cleanName(name) || (role === 'h' ? 'Player 1' : 'Player 2');
+    this.me = { x: role === 'h' ? 330 : 630, y: 300, vx: 0, vy: 0 };
+    this.r = null;               // room (named room or lobby)
+    this.usingLobby = false;
+    this.myPeer = null;
+    this.partner = null;         // latest Peer object of the other player
+    this.partnerSeen = 0;        // ms timestamp the partner was last present
+    this.pp = null;              // smoothed partner position
+    this.full = false;
+    this.game = null;            // host only
+    this.s = null; this.sAt = 0; // guest only: last host state and when it arrived
+    this.seenEv = 0; this.seenRd = -1;
+    this.events = [];
+    this.lastSend = 0; this.lastSent = '';
+    this.hostAgain = false; this.again = 0;
+    this.closed = false;
+    this.unsub = [];
+    this.connected = false;
+  }
+
+  Session.prototype.connect = async function (room) {
+    const name = 'jj-' + this.code.toLowerCase();
+    try { this.r = await room.join(name, this.role); }
+    catch (e) { if (typeof room.presence !== 'function') throw e; this.r = room; this.usingLobby = true; }
+    if (this.role === 'h') { this.game = JJ.newGame(0); this.game.ph = 'lobby'; }
+    await this.r.presence({ g: 'jj', code: this.code, role: this.role, name: this.name, x: Math.round(this.me.x), y: Math.round(this.me.y) }).catch(() => {});
+    this.connected = true;
+    this.unsub.push(this.r.onPeers(ch => this.onPeers(ch.peers), () => { this.connected = false; }));
+  };
+
+  Session.prototype.onPeers = function (peers) {
+    const mine = peers.find(p => p.sameTab);
+    if (mine) this.myPeer = mine.peer;
+    const want = this.role === 'h' ? 'g' : 'h';
+    const cands = peers.filter(p => !p.sameTab && p.kind === 'viewer' && p.presence &&
+      p.presence.g === 'jj' && p.presence.code === this.code && p.presence.role === want);
+    let pick = null;
+    if (this.partner) pick = cands.find(p => p.peer === this.partner.peer) || null;
+    if (!pick && this.role === 'h') pick = cands[0] || null;
+    if (!pick && this.role === 'g') {
+      // join the host that picked me, else any host still looking for a friend
+      pick = cands.find(p => p.presence.pg === this.myPeer) || cands.find(p => !p.presence.pg) || null;
+      this.full = !pick && cands.length > 0;
+    }
+    if (pick && this.role === 'g' && pick.presence.pg && pick.presence.pg !== this.myPeer) { pick = null; this.full = true; }
+    if (pick && (!this.partner || pick.peer !== this.partner.peer)) this.pp = null;
+    this.partner = pick;
+    if (pick) this.partnerSeen = Date.now();
+  };
+
+  Session.prototype.partnerName = function () {
+    const n = this.partner && this.partner.presence && cleanName(this.partner.presence.name);
+    return n || 'your friend';
+  };
+
+  Session.prototype.partnerHere = function () { return !!this.partner; };
+
+  Session.prototype.partnerPos = function (dt) {
+    const p = this.partner && this.partner.presence;
+    let tx, ty;
+    if (this.role === 'g' && this.s && Array.isArray(this.s.hp)) { tx = +this.s.hp[0]; ty = +this.s.hp[1]; }
+    else if (p) { tx = +p.x; ty = +p.y; }
+    if (!isFinite(tx) || !isFinite(ty)) return this.pp;
+    tx = JJ.clamp(tx, 0, JJ.W); ty = JJ.clamp(ty, 0, JJ.H);
+    if (!this.pp) this.pp = { x: tx, y: ty, vx: 0 };
+    const k = Math.min(1, dt * 18);
+    const nx = this.pp.x + (tx - this.pp.x) * k;
+    this.pp.vx = dt > 0 ? (nx - this.pp.x) / dt : 0;
+    this.pp.x = nx;
+    this.pp.y += (ty - this.pp.y) * k;
+    return this.pp;
+  };
+
+  Session.prototype.start = function () {
+    if (this.role !== 'h' || !this.partner) return;
+    const rd = this.game && this.game.rd ? this.game.rd + 1 : 1;
+    this.game = JJ.newGame(rd);
+    this.hostAgain = false;
+    this.seenEv = 0;
+  };
+
+  Session.prototype.pressAgain = function () {
+    if (this.role === 'h') this.hostAgain = true;
+    else if (this.s) { this.again = this.s.rd; this.send(true); }
+  };
+
+  // how many players asked for a rematch (0..2)
+  Session.prototype.againCount = function () {
+    if (this.role === 'h') {
+      const ga = this.partner && this.partner.presence && this.partner.presence.again === this.game.rd;
+      return (this.hostAgain ? 1 : 0) + (ga ? 1 : 0);
+    }
+    const s = this.s;
+    return (s && s.ha ? 1 : 0) + (s && this.again === s.rd ? 1 : 0);
+  };
+
+  Session.prototype.tick = function (dt, now) {
+    if (!this.r || this.closed) return;
+    if (this.role === 'h') {
+      const g = this.game;
+      const pp = this.partnerPos(dt);
+      const paused = !this.partner || !pp;
+      if (!paused) JJ.step(g, dt, [this.me.x, this.me.y], [pp.x, pp.y]);
+      // drain new events
+      if (this.seenRd !== g.rd) { this.seenRd = g.rd; this.seenEv = 0; }
+      for (const e of g.ev) if (e[0] > this.seenEv) { this.seenEv = e[0]; this.events.push(e); }
+      if (g.ph === 'over' && this.hostAgain && this.againCount() >= 2) this.start();
+      if (now - this.lastSend >= SEND_MS) {
+        this.lastSend = now;
+        const s = JJ.encode(g, [this.me.x, this.me.y]);
+        s.ha = this.hostAgain ? 1 : 0;
+        s.pa = paused ? 1 : 0;
+        this.r.presence({ x: Math.round(this.me.x), y: Math.round(this.me.y), s, pg: this.partner ? this.partner.peer : null }).catch(() => {});
+      }
+    } else {
+      this.partnerPos(dt);
+      const p = this.partner && this.partner.presence;
+      if (p && p.s !== this.lastS && JJ.valid(p.s)) {
+        this.lastS = p.s;
+        this.s = p.s; this.sAt = now;
+        if (this.seenRd !== this.s.rd) { this.seenRd = this.s.rd; this.seenEv = 0; }
+        for (const e of this.s.ev) if (Array.isArray(e) && e[0] > this.seenEv) { this.seenEv = e[0]; this.events.push(e); }
+      }
+      if (now - this.lastSend >= SEND_MS) this.send(false, now);
+    }
+  };
+
+  Session.prototype.send = function (force, now) {
+    const msg = { x: Math.round(this.me.x), y: Math.round(this.me.y), again: this.again };
+    const key = msg.x + ',' + msg.y + ',' + msg.again;
+    if (!force && key === this.lastSent) return;
+    this.lastSent = key; this.lastSend = now || Date.now();
+    this.r.presence(msg).catch(() => {});
+  };
+
+  // what to draw
+  Session.prototype.view = function (now) {
+    const meP = { x: this.me.x, y: this.me.y, vx: this.me.vx, name: this.name };
+    const pp = this.pp ? { x: this.pp.x, y: this.pp.y, vx: this.pp.vx, name: this.partnerName() } : null;
+    if (this.role === 'h') {
+      const g = this.game;
+      const s = JJ.encode(g, [this.me.x, this.me.y]);
+      s.items = g.items;
+      s.cd = g.cd;
+      s.players = [meP, pp];
+      return s;
+    }
+    const s = this.s;
+    if (!s) return { ph: 'lobby', items: [], players: [pp, meP], sc: 0, hr: 3, lv: 1, cb: 0 };
+    const age = Math.min(0.3, (now - this.sAt) / 1000);
+    const items = [];
+    for (const it of s.it) {
+      if (!Array.isArray(it) || it.length < 6) continue;
+      const x = +it[2] + it[4] * age, y = +it[3] + it[5] * age;
+      if (isFinite(x) && isFinite(y)) items.push([+it[0], +it[1] | 0, x, y, +it[4], +it[5]]);
+    }
+    const v = Object.assign({}, s);
+    v.items = items;
+    v.cd = Math.max(0, (+s.cd || 0) / 10 - (s.ph === 'count' ? age : 0));
+    v.players = [pp, meP];
+    return v;
+  };
+
+  Session.prototype.leave = function () {
+    this.closed = true;
+    this.unsub.forEach(u => { try { u(); } catch (e) {} });
+    if (this.r) {
+      if (!this.usingLobby && this.r.leave) this.r.leave().catch(() => {});
+      else this.r.presence({ g: null, code: null, role: null, s: null, x: null, y: null, pg: null, again: null, name: null }).catch(() => {});
+    }
+  };
+
+  root.JJSession = { Session, cleanName };
+  if (typeof module !== 'undefined') module.exports = root.JJSession;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Jugnu Jodi - online rooms for puruworld.com, no sign-in needed. Made by puruworld.com
+   Two ways to link the players, both free and public:
+   1. Direct link (WebRTC through the PeerJS matchmaker on port 443): fastest.
+   2. Relay (a public MQTT server over secure WebSockets): works when a direct link can't be made.
+   The host listens on both; a guest tries the direct link first, then the relay.
+   Each player sends its small state ("presence"); the other side hears it.
+   join(name, role) -> { presence, onPeers, onConnection, connected, leave }. */
+(function (root) {
+  'use strict';
+  // Several public relays at once: players meet on whichever ones both can reach.
+  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  const PREFIX = 'puruworld/jugnujodi/v1/';
+  const BEAT_MS = 1000, GONE_MS = 4500, MIN_GAP = 45, MAX_BYTES = 6000;
+  const PEER_PREFIX = 'puruworld-jugnujodi-';
+
+  function rid(n) {
+    const A = 'abcdefghijkmnpqrstuvwxyz23456789';
+    const r = new Uint32Array(n);
+    if (root.crypto && root.crypto.getRandomValues) root.crypto.getRandomValues(r);
+    else for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9);
+    let s = '';
+    for (let i = 0; i < n; i++) s += A[r[i] % A.length];
+    return s;
+  }
+
+  function connectOne(url, opts, ms) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const c = root.mqtt.connect(url, opts);
+      const fail = e => { if (done) return; done = true; try { c.end(true); } catch (x) {} reject(e || new Error('connect failed')); };
+      const t = setTimeout(() => fail(new Error('timeout')), ms);
+      c.once('connect', () => { if (done) return; done = true; clearTimeout(t); resolve(c); });
+      c.once('error', fail);
+    });
+  }
+
+  function NamedRoom(name, id) {
+    this.name = name;
+    this.peer = id || rid(12);
+    this.base = PREFIX + name + '/';
+    this.me = {};
+    this.peers = new Map();
+    this.listeners = [];
+    this.connListeners = [];
+    this.clients = [];
+    this.lastPub = 0; this.timer = null; this.beat = null; this.prune = null;
+    this.closed = false;
+    this.isUp = false;
+  }
+
+  NamedRoom.prototype.open = function () {
+    const opts = {
+      clientId: 'jj_' + this.peer.slice(-20) + '_' + rid(4), clean: true, keepalive: 20, reconnectPeriod: 3000, connectTimeout: 9000,
+      will: { topic: this.base + this.peer, payload: '', qos: 0, retain: false }
+    };
+    this.beat = setInterval(() => this.publish(true), BEAT_MS);
+    this.prune = setInterval(() => {
+      const now = Date.now(); let ch = false;
+      for (const [k, v] of this.peers) if (now - v.at > GONE_MS) { this.peers.delete(k); ch = true; }
+      if (ch) this.emit();
+      this.setUp(this.clients.some(c => c.connected));
+    }, 700);
+    return new Promise((resolve, reject) => {
+      let fails = 0, done = false;
+      BROKERS.forEach(url => {
+        connectOne(url, opts, 10000).then(c => {
+          if (this.closed) { try { c.end(true); } catch (e) {} return; }
+          this.clients.push(c);
+          c.on('message', (topic, payload) => this.onMessage(topic, payload));
+          c.on('connect', () => { try { c.subscribe(this.base + '+'); } catch (e) {} });
+          c.subscribe(this.base + '+', { qos: 0 }, () => {
+            this.publish(true);
+            if (!done) { done = true; this.isUp = true; this.emit(); resolve(this); }
+          });
+        }, () => { if (++fails === BROKERS.length && !done) { done = true; reject(new Error('no relay reachable')); } });
+      });
+    });
+  };
+
+  NamedRoom.prototype.setUp = function (v) {
+    if (this.isUp === v) return;
+    this.isUp = v;
+    this.connListeners.forEach(f => { try { f(v); } catch (e) {} });
+  };
+
+  NamedRoom.prototype.onMessage = function (topic, payload) {
+    if (this.closed || topic.indexOf(this.base) !== 0) return;
+    const id = topic.slice(this.base.length);
+    if (!/^[a-z0-9-]{6,60}$/.test(id) || id === this.peer) return;
+    if (!payload || payload.length === 0) { if (this.peers.delete(id)) this.emit(); return; }
+    if (payload.length > MAX_BYTES) return;
+    let msg;
+    try { msg = JSON.parse(typeof payload === 'string' ? payload : new TextDecoder().decode(payload)); } catch (e) { return; }
+    if (!msg || typeof msg !== 'object' || !msg.p || typeof msg.p !== 'object') return;
+    this.peers.set(id, { presence: Object.freeze(msg.p), at: Date.now() });
+    this.emit();
+  };
+
+  NamedRoom.prototype.list = function () {
+    const out = [Object.freeze({ peer: this.peer, by: null, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, this.me)), updatedAt: Date.now() })];
+    for (const [k, v] of this.peers) out.push(Object.freeze({ peer: k, by: null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: v.presence, updatedAt: v.at }));
+    return out;
+  };
+
+  NamedRoom.prototype.emit = function () {
+    const peers = this.list();
+    this.listeners.forEach(f => { try { f({ peers, joined: [], left: [], updated: [] }); } catch (e) {} });
+  };
+
+  NamedRoom.prototype.publish = function (force) {
+    if (this.closed || !this.clients.length) return;
+    const now = Date.now();
+    if (!force && now - this.lastPub < MIN_GAP) {
+      if (!this.timer) this.timer = setTimeout(() => { this.timer = null; this.publish(true); }, MIN_GAP);
+      return;
+    }
+    this.lastPub = now;
+    const msg = JSON.stringify({ p: this.me });
+    for (const c of this.clients) { if (c.connected) { try { c.publish(this.base + this.peer, msg, { qos: 0, retain: false }); } catch (e) {} } }
+  };
+
+  NamedRoom.prototype.presence = function (patch) {
+    for (const k in patch) { if (patch[k] === null) delete this.me[k]; else this.me[k] = patch[k]; }
+    this.publish(false);
+    return Promise.resolve();
+  };
+
+  NamedRoom.prototype.onPeers = function (fn) {
+    this.listeners.push(fn);
+    setTimeout(() => fn({ peers: this.list(), joined: [], left: [], updated: [] }), 0);
+    return () => { this.listeners = this.listeners.filter(f => f !== fn); };
+  };
+
+  NamedRoom.prototype.onConnection = function (fn) {
+    this.connListeners.push(fn);
+    setTimeout(() => fn(this.isUp), 0);
+    return () => { this.connListeners = this.connListeners.filter(f => f !== fn); };
+  };
+
+  NamedRoom.prototype.connected = function () { return this.isUp; };
+
+  NamedRoom.prototype.leave = function () {
+    if (this.closed) return Promise.resolve();
+    this.closed = true;
+    clearInterval(this.beat); clearInterval(this.prune); clearTimeout(this.timer);
+    for (const c of this.clients) {
+      try { c.publish(this.base + this.peer, '', { qos: 0, retain: false }, () => { try { c.end(); } catch (e) {} }); }
+      catch (e) { try { c.end(true); } catch (x) {} }
+    }
+    return Promise.resolve();
+  };
+
+  // ---------- direct link (PeerJS / WebRTC) ----------
+  function okPresence(d) { return d && typeof d === 'object' && d.p && typeof d.p === 'object' && JSON.stringify(d).length <= MAX_BYTES; }
+
+  function PeerRoom(name, role, id) {
+    this.role = role;
+    this.hostId = PEER_PREFIX + name;
+    this.myId = id;
+    this.me = {};
+    this.links = new Map();   // peer id -> { conn, presence, at }
+    this.listeners = []; this.connListeners = [];
+    this.peer = null; this.selfId = null;
+    this.lastPub = 0; this.timer = null; this.beat = null; this.prune = null;
+    this.closed = false; this.isUp = false;
+  }
+
+  PeerRoom.prototype.open = function () {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const finish = (ok, err) => { if (done) return; done = true; clearTimeout(t); if (ok) resolve(this); else { this.leave(); reject(err || new Error('direct link failed')); } };
+      const t = setTimeout(() => finish(false, new Error('timeout')), 20000);
+      const opts = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
+      const p = this.peer = new root.Peer(this.role === 'h' ? this.hostId : this.myId, opts);
+      p.on('error', e => {
+        if (!done) return finish(false, e);
+        if (e && e.type === 'peer-unavailable') return;
+      });
+      p.on('disconnected', () => { if (!this.closed) { try { p.reconnect(); } catch (e) {} } });
+      p.on('open', id => {
+        this.selfId = id;
+        if (this.role === 'h') {
+          p.on('connection', c => this.attach(c));
+          this.isUp = true;
+          finish(true);
+        } else {
+          const c = p.connect(this.hostId, { serialization: 'json', reliable: false });
+          c.on('open', () => { this.isUp = true; finish(true); });
+          this.attach(c);
+        }
+      });
+      this.beat = setInterval(() => this.publish(true), BEAT_MS);
+      this.prune = setInterval(() => {
+        const now = Date.now(); let ch = false;
+        for (const [k, v] of this.links) if (v.at && now - v.at > GONE_MS + 2000) { try { v.conn.close(); } catch (e) {} this.links.delete(k); ch = true; }
+        if (ch) this.emit();
+        if (this.role === 'g') this.setUp(!!this.links.size);
+      }, 700);
+    });
+  };
+
+  PeerRoom.prototype.attach = function (c) {
+    const id = c.peer;
+    c.on('open', () => {
+      if (this.links.size >= 4 && !this.links.has(id)) { try { c.close(); } catch (e) {} return; }
+      this.links.set(id, { conn: c, presence: Object.freeze({}), at: Date.now() });
+      try { c.send({ p: this.me }); } catch (e) {}
+      this.emit();
+    });
+    c.on('data', d => {
+      if (!okPresence(d)) return;
+      const l = this.links.get(id);
+      if (!l) return;
+      l.presence = Object.freeze(d.p); l.at = Date.now();
+      this.emit();
+    });
+    const gone = () => { if (this.links.delete(id)) this.emit(); };
+    c.on('close', gone);
+    c.on('error', gone);
+  };
+
+  PeerRoom.prototype.setUp = NamedRoom.prototype.setUp;
+  PeerRoom.prototype.emit = NamedRoom.prototype.emit;
+  PeerRoom.prototype.presence = NamedRoom.prototype.presence;
+  PeerRoom.prototype.onPeers = NamedRoom.prototype.onPeers;
+  PeerRoom.prototype.onConnection = NamedRoom.prototype.onConnection;
+  PeerRoom.prototype.connected = NamedRoom.prototype.connected;
+
+  PeerRoom.prototype.list = function () {
+    const out = [Object.freeze({ peer: this.selfId || 'me', by: null, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, this.me)), updatedAt: Date.now() })];
+    for (const [k, v] of this.links) if (v.presence && Object.keys(v.presence).length) out.push(Object.freeze({ peer: k, by: null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: v.presence, updatedAt: v.at }));
+    return out;
+  };
+
+  PeerRoom.prototype.publish = function (force) {
+    if (this.closed) return;
+    const now = Date.now();
+    if (!force && now - this.lastPub < MIN_GAP) {
+      if (!this.timer) this.timer = setTimeout(() => { this.timer = null; this.publish(true); }, MIN_GAP);
+      return;
+    }
+    this.lastPub = now;
+    const msg = { p: this.me };
+    for (const v of this.links.values()) { try { if (v.conn.open) v.conn.send(msg); } catch (e) {} }
+  };
+
+  PeerRoom.prototype.leave = function () {
+    if (this.closed) return Promise.resolve();
+    this.closed = true;
+    clearInterval(this.beat); clearInterval(this.prune); clearTimeout(this.timer);
+    for (const v of this.links.values()) { try { v.conn.close(); } catch (e) {} }
+    try { if (this.peer) this.peer.destroy(); } catch (e) {}
+    return Promise.resolve();
+  };
+
+  // ---------- host listens on both ways at once ----------
+  function BothRoom(rooms) {
+    this.rooms = rooms;
+    this.listeners = []; this.connListeners = [];
+    this.lists = rooms.map(() => []);
+    rooms.forEach((r, i) => this.attach(r, i));
+  }
+  BothRoom.prototype.attach = function (r, i) {
+    this.lists[i] = this.lists[i] || [];
+    r.onPeers(ch => { this.lists[i] = ch.peers; this.emit(); });
+  };
+  BothRoom.prototype.add = function (r) {
+    if (this.closed) { r.leave(); return; }
+    this.rooms.push(r);
+    r.me = Object.assign({}, this.rooms[0].me);
+    r.publish(true);
+    this.attach(r, this.rooms.length - 1);
+  };
+  BothRoom.prototype.emit = function () {
+    const byId = new Map(); let mine = null;
+    for (const l of this.lists) for (const p of l) {
+      if (p.sameTab) { if (!mine) mine = p; continue; }
+      const o = byId.get(p.peer);
+      if (!o || (p.updatedAt || 0) > (o.updatedAt || 0)) byId.set(p.peer, p);
+    }
+    const out = (mine ? [mine] : []).concat([...byId.values()]);
+    this.listeners.forEach(f => { try { f({ peers: out, joined: [], left: [], updated: [] }); } catch (e) {} });
+  };
+  BothRoom.prototype.presence = function (patch) { this.rooms.forEach(r => r.presence(patch)); return Promise.resolve(); };
+  BothRoom.prototype.onPeers = function (fn) { this.listeners.push(fn); setTimeout(() => this.emit(), 0); return () => { this.listeners = this.listeners.filter(f => f !== fn); }; };
+  BothRoom.prototype.onConnection = function (fn) { setTimeout(() => fn(true), 0); return () => {}; };
+  BothRoom.prototype.connected = function () { return this.rooms.some(r => r.connected()); };
+  BothRoom.prototype.leave = function () { this.closed = true; this.rooms.forEach(r => r.leave()); return Promise.resolve(); };
+
+  async function openRelay(name, id) { if (!root.mqtt) throw new Error('relay library missing'); const r = new NamedRoom(name, id); try { await r.open(); } catch (e) { r.leave(); throw e; } return r; }
+  async function openDirect(name, role, id) { if (!root.Peer) throw new Error('direct library missing'); return new PeerRoom(name, role, id).open(); }
+
+  const Net = {
+    available() { return !!(root.mqtt || root.Peer); },
+    // Open the direct link and the relays together, with one id for this player.
+    // Go as soon as one works; the other joins in when it's ready.
+    async join(name, role) {
+      const id = role === 'h' ? PEER_PREFIX + name : 'jjg-' + rid(12);
+      const d = openDirect(name, role, id), r = openRelay(name, id);
+      let both = null, got = false;
+      const extra = [];
+      const first = await new Promise((resolve, reject) => {
+        let fails = 0;
+        const fail = () => { if (++fails === 2) reject(new Error('no way to connect')); };
+        const ok = x => { if (!got) { got = true; resolve(x); } else if (both) both.add(x); else extra.push(x); };
+        d.then(ok, fail);
+        r.then(ok, fail);
+      });
+      both = new BothRoom([first]);
+      extra.forEach(x => both.add(x));
+      return both;
+    }
+  };
+
+  root.JJNet = Net;
+  if (typeof module !== 'undefined') module.exports = Net;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Jugnu Jodi - page, input and sound. Made by puruworld.com */
+{
+  const $ = id => document.getElementById(id);
+  const W = JJ.W, H = JJ.H;
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const R = new JJRender.Renderer({ createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; } });
+  R.noCredit = true;
+
+  // ---------- storage ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  let best = parseInt(store.get('jj-best', '0'), 10) || 0;
+  $('nameIn').value = store.get('jj-name', '');
+
+  // ---------- sizing ----------
+  let dpr = 1;
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(r.width * dpr));
+    cv.height = Math.max(1, Math.round(r.height * dpr));
+  }
+  new ResizeObserver(resize).observe(cv);
+  resize();
+
+  // ---------- sound ----------
+  let ac = null, muted = store.get('jj-mute', '0') === '1';
+  const ICON_SND = '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  const ICON_MUTE = '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  function syncMute() { $('muteBtn').querySelector('svg').innerHTML = muted ? ICON_MUTE : ICON_SND; $('muteBtn').setAttribute('aria-label', muted ? 'Turn sound on (M)' : 'Turn sound off (M)'); $('muteBtn').title = muted ? 'Sound off (M)' : 'Sound on (M)'; }
+  syncMute();
+  function audio() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
+    if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+    return ac;
+  }
+  function tone(freq, t0, dur, type, vol) {
+    const a = ac; if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, a.currentTime + t0);
+    g.gain.setValueAtTime(0.0001, a.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, a.currentTime + t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05);
+  }
+  function noise(dur, vol) {
+    const a = ac; if (!a) return;
+    const b = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = 'lowpass'; f.frequency.value = 700; g.gain.value = vol;
+    s.buffer = b; s.connect(f); f.connect(g); g.connect(a.destination); s.start();
+  }
+  let streak = 0;
+  function sfx(e) {
+    if (muted || !ac) return;
+    const k = e[1];
+    const scale = [523, 587, 659, 784, 880, 988, 1047, 1175, 1319, 1568];
+    if (k === 'c' || k === 'm') { tone(scale[Math.min(streak++, 9)], 0, 0.18, 'triangle', 0.1); tone(scale[Math.min(streak, 9)] * 2, 0.04, 0.12, 'sine', 0.04); }
+    else if (k === 'b') [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.06, 0.25, 'triangle', 0.09));
+    else if (k === 'h') { tone(660, 0, 0.2, 'sine', 0.1); tone(990, 0.1, 0.3, 'sine', 0.1); }
+    else if (k === 's' || k === 'x') { streak = 0; noise(0.35, 0.35); tone(140, 0, 0.3, 'sawtooth', 0.06); }
+    else if (k === 'l') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.3, 'triangle', 0.08));
+    else if (k === 'go') tone(880, 0, 0.25, 'triangle', 0.1);
+    else if (k === 'o') [523, 440, 349, 262].forEach((f, i) => tone(f, i * 0.14, 0.3, 'triangle', 0.08));
+  }
+
+  // ---------- input ----------
+  const keys = new Set();
+  addEventListener('keydown', e => {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    if (e.code === 'KeyF') { toggleFS(); return; }
+    if (e.code === 'KeyM') { $('muteBtn').click(); return; }
+    if (/^(Arrow|Key[WASD])/.test(e.code)) { keys.add(e.code); if (mode !== 'home') e.preventDefault(); }
+  });
+  addEventListener('keyup', e => keys.delete(e.code));
+  addEventListener('blur', () => keys.clear());
+
+  const pointers = new Map(); // pointerId -> {x,y,who}
+  function toWorld(e) {
+    const r = cv.getBoundingClientRect();
+    const lift = e.pointerType === 'touch' ? 46 : 0; // keep the firefly above the finger
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H - lift };
+  }
+  cv.addEventListener('pointerdown', e => {
+    audio();
+    const p = toWorld(e);
+    let who = 0;
+    if (mode === 'local') {
+      if (e.pointerType === 'mouse') who = 0;
+      else {
+        const taken = new Set([...pointers.values()].map(v => v.who));
+        const d0 = Math.hypot(p.x - L[0].x, p.y - L[0].y), d1 = Math.hypot(p.x - L[1].x, p.y - L[1].y);
+        who = taken.has(0) ? 1 : taken.has(1) ? 0 : (d0 <= d1 ? 0 : 1);
+      }
+    }
+    pointers.set(e.pointerId, { x: p.x, y: p.y, who, type: e.pointerType });
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = toWorld(e);
+    const cur = pointers.get(e.pointerId);
+    if (cur) { cur.x = p.x; cur.y = p.y; }
+    else if (e.pointerType === 'mouse') pointers.set(e.pointerId, { x: p.x, y: p.y, who: 0, type: 'mouse', hover: true });
+  });
+  const lift = e => { const c = pointers.get(e.pointerId); if (c && c.type !== 'mouse') pointers.delete(e.pointerId); };
+  cv.addEventListener('pointerup', lift);
+  cv.addEventListener('pointercancel', lift);
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pointers.delete(e.pointerId); });
+
+  function axis(who) {
+    let dx = 0, dy = 0;
+    const set = mode === 'local' ? (who === 0 ? ['KeyA', 'KeyD', 'KeyW', 'KeyS'] : ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) : null;
+    const k = c => keys.has(c);
+    if (set) { dx = (k(set[1]) ? 1 : 0) - (k(set[0]) ? 1 : 0); dy = (k(set[3]) ? 1 : 0) - (k(set[2]) ? 1 : 0); }
+    else {
+      dx = ((k('ArrowRight') || k('KeyD')) ? 1 : 0) - ((k('ArrowLeft') || k('KeyA')) ? 1 : 0);
+      dy = ((k('ArrowDown') || k('KeyS')) ? 1 : 0) - ((k('ArrowUp') || k('KeyW')) ? 1 : 0);
+    }
+    return [dx, dy];
+  }
+
+  function move(f, who, dt) {
+    let target = null;
+    for (const p of pointers.values()) if (p.who === who) { target = p; break; }
+    const [dx, dy] = axis(who);
+    const ox = f.x;
+    const [tx, ty] = mode === 'online' ? tiltAxis() : [0, 0];
+    if (dx || dy) {
+      const l = Math.hypot(dx, dy);
+      f.x += dx / l * 560 * dt; f.y += dy / l * 560 * dt;
+    } else if (!target && (tx || ty)) {
+      f.x += tx * 640 * dt; f.y += ty * 640 * dt;
+    } else if (target) {
+      let vx = (target.x - f.x) * 11, vy = (target.y - f.y) * 11;
+      const sp = Math.hypot(vx, vy), max = 1000;
+      if (sp > max) { vx *= max / sp; vy *= max / sp; }
+      f.x += vx * dt; f.y += vy * dt;
+    }
+    f.x = JJ.clamp(f.x, 22, W - 22); f.y = JJ.clamp(f.y, 34, H - 44);
+    f.vx = dt > 0 ? (f.x - ox) / dt : 0;
+  }
+
+  // ---------- modes ----------
+  let mode = 'home';      // home | local | online
+  let S = null;           // online session
+  let L = [{ x: 330, y: 300, vx: 0 }, { x: 630, y: 300, vx: 0 }]; // local fireflies
+  let LG = null;          // local game
+  let localSeen = 0, localRd = -1;
+  let lastPh = '';
+  let overShown = false;
+
+  function show(id) {
+    ['home', 'lobby', 'over'].forEach(p => { $(p).hidden = p !== id; });
+  }
+  function myName() { return JJSession.cleanName($('nameIn').value); }
+  $('nameIn').addEventListener('input', () => store.set('jj-name', $('nameIn').value));
+  $('codeIn').addEventListener('input', () => {
+    const v = $('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    if ($('codeIn').value !== v) $('codeIn').value = v;
+  });
+  $('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
+
+  function renderBest() {
+    $('homeBest').textContent = best ? 'Your team best on this device: ' + best + ' stars' : '';
+  }
+  renderBest();
+
+  // ---------- live room ----------
+  // The relay library loads from a CDN; if the first one fails, try a second.
+  let roomP = null;
+  function loadScript(src) {
+    return new Promise(res => { const t = document.createElement('script'); t.src = src; t.onload = () => res(true); t.onerror = () => res(false); document.head.appendChild(t); });
+  }
+  function getRoom() {
+    if (!roomP) {
+      roomP = (async () => {
+        const one = async (name, urls) => { for (const u of urls) { if (window[name]) break; await loadScript(u); } };
+        await Promise.all([
+          one('Peer', ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']),
+          one('mqtt', ['https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js', 'https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js'])
+        ]);
+        return JJNet.available() ? JJNet : null;
+      })();
+    }
+    return roomP;
+  }
+  getRoom();
+  const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(undefined), ms))]);
+
+  const ROOM_MISSING = 'The game could not reach its online room server. Check your internet and try again, or play both fireflies on one device.';
+
+  async function goOnline(role, code) {
+    audio();
+    store.set('jj-name', $('nameIn').value);
+    $('homeErr').textContent = '';
+    const btn = role === 'h' ? $('createBtn') : $('joinBtn');
+    btn.disabled = true;
+    const old = btn.textContent; btn.textContent = 'Connecting…';
+    const room = await withTimeout(getRoom(), 25000);
+    btn.disabled = false; btn.textContent = old;
+    if (room === undefined) { $('homeErr').textContent = 'Still connecting to the live room. Give it a few seconds and try again.'; return; }
+    if (!room) { $('homeErr').textContent = ROOM_MISSING; return; }
+    const sess = new JJSession.Session(role, code, myName());
+    btn.disabled = true; btn.textContent = 'Connecting…';
+    try { await sess.connect(room); }
+    catch (e) { btn.disabled = false; btn.textContent = old; $('homeErr').textContent = 'Could not open the room just now. Check your internet and try again.'; return; }
+    btn.disabled = false; btn.textContent = old;
+    if (S) S.leave();
+    S = sess; mode = 'online'; overShown = false; lastPh = '';
+    R.parts = []; R.pops = [];
+    $('lobbyCode').textContent = code;
+    $('lobbyCodeBox').hidden = role !== 'h';
+    $('lobbyTitle').textContent = role === 'h' ? 'Your room is ready' : 'Room ' + code;
+    $('startBtn').hidden = role !== 'h';
+    $('copyBtn').hidden = role !== 'h';
+    $('copyNote').textContent = '';
+    lookStart = Date.now();
+    show('lobby');
+  }
+  let lookStart = 0;
+
+  function newCode() {
+    const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let c = '';
+    const r = new Uint32Array(4);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_, i) => { r[i] = Math.random() * 1e9; });
+    for (let i = 0; i < 4; i++) c += A[r[i] % A.length];
+    return c;
+  }
+
+  $('createBtn').addEventListener('click', () => goOnline('h', newCode()));
+  $('joinBtn').addEventListener('click', () => {
+    const c = $('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length !== 4) { $('homeErr').textContent = 'Type the 4-letter code your friend sees on their screen.'; $('codeIn').focus(); return; }
+    goOnline('g', c);
+  });
+  $('localBtn').addEventListener('click', () => {
+    audio();
+    if (S) { S.leave(); S = null; }
+    mode = 'local'; LG = JJ.newGame(1); localSeen = 0; localRd = -1; overShown = false; lastPh = '';
+    L = [{ x: 330, y: 300, vx: 0 }, { x: 630, y: 300, vx: 0 }];
+    R.parts = []; R.pops = [];
+    show(null);
+  });
+  $('startBtn').addEventListener('click', () => { audio(); if (S) S.start(); });
+  $('leaveBtn').addEventListener('click', toHome);
+  $('homeBtn').addEventListener('click', toHome);
+  $('againBtn').addEventListener('click', () => {
+    audio();
+    if (mode === 'local') { LG = JJ.newGame(LG.rd + 1); overShown = false; show(null); return; }
+    if (S) { S.pressAgain(); $('againBtn').disabled = true; }
+  });
+  function toHome() {
+    if (S) { S.leave(); S = null; }
+    mode = 'home'; LG = null; overShown = false;
+    $('wait').hidden = true;
+    renderBest();
+    show('home');
+  }
+  $('muteBtn').addEventListener('click', () => { muted = !muted; store.set('jj-mute', muted ? '1' : '0'); syncMute(); if (!muted) audio(); });
+  const FS_ON = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+  const FS_OFF = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+  function fsDocs() { const ds = [document]; try { if (window.parent !== window && window.parent.document) ds.push(window.parent.document); } catch (e) {} return ds; }
+  function fsActive() { return fsDocs().some(d => d.fullscreenElement || d.webkitFullscreenElement); }
+  function fsPaint() { const on = fsActive(); $('fsBtn').querySelector('svg').innerHTML = on ? FS_OFF : FS_ON; $('fsBtn').setAttribute('aria-label', on ? 'Exit full screen (F)' : 'Full screen (F)'); $('fsBtn').title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)'; }
+  function toggleFS() {
+    try {
+      if (fsActive()) { for (const d of fsDocs()) if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); break; } }
+      else { const el = document.documentElement, r = el.requestFullscreen || el.webkitRequestFullscreen; if (r) { const p = r.call(el); if (p && p.catch) p.catch(() => {}); } }
+    } catch (e) {}
+  }
+  $('fsBtn').addEventListener('click', e => { e.stopPropagation(); toggleFS(); });
+  for (const d of fsDocs()) { d.addEventListener('fullscreenchange', fsPaint); d.addEventListener('webkitfullscreenchange', fsPaint); }
+  fsPaint();
+
+  // invite text for the video call chat
+  $('copyBtn').addEventListener('click', () => {
+    if (!S) return;
+    const txt = 'Play Jugnu Jodi with me: https://puruworld.com/games/play.html?id=jugnu-jodi  Room code: ' + S.code;
+    const ok = () => { $('copyNote').textContent = 'Copied. Paste it in your call chat.'; };
+    const no = () => { $('copyNote').textContent = 'Send your friend: puruworld.com/games, Jugnu Jodi, code ' + S.code; };
+    try { navigator.clipboard.writeText(txt).then(ok, no); } catch (e) { no(); }
+  });
+
+  // tilt to fly (phones), for your own firefly in online play
+  const TILT = { on: false, x: 0, y: 0, zx: null, zy: null, n: 0 };
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  function onOri(e) {
+    if (e.gamma == null || e.beta == null) return;
+    TILT.n++;
+    let x = e.gamma, y = e.beta;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    if (ang === 90) { const t = x; x = y; y = -t; } else if (ang === -90 || ang === 270) { const t = x; x = -y; y = t; }
+    TILT.x = x; TILT.y = y;
+    if (TILT.zx === null) { TILT.zx = x; TILT.zy = y; }
+  }
+  function syncTilt() { $('tiltBtn').hidden = !coarse || mode !== 'online'; $('tiltBtn').classList.toggle('on', TILT.on); $('tiltBtn').setAttribute('aria-pressed', String(TILT.on)); $('tiltBtn').title = TILT.on ? 'Tilt is on: tap to steer by finger' : 'Tilt your phone to fly'; }
+  function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
+  $('tiltBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    if (TILT.on) { TILT.on = false; syncTilt(); return; }
+    const go = () => {
+      addEventListener('deviceorientation', onOri);
+      TILT.zx = null; TILT.on = true; const n0 = TILT.n; syncTilt();
+      toast('Hold your phone the way you like, tilt to fly');
+      setTimeout(() => { if (TILT.on && TILT.n === n0) { TILT.on = false; syncTilt(); toast('No tilt sensor found. Drag with your finger instead.'); } }, 1500);
+    };
+    const RP = window.DeviceOrientationEvent && window.DeviceOrientationEvent.requestPermission;
+    if (typeof RP === 'function') RP.call(window.DeviceOrientationEvent).then(s => s === 'granted' ? go() : toast('Tilt was not allowed. Drag with your finger instead.')).catch(() => toast('Tilt was not allowed. Drag with your finger instead.'));
+    else go();
+  });
+  function tiltAxis() {
+    if (!TILT.on || TILT.zx === null) return [0, 0];
+    const f = v => { const a = Math.abs(v); return a < 2 ? 0 : Math.sign(v) * Math.min(1, (a - 2) / 16); };
+    return [f(TILT.x - TILT.zx), f(TILT.y - TILT.zy)];
+  }
+
+  // ---------- per-frame UI ----------
+  function onOver(v) {
+    const sc = v.sc | 0;
+    const isNew = sc > best && sc > 0;
+    if (isNew) { best = sc; store.set('jj-best', String(best)); }
+    $('overNew').hidden = !isNew;
+    $('oScore').textContent = String(sc);
+    $('oLevel').textContent = String(v.lv | 0);
+    $('oCombo').textContent = String(v.bc | 0);
+    $('overBest').textContent = 'Team best on this device: ' + best + ' stars';
+    $('againBtn').disabled = false;
+    $('againStatus').textContent = '';
+    show('over');
+  }
+
+  function uiOnline(v) {
+    const ph = v.ph;
+    const here = S.partnerHere();
+    if (ph === 'lobby' || (S.role === 'g' && !S.s)) {
+      if ($('lobby').hidden && $('over').hidden) show('lobby');
+      if (!$('over').hidden && ph === 'lobby') show('lobby');
+      let msg;
+      if (S.role === 'h') {
+        msg = here ? '<b></b> joined! Fly around together, then start.' : 'Waiting for your friend to join…';
+        $('startBtn').disabled = !here;
+      } else if (S.full) msg = 'That room already has two players.';
+      else if (here) msg = 'Joined <b></b>\u2019s room. Waiting for them to start.';
+      else msg = Date.now() - lookStart > 9000 ? 'Still looking for room ' + S.code + '. Check the code with your friend.' : 'Looking for room ' + S.code + '…';
+      const st = $('lobbyStatus');
+      if (st.dataset.m !== msg + S.partnerName()) {
+        st.dataset.m = msg + S.partnerName();
+        st.innerHTML = msg;
+        const b = st.querySelector('b'); if (b) b.textContent = S.partnerName();
+      }
+      overShown = false;
+    } else if (ph === 'over') {
+      if (!overShown) { overShown = true; onOver(v); }
+      const n = S.againCount();
+      $('againStatus').textContent = n === 1 ? (($('againBtn').disabled) ? 'Waiting for ' + S.partnerName() + '…' : S.partnerName() + ' wants to play again!') : '';
+    } else {
+      if (!$('lobby').hidden || !$('over').hidden) show(null);
+      overShown = false;
+    }
+    const gone = S.role === 'h' ? (!here && ph !== 'lobby') : (S.s && (!here || v.pa));
+    $('wait').hidden = !gone;
+    if (gone) $('waitText').textContent = (S.role === 'g' && here && v.pa) ? 'Waiting for the other player\u2019s connection…' : 'Waiting for ' + S.partnerName() + ' to come back…';
+  }
+
+  // ---------- main loop ----------
+  let last = performance.now(), t = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; t += dt;
+    let v;
+    if (mode === 'online' && S) {
+      move(S.me, 0, dt);
+      S.tick(dt, Date.now());
+      v = S.view(Date.now());
+      while (S.events.length) { const e = S.events.shift(); R.event(e); sfx(e); }
+      uiOnline(v);
+    } else if (mode === 'local' && LG) {
+      move(L[0], 0, dt); move(L[1], 1, dt);
+      JJ.step(LG, dt, [L[0].x, L[0].y], [L[1].x, L[1].y]);
+      if (localRd !== LG.rd) { localRd = LG.rd; localSeen = 0; }
+      for (const e of LG.ev) if (e[0] > localSeen) { localSeen = e[0]; R.event(e); sfx(e); }
+      v = JJ.encode(LG, [L[0].x, L[0].y]);
+      v.items = LG.items; v.cd = LG.cd;
+      const touch = matchMedia('(pointer:coarse)').matches;
+      v.players = [Object.assign({ name: touch ? '' : 'WASD or mouse' }, L[0]), Object.assign({ name: touch ? '' : 'Arrow keys' }, L[1])];
+      if (v.ph === 'over' && !overShown) { overShown = true; onOver(v); }
+    } else {
+      // attract mode behind the start screen
+      const a = { x: W / 2 + Math.cos(t * 0.9) * 200, y: 250 + Math.sin(t * 1.3) * 60, vx: -Math.sin(t * 0.9) * 180 };
+      const b = { x: W / 2 + Math.cos(t * 0.9 + 2.4) * 180, y: 270 + Math.sin(t * 1.1 + 1) * 70, vx: -Math.sin(t * 0.9 + 2.4) * 160 };
+      v = { ph: 'lobby', items: [], players: [a, b], sc: 0, hr: 3, lv: 1, cb: 0 };
+    }
+    if (v.ph === 'count' && lastPh !== 'count') streak = 0;
+    lastPh = v.ph;
+    v.best = best;
+    $('turn').hidden = !(mode !== 'home' && innerHeight > innerWidth);
+    if (syncTilt.m !== mode) { syncTilt.m = mode; syncTilt(); }
+    R.update(dt);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    R.draw(ctx, v, t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  addEventListener('pagehide', () => { if (S) S.leave(); });
+}
+
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>

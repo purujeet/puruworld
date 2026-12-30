@@ -1,5 +1,18 @@
 [
   {
+    "id": "jugnu-jodi",
+    "title": "Jugnu Jodi",
+    "description": "A two-player co-op game for friends. You and a friend are two glowing fireflies sharing one thread: catch the falling stars together, lift the thread away from grumpy storm clouds and don't fly too far apart or it snaps. Create a room, share the 4-letter code and play live on two phones or laptops, no sign-in needed, or play both fireflies on one device. It gets faster every level, so beat your team best.",
+    "tag": "2-Player Co-op",
+    "icon": "group",
+    "status": "live",
+    "added": "2026-12-30",
+    "game": "jugnu-jodi/game.html",
+    "controls": "Mouse, finger or arrow keys (WASD too) to fly your firefly. On a phone you can also tilt to fly. On one device, player 1 uses WASD or the mouse and player 2 the arrow keys, or each player drags a finger. M for sound, F for full screen.",
+    "ownFullscreen": true,
+    "image": "jugnu-jodi/cover.jpg"
+  },
+  {
     "id": "moti-maze",
     "title": "Moti Maze",
     "description": "Roll Moti the glass marble through the endless courtyards of Nimbugarh palace. Tilt your phone to roll, chain sparkle gems, roll around the holes, dodge the spinning tops and find the golden lotus key that opens each gate. Every courtyard gets bigger and trickier, through sunny mornings, rosy dusks, lantern nights and monsoon rain. Beat your own best score.",
