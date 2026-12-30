@@ -1,5 +1,19 @@
 [
   {
+    "id": "moti-maze",
+    "title": "Moti Maze",
+    "description": "Roll Moti the glass marble through the endless courtyards of Nimbugarh palace. Tilt your phone to roll, chain sparkle gems, roll around the holes, dodge the spinning tops and find the golden lotus key that opens each gate. Every courtyard gets bigger and trickier, through sunny mornings, rosy dusks, lantern nights and monsoon rain. Beat your own best score.",
+    "tag": "Tilt Maze",
+    "icon": "blur_circular",
+    "status": "live",
+    "added": "2026-12-30",
+    "game": "moti-maze/game.html",
+    "trailer": "moti-maze/trailer.html",
+    "controls": "Arrow keys or WASD to roll, Space to brake, P to pause, M for sound, F for full screen. On a phone, tilt to roll and hold anywhere to brake, or switch to drag controls.",
+    "ownFullscreen": true,
+    "image": "moti-maze/cover.jpg"
+  },
+  {
     "id": "imli-hop",
     "title": "Imli Hop",
     "description": "Hop, glide and bounce with Tufli the palm squirrel through a tamarind grove that never ends. Every home tree is a new level, from sunny morning to firefly night and monsoon rain, with wider streams, moving branches and more busy bees. Catch mangoes in a row for combos and beat your own best score.",
