@@ -830,7 +830,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
 
   Session.prototype.connect = async function (room) {
     const name = 'jj-' + this.code.toLowerCase();
-    try { this.r = await room.join(name); }
+    try { this.r = await room.join(name, this.role); }
     catch (e) { if (typeof room.presence !== 'function') throw e; this.r = room; this.usingLobby = true; }
     if (this.role === 'h') { this.game = JJ.newGame(0); this.game.ph = 'lobby'; }
     await this.r.presence({ g: 'jj', code: this.code, role: this.role, name: this.name, x: Math.round(this.me.x), y: Math.round(this.me.y) }).catch(() => {});
@@ -987,14 +987,18 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
 </script>
 <script>
 /* Jugnu Jodi - online rooms for puruworld.com, no sign-in needed. Made by puruworld.com
-   Each player sends its small state ("presence") to a shared room topic on a public
-   MQTT relay over secure WebSockets; everyone in the room hears it. Same calls as the
-   room the game used before: join(name) -> { presence, onPeers, leave, connected }. */
+   Two ways to link the players, both free and public:
+   1. Direct link (WebRTC through the PeerJS matchmaker on port 443): fastest.
+   2. Relay (a public MQTT server over secure WebSockets): works when a direct link can't be made.
+   The host listens on both; a guest tries the direct link first, then the relay.
+   Each player sends its small state ("presence"); the other side hears it.
+   join(name, role) -> { presence, onPeers, onConnection, connected, leave }. */
 (function (root) {
   'use strict';
   const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
   const PREFIX = 'puruworld/jugnujodi/v1/';
   const BEAT_MS = 1000, GONE_MS = 4500, MIN_GAP = 45, MAX_BYTES = 6000;
+  const PEER_PREFIX = 'puruworld-jugnujodi-';
 
   function rid(n) {
     const A = 'abcdefghijkmnpqrstuvwxyz23456789';
@@ -1131,13 +1135,166 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     return Promise.resolve();
   };
 
+  // ---------- direct link (PeerJS / WebRTC) ----------
+  function okPresence(d) { return d && typeof d === 'object' && d.p && typeof d.p === 'object' && JSON.stringify(d).length <= MAX_BYTES; }
+
+  function PeerRoom(name, role) {
+    this.role = role;
+    this.hostId = PEER_PREFIX + name;
+    this.me = {};
+    this.links = new Map();   // peer id -> { conn, presence, at }
+    this.listeners = []; this.connListeners = [];
+    this.peer = null; this.selfId = null;
+    this.lastPub = 0; this.timer = null; this.beat = null; this.prune = null;
+    this.closed = false; this.isUp = false;
+  }
+
+  PeerRoom.prototype.open = function () {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const finish = (ok, err) => { if (done) return; done = true; clearTimeout(t); if (ok) resolve(this); else { this.leave(); reject(err || new Error('direct link failed')); } };
+      const t = setTimeout(() => finish(false, new Error('timeout')), this.role === 'h' ? 9000 : 9000);
+      const opts = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
+      const p = this.peer = this.role === 'h' ? new root.Peer(this.hostId, opts) : new root.Peer(opts);
+      p.on('error', e => {
+        if (!done) return finish(false, e);
+        if (e && e.type === 'peer-unavailable') return;
+      });
+      p.on('disconnected', () => { if (!this.closed) { try { p.reconnect(); } catch (e) {} } });
+      p.on('open', id => {
+        this.selfId = id;
+        if (this.role === 'h') {
+          p.on('connection', c => this.attach(c));
+          this.isUp = true;
+          finish(true);
+        } else {
+          const c = p.connect(this.hostId, { serialization: 'json', reliable: false });
+          c.on('open', () => { this.isUp = true; finish(true); });
+          this.attach(c);
+        }
+      });
+      this.beat = setInterval(() => this.publish(true), BEAT_MS);
+      this.prune = setInterval(() => {
+        const now = Date.now(); let ch = false;
+        for (const [k, v] of this.links) if (v.at && now - v.at > GONE_MS + 2000) { try { v.conn.close(); } catch (e) {} this.links.delete(k); ch = true; }
+        if (ch) this.emit();
+        if (this.role === 'g') this.setUp(!!this.links.size);
+      }, 700);
+    });
+  };
+
+  PeerRoom.prototype.attach = function (c) {
+    const id = c.peer;
+    c.on('open', () => {
+      if (this.links.size >= 4 && !this.links.has(id)) { try { c.close(); } catch (e) {} return; }
+      this.links.set(id, { conn: c, presence: Object.freeze({}), at: Date.now() });
+      try { c.send({ p: this.me }); } catch (e) {}
+      this.emit();
+    });
+    c.on('data', d => {
+      if (!okPresence(d)) return;
+      const l = this.links.get(id);
+      if (!l) return;
+      l.presence = Object.freeze(d.p); l.at = Date.now();
+      this.emit();
+    });
+    const gone = () => { if (this.links.delete(id)) this.emit(); };
+    c.on('close', gone);
+    c.on('error', gone);
+  };
+
+  PeerRoom.prototype.setUp = NamedRoom.prototype.setUp;
+  PeerRoom.prototype.emit = NamedRoom.prototype.emit;
+  PeerRoom.prototype.presence = NamedRoom.prototype.presence;
+  PeerRoom.prototype.onPeers = NamedRoom.prototype.onPeers;
+  PeerRoom.prototype.onConnection = NamedRoom.prototype.onConnection;
+  PeerRoom.prototype.connected = NamedRoom.prototype.connected;
+
+  PeerRoom.prototype.list = function () {
+    const out = [Object.freeze({ peer: this.selfId || 'me', by: null, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, this.me)), updatedAt: Date.now() })];
+    for (const [k, v] of this.links) if (v.presence && Object.keys(v.presence).length) out.push(Object.freeze({ peer: k, by: null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: v.presence, updatedAt: v.at }));
+    return out;
+  };
+
+  PeerRoom.prototype.publish = function (force) {
+    if (this.closed) return;
+    const now = Date.now();
+    if (!force && now - this.lastPub < MIN_GAP) {
+      if (!this.timer) this.timer = setTimeout(() => { this.timer = null; this.publish(true); }, MIN_GAP);
+      return;
+    }
+    this.lastPub = now;
+    const msg = { p: this.me };
+    for (const v of this.links.values()) { try { if (v.conn.open) v.conn.send(msg); } catch (e) {} }
+  };
+
+  PeerRoom.prototype.leave = function () {
+    if (this.closed) return Promise.resolve();
+    this.closed = true;
+    clearInterval(this.beat); clearInterval(this.prune); clearTimeout(this.timer);
+    for (const v of this.links.values()) { try { v.conn.close(); } catch (e) {} }
+    try { if (this.peer) this.peer.destroy(); } catch (e) {}
+    return Promise.resolve();
+  };
+
+  // ---------- host listens on both ways at once ----------
+  function BothRoom(rooms) {
+    this.rooms = rooms;
+    this.listeners = []; this.connListeners = [];
+    this.lists = rooms.map(() => []);
+    rooms.forEach((r, i) => this.attach(r, i));
+  }
+  BothRoom.prototype.attach = function (r, i) {
+    this.lists[i] = this.lists[i] || [];
+    r.onPeers(ch => { this.lists[i] = ch.peers; this.emit(); });
+  };
+  BothRoom.prototype.add = function (r) {
+    if (this.closed) { r.leave(); return; }
+    this.rooms.push(r);
+    r.me = Object.assign({}, this.rooms[0].me);
+    r.publish(true);
+    this.attach(r, this.rooms.length - 1);
+  };
+  BothRoom.prototype.emit = function () {
+    const seen = new Set(); const out = []; let mine = false;
+    for (const l of this.lists) for (const p of l) {
+      if (p.sameTab) { if (mine) continue; mine = true; }
+      if (seen.has(p.peer)) continue; seen.add(p.peer); out.push(p);
+    }
+    this.listeners.forEach(f => { try { f({ peers: out, joined: [], left: [], updated: [] }); } catch (e) {} });
+  };
+  BothRoom.prototype.presence = function (patch) { this.rooms.forEach(r => r.presence(patch)); return Promise.resolve(); };
+  BothRoom.prototype.onPeers = function (fn) { this.listeners.push(fn); setTimeout(() => this.emit(), 0); return () => { this.listeners = this.listeners.filter(f => f !== fn); }; };
+  BothRoom.prototype.onConnection = function (fn) { setTimeout(() => fn(true), 0); return () => {}; };
+  BothRoom.prototype.connected = function () { return this.rooms.some(r => r.connected()); };
+  BothRoom.prototype.leave = function () { this.closed = true; this.rooms.forEach(r => r.leave()); return Promise.resolve(); };
+
+  async function openRelay(name) { if (!root.mqtt) throw new Error('relay library missing'); const r = new NamedRoom(name); try { await r.open(); } catch (e) { r.leave(); throw e; } return r; }
+  async function openDirect(name, role) { if (!root.Peer) throw new Error('direct library missing'); return new PeerRoom(name, role).open(); }
+
   const Net = {
-    available() { return !!root.mqtt; },
-    async join(name) {
-      if (!root.mqtt) throw new Error('relay library missing');
-      const r = new NamedRoom(name);
-      await r.open();
-      return r;
+    mode: '',
+    available() { return !!(root.mqtt || root.Peer); },
+    async join(name, role) {
+      if (role === 'h') {
+        // Open both; go as soon as one works, add the other when it's ready.
+        const d = openDirect(name, 'h'), r = openRelay(name);
+        let both = null, got = false;
+        const extra = [];
+        const first = await new Promise((resolve, reject) => {
+          let fails = 0;
+          const fail = () => { if (++fails === 2) reject(new Error('no way to connect')); };
+          const ok = x => { if (!got) { got = true; resolve(x); } else if (both) both.add(x); else extra.push(x); };
+          d.then(ok, fail);
+          r.then(ok, fail);
+        });
+        both = new BothRoom([first]);
+        extra.forEach(x => both.add(x));
+        Net.mode = first instanceof PeerRoom ? 'direct' : 'relay';
+        return both;
+      }
+      try { const x = await openDirect(name, 'g'); Net.mode = 'direct'; return x; }
+      catch (e) { const x = await openRelay(name); Net.mode = 'relay'; return x; }
     }
   };
 
@@ -1327,9 +1484,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
   function getRoom() {
     if (!roomP) {
       roomP = (async () => {
-        if (!window.mqtt) await loadScript('https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js');
-        if (!window.mqtt) await loadScript('https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js');
-        return window.mqtt ? JJNet : null;
+        const one = async (name, urls) => { for (const u of urls) { if (window[name]) break; await loadScript(u); } };
+        await Promise.all([
+          one('Peer', ['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js']),
+          one('mqtt', ['https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js', 'https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js'])
+        ]);
+        return JJNet.available() ? JJNet : null;
       })();
     }
     return roomP;
