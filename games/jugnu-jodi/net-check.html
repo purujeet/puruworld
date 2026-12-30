@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>net check</title>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script></head>
+<body style="font:16px monospace;background:#fff"><h1>net check</h1><ul id="o"></ul>
+<script>
+const o=document.getElementById('o');
+function log(k,v){let li=document.getElementById(k);if(!li){li=document.createElement('li');li.id=k;o.appendChild(li)}li.textContent=k+': '+v}
+log('libs','mqtt '+(!!window.mqtt)+' peer '+(!!window.Peer)+' RTCPeerConnection '+(typeof RTCPeerConnection));
+['wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://broker.emqx.io:443/mqtt'].forEach(u=>{
+  log(u,'trying');const t0=Date.now();
+  try{const c=mqtt.connect(u,{connectTimeout:12000,reconnectPeriod:0,clientId:'chk'+Math.random().toString(36).slice(2,10)});
+  c.on('connect',()=>{log(u,'CONNECTED in '+(Date.now()-t0)+'ms');c.end(true)});
+  c.on('error',e=>log(u,'error '+(e&&e.message)));c.on('close',()=>{const li=document.getElementById(u);if(li&&!/CONNECTED/.test(li.textContent))log(u,'closed after '+(Date.now()-t0)+'ms')})}catch(e){log(u,'throw '+e.message)}
+});
+// webrtc loopback
+try{const a=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}),b=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+a.onicecandidate=e=>e.candidate&&b.addIceCandidate(e.candidate);b.onicecandidate=e=>e.candidate&&a.addIceCandidate(e.candidate);
+const ch=a.createDataChannel('x');ch.onopen=()=>log('webrtc loopback','OPEN');
+a.onconnectionstatechange=()=>log('webrtc state',a.connectionState);
+a.createOffer().then(x=>a.setLocalDescription(x)).then(()=>b.setRemoteDescription(a.localDescription)).then(()=>b.createAnswer()).then(x=>b.setLocalDescription(x)).then(()=>a.setRemoteDescription(b.localDescription)).catch(e=>log('webrtc','err '+e.message));
+setTimeout(()=>{if(!/OPEN/.test((document.getElementById('webrtc loopback')||{}).textContent||''))log('webrtc loopback','not open after 10s')},10000)}catch(e){log('webrtc','throw '+e.message)}
+// peerjs signaling
+try{const p=new Peer({debug:0});p.on('open',id=>log('peerjs signaling','open '+id));p.on('error',e=>log('peerjs signaling','error '+e.type))}catch(e){log('peerjs','throw '+e.message)}
+</script></body></html>
