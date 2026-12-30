@@ -995,7 +995,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
    join(name, role) -> { presence, onPeers, onConnection, connected, leave }. */
 (function (root) {
   'use strict';
-  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  // Several public relays at once: players meet on whichever ones both can reach.
+  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
   const PREFIX = 'puruworld/jugnujodi/v1/';
   const BEAT_MS = 1000, GONE_MS = 4500, MIN_GAP = 45, MAX_BYTES = 6000;
   const PEER_PREFIX = 'puruworld-jugnujodi-';
@@ -1021,45 +1022,47 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     });
   }
 
-  function NamedRoom(name) {
+  function NamedRoom(name, id) {
     this.name = name;
-    this.peer = rid(12);
+    this.peer = id || rid(12);
     this.base = PREFIX + name + '/';
     this.me = {};
     this.peers = new Map();
     this.listeners = [];
     this.connListeners = [];
-    this.client = null;
+    this.clients = [];
     this.lastPub = 0; this.timer = null; this.beat = null; this.prune = null;
     this.closed = false;
     this.isUp = false;
   }
 
-  NamedRoom.prototype.open = async function () {
+  NamedRoom.prototype.open = function () {
     const opts = {
-      clientId: 'jj_' + this.peer, clean: true, keepalive: 20, reconnectPeriod: 2000, connectTimeout: 7000,
+      clientId: 'jj_' + this.peer.slice(-20) + '_' + rid(4), clean: true, keepalive: 20, reconnectPeriod: 3000, connectTimeout: 9000,
       will: { topic: this.base + this.peer, payload: '', qos: 0, retain: false }
     };
-    let lastErr = null;
-    for (const url of BROKERS) {
-      try { this.client = await connectOne(url, opts, 8000); break; }
-      catch (e) { lastErr = e; }
-    }
-    if (!this.client) throw lastErr || new Error('no relay');
-    const c = this.client;
-    this.isUp = true;
-    c.on('message', (topic, payload) => this.onMessage(topic, payload));
-    c.on('connect', () => { this.setUp(true); c.subscribe(this.base + '+'); this.publish(true); });
-    c.on('close', () => this.setUp(false));
-    c.on('offline', () => this.setUp(false));
-    await new Promise((res, rej) => c.subscribe(this.base + '+', { qos: 0 }, e => e ? rej(e) : res()));
     this.beat = setInterval(() => this.publish(true), BEAT_MS);
     this.prune = setInterval(() => {
       const now = Date.now(); let ch = false;
       for (const [k, v] of this.peers) if (now - v.at > GONE_MS) { this.peers.delete(k); ch = true; }
       if (ch) this.emit();
+      this.setUp(this.clients.some(c => c.connected));
     }, 700);
-    this.emit();
+    return new Promise((resolve, reject) => {
+      let fails = 0, done = false;
+      BROKERS.forEach(url => {
+        connectOne(url, opts, 10000).then(c => {
+          if (this.closed) { try { c.end(true); } catch (e) {} return; }
+          this.clients.push(c);
+          c.on('message', (topic, payload) => this.onMessage(topic, payload));
+          c.on('connect', () => { try { c.subscribe(this.base + '+'); } catch (e) {} });
+          c.subscribe(this.base + '+', { qos: 0 }, () => {
+            this.publish(true);
+            if (!done) { done = true; this.isUp = true; this.emit(); resolve(this); }
+          });
+        }, () => { if (++fails === BROKERS.length && !done) { done = true; reject(new Error('no relay reachable')); } });
+      });
+    });
   };
 
   NamedRoom.prototype.setUp = function (v) {
@@ -1071,7 +1074,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
   NamedRoom.prototype.onMessage = function (topic, payload) {
     if (this.closed || topic.indexOf(this.base) !== 0) return;
     const id = topic.slice(this.base.length);
-    if (!/^[a-z0-9]{6,20}$/.test(id) || id === this.peer) return;
+    if (!/^[a-z0-9-]{6,60}$/.test(id) || id === this.peer) return;
     if (!payload || payload.length === 0) { if (this.peers.delete(id)) this.emit(); return; }
     if (payload.length > MAX_BYTES) return;
     let msg;
@@ -1093,14 +1096,15 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
   };
 
   NamedRoom.prototype.publish = function (force) {
-    if (this.closed || !this.client) return;
+    if (this.closed || !this.clients.length) return;
     const now = Date.now();
     if (!force && now - this.lastPub < MIN_GAP) {
       if (!this.timer) this.timer = setTimeout(() => { this.timer = null; this.publish(true); }, MIN_GAP);
       return;
     }
     this.lastPub = now;
-    try { this.client.publish(this.base + this.peer, JSON.stringify({ p: this.me }), { qos: 0, retain: false }); } catch (e) {}
+    const msg = JSON.stringify({ p: this.me });
+    for (const c of this.clients) { if (c.connected) { try { c.publish(this.base + this.peer, msg, { qos: 0, retain: false }); } catch (e) {} } }
   };
 
   NamedRoom.prototype.presence = function (patch) {
@@ -1127,8 +1131,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     if (this.closed) return Promise.resolve();
     this.closed = true;
     clearInterval(this.beat); clearInterval(this.prune); clearTimeout(this.timer);
-    const c = this.client;
-    if (c) {
+    for (const c of this.clients) {
       try { c.publish(this.base + this.peer, '', { qos: 0, retain: false }, () => { try { c.end(); } catch (e) {} }); }
       catch (e) { try { c.end(true); } catch (x) {} }
     }
@@ -1138,9 +1141,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
   // ---------- direct link (PeerJS / WebRTC) ----------
   function okPresence(d) { return d && typeof d === 'object' && d.p && typeof d.p === 'object' && JSON.stringify(d).length <= MAX_BYTES; }
 
-  function PeerRoom(name, role) {
+  function PeerRoom(name, role, id) {
     this.role = role;
     this.hostId = PEER_PREFIX + name;
+    this.myId = id;
     this.me = {};
     this.links = new Map();   // peer id -> { conn, presence, at }
     this.listeners = []; this.connListeners = [];
@@ -1153,9 +1157,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     return new Promise((resolve, reject) => {
       let done = false;
       const finish = (ok, err) => { if (done) return; done = true; clearTimeout(t); if (ok) resolve(this); else { this.leave(); reject(err || new Error('direct link failed')); } };
-      const t = setTimeout(() => finish(false, new Error('timeout')), this.role === 'h' ? 9000 : 9000);
+      const t = setTimeout(() => finish(false, new Error('timeout')), 20000);
       const opts = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
-      const p = this.peer = this.role === 'h' ? new root.Peer(this.hostId, opts) : new root.Peer(opts);
+      const p = this.peer = new root.Peer(this.role === 'h' ? this.hostId : this.myId, opts);
       p.on('error', e => {
         if (!done) return finish(false, e);
         if (e && e.type === 'peer-unavailable') return;
@@ -1256,11 +1260,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     this.attach(r, this.rooms.length - 1);
   };
   BothRoom.prototype.emit = function () {
-    const seen = new Set(); const out = []; let mine = false;
+    const byId = new Map(); let mine = null;
     for (const l of this.lists) for (const p of l) {
-      if (p.sameTab) { if (mine) continue; mine = true; }
-      if (seen.has(p.peer)) continue; seen.add(p.peer); out.push(p);
+      if (p.sameTab) { if (!mine) mine = p; continue; }
+      const o = byId.get(p.peer);
+      if (!o || (p.updatedAt || 0) > (o.updatedAt || 0)) byId.set(p.peer, p);
     }
+    const out = (mine ? [mine] : []).concat([...byId.values()]);
     this.listeners.forEach(f => { try { f({ peers: out, joined: [], left: [], updated: [] }); } catch (e) {} });
   };
   BothRoom.prototype.presence = function (patch) { this.rooms.forEach(r => r.presence(patch)); return Promise.resolve(); };
@@ -1269,32 +1275,28 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
   BothRoom.prototype.connected = function () { return this.rooms.some(r => r.connected()); };
   BothRoom.prototype.leave = function () { this.closed = true; this.rooms.forEach(r => r.leave()); return Promise.resolve(); };
 
-  async function openRelay(name) { if (!root.mqtt) throw new Error('relay library missing'); const r = new NamedRoom(name); try { await r.open(); } catch (e) { r.leave(); throw e; } return r; }
-  async function openDirect(name, role) { if (!root.Peer) throw new Error('direct library missing'); return new PeerRoom(name, role).open(); }
+  async function openRelay(name, id) { if (!root.mqtt) throw new Error('relay library missing'); const r = new NamedRoom(name, id); try { await r.open(); } catch (e) { r.leave(); throw e; } return r; }
+  async function openDirect(name, role, id) { if (!root.Peer) throw new Error('direct library missing'); return new PeerRoom(name, role, id).open(); }
 
   const Net = {
-    mode: '',
     available() { return !!(root.mqtt || root.Peer); },
+    // Open the direct link and the relays together, with one id for this player.
+    // Go as soon as one works; the other joins in when it's ready.
     async join(name, role) {
-      if (role === 'h') {
-        // Open both; go as soon as one works, add the other when it's ready.
-        const d = openDirect(name, 'h'), r = openRelay(name);
-        let both = null, got = false;
-        const extra = [];
-        const first = await new Promise((resolve, reject) => {
-          let fails = 0;
-          const fail = () => { if (++fails === 2) reject(new Error('no way to connect')); };
-          const ok = x => { if (!got) { got = true; resolve(x); } else if (both) both.add(x); else extra.push(x); };
-          d.then(ok, fail);
-          r.then(ok, fail);
-        });
-        both = new BothRoom([first]);
-        extra.forEach(x => both.add(x));
-        Net.mode = first instanceof PeerRoom ? 'direct' : 'relay';
-        return both;
-      }
-      try { const x = await openDirect(name, 'g'); Net.mode = 'direct'; return x; }
-      catch (e) { const x = await openRelay(name); Net.mode = 'relay'; return x; }
+      const id = role === 'h' ? PEER_PREFIX + name : 'jjg-' + rid(12);
+      const d = openDirect(name, role, id), r = openRelay(name, id);
+      let both = null, got = false;
+      const extra = [];
+      const first = await new Promise((resolve, reject) => {
+        let fails = 0;
+        const fail = () => { if (++fails === 2) reject(new Error('no way to connect')); };
+        const ok = x => { if (!got) { got = true; resolve(x); } else if (both) both.add(x); else extra.push(x); };
+        d.then(ok, fail);
+        r.then(ok, fail);
+      });
+      both = new BothRoom([first]);
+      extra.forEach(x => both.add(x));
+      return both;
     }
   };
 
