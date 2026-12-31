@@ -1,5 +1,19 @@
 [
   {
+    "id": "chamki-gola",
+    "title": "Chamki Gola",
+    "description": "Roll Chamki, a glowing glass ball, along neon skyways floating among the stars. Tilt your phone to steer, leap the gaps off ramps, slip past sliding blocks, pick a lane on split skyways and dodge spinning bars. Collect sparkle stars to unlock six glowing balls. Each skyway is longer and faster, with three hearts per run. Beat your own best score.",
+    "tag": "Neon Roller",
+    "icon": "sports_baseball",
+    "status": "live",
+    "added": "2026-12-31",
+    "game": "chamki-gola/game.html",
+    "trailer": "chamki-gola/trailer.html",
+    "controls": "Tilt your phone to steer and tip it forward to speed up, or drag left and right. On a computer, arrow keys or A and D to steer, up and down to change speed, P to pause, M for sound, F for full screen.",
+    "ownFullscreen": true,
+    "image": "chamki-gola/cover.jpg"
+  },
+  {
     "id": "rail-rani",
     "title": "Rail Rani",
     "description": "Steer Rani the little steam engine around the town of Chhukpur. Pick up passengers, drop them at the station of their colour, and bring same colours together for big points. Every passenger adds a carriage, so steer clear of your own tail, the fences and the wandering cows. Each town is bigger and faster, through mustard mornings, golden dusks, starry nights and monsoon rain. Beat your own best score.",
