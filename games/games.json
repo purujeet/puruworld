@@ -32,15 +32,15 @@
   {
     "id": "tejveer",
     "title": "Tejveer",
-    "description": "Run, leap, climb and duel through the sandstone halls of Kesarkot as Prince Tejveer. The trickster Mayavi has turned the palace guards into wooden puppets and hidden the golden keys. Grab ledges, dodge spikes, swinging maces, fire vents and crumbling tiles, beat the closing gates, block and strike in sword duels, and face the giant puppet captain every fourth hall. Endless halls from dawn to moonlit night. Beat your own best score.",
-    "tag": "Palace Adventure",
+    "description": "A treasure hunt in 25 missions. Help Prince Tejveer find the lost treasure of Kesarkot before the trickster Mayavi does. Run, leap, climb and duel wooden puppet guards through sandstone palace halls, collect a piece of the treasure map in every mission, open each door with a golden key and face giant puppet captains, from dawn to moonlit night and into the hidden vault. Progress saves in your browser, and save codes let you carry on from any device. Beat your own best score.",
+    "tag": "Treasure Hunt",
     "icon": "castle",
     "status": "live",
     "bestOn": "computer",
     "added": "2026-12-31",
     "game": "tejveer/game.html",
     "trailer": "tejveer/trailer.html",
-    "controls": "Arrow keys or A and D to run, Up, W or Space to jump, grab a ledge and climb, Down or S to hang off an edge. J, X or left click to strike with the sword, K, C or right click to block. P to pause, M for sound, F for full screen. On a phone, use the on-screen buttons.",
+    "controls": "Arrow keys or A and D to run, Up, W or Space to jump, grab a ledge and climb, Down or S to hang off an edge. J, X or left click to strike with the sword, K, C or right click to block. An arrow at the screen edge points to what you still need. P to pause, M for sound, F for full screen. On a phone, use the on-screen buttons.",
     "ownFullscreen": true,
     "image": "tejveer/cover.jpg"
   },
