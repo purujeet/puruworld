@@ -69,6 +69,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
 @media (max-height:520px){.card{padding:14px 18px}h1{font-size:34px}.how{display:none}.code{font-size:44px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
+<style>body.demo #home,body.demo #lobby,body.demo #over,body.demo .tools,body.demo .pw-badge,body.demo #turn,body.demo #wait{display:none!important}</style>
 </head>
 <body>
 
@@ -1675,6 +1676,51 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
     if (gone) $('waitText').textContent = (S.role === 'g' && here && v.pa) ? 'Waiting for the other player\u2019s connection…' : 'Waiting for ' + S.partnerName() + ' to come back…';
   }
 
+  // ---------- trailer mode (?demo): both fireflies fly themselves ----------
+  const DEMO = /[?&]demo/.test(location.search);
+  let demoPause = false, demoOver = 0, botCx = 480, botY = 330, botSpan = 360;
+  function botMove(dt) {
+    if (!LG) return;
+    const items = LG.items, lv = LG.lv;
+    let bestCx = botCx, bestS = -1e9;
+    for (let cx = 200; cx <= 760; cx += 20) {
+      let sc = -Math.abs(cx - botCx) * 0.004;
+      for (const it of items) {
+        const vy = it[5]; if (vy <= 0) continue;
+        const tt = (botY - it[3]) / vy; if (tt < 0 || tt > 2.6) continue;
+        let x = it[2] + it[4] * tt; if (x < 0) x = -x; if (x > 960) x = 1920 - x;
+        const r = [15, 22, 17, 30, 12][it[1]];
+        const inside = x > cx - botSpan / 2 - r * 0.3 && x < cx + botSpan / 2 + r * 0.3;
+        const w = 1 / (0.6 + tt);
+        if (it[1] === 3) { if (x > cx - botSpan / 2 - r - 24 && x < cx + botSpan / 2 + r + 24) sc -= 9 * w; }
+        else if (inside) sc += (it[1] === 1 ? 4 : it[1] === 4 ? 3 : it[1] === 2 ? 2 : 1) * w;
+      }
+      if (sc > bestS) { bestS = sc; bestCx = cx; }
+    }
+    // if a cloud is about to touch the line wherever we stand, hop up or down out of its way
+    let dodge = 0;
+    for (const it of items) if (it[1] === 3) { const dy = it[3] - botY; if (dy > -70 && dy < 40 && it[2] > botCx - botSpan / 2 - 40 && it[2] < botCx + botSpan / 2 + 40) dodge = dy < -20 ? 1 : -1; }
+    const ty = 330 + Math.sin(LG.t * 0.7) * 40 + dodge * 120;
+    const sp = 520 * dt;
+    botCx += Math.max(-sp, Math.min(sp, bestCx - botCx));
+    botY += Math.max(-sp, Math.min(sp, ty - botY));
+    botSpan = 330 + Math.sin(LG.t * 0.5) * 50 - Math.min(80, lv * 6);
+    const tilt = Math.sin(LG.t * 0.9) * 30;
+    const tgt = [[botCx - botSpan / 2, botY - tilt], [botCx + botSpan / 2, botY + tilt]];
+    for (let i = 0; i < 2; i++) { const f = L[i], ox = f.x; f.x += (tgt[i][0] - f.x) * Math.min(1, dt * 7); f.y += (tgt[i][1] - f.y) * Math.min(1, dt * 7); f.vx = (f.x - ox) / Math.max(dt, 1e-3); }
+  }
+  if (DEMO) {
+    document.body.classList.add('demo');
+    mode = 'local'; LG = JJ.newGame(1); localSeen = 0; localRd = -1; overShown = false; lastPh = '';
+    L = [{ x: 300, y: 330, vx: 0 }, { x: 660, y: 330, vx: 0 }];
+    show(null);
+    addEventListener('message', e => {
+      const d = e.data; if (!d || !d.jj) return;
+      if (d.jj === 'pause') demoPause = !!d.on;
+      if (d.jj === 'restart') { LG = JJ.newGame((LG ? LG.rd : 0) + 1); if (d.lv > 1) { LG.lv = d.lv; LG.sc = JJ.levelTarget ? JJ.levelTarget(d.lv - 1) : 0; } if (d.skip) { LG.ph = 'play'; LG.cd = 0; } demoOver = 0; }
+    });
+  }
+
   // ---------- main loop ----------
   let last = performance.now(), t = 0;
   function frame(now) {
@@ -1688,15 +1734,17 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
       while (S.events.length) { const e = S.events.shift(); R.event(e); sfx(e); }
       uiOnline(v);
     } else if (mode === 'local' && LG) {
-      move(L[0], 0, dt); move(L[1], 1, dt);
-      JJ.step(LG, dt, [L[0].x, L[0].y], [L[1].x, L[1].y]);
+      if (DEMO) { if (!demoPause) { botMove(dt); JJ.step(LG, dt, [L[0].x, L[0].y], [L[1].x, L[1].y]); } }
+      else { move(L[0], 0, dt); move(L[1], 1, dt);
+      JJ.step(LG, dt, [L[0].x, L[0].y], [L[1].x, L[1].y]); }
       if (localRd !== LG.rd) { localRd = LG.rd; localSeen = 0; }
       for (const e of LG.ev) if (e[0] > localSeen) { localSeen = e[0]; R.event(e); sfx(e); }
       v = JJ.encode(LG, [L[0].x, L[0].y]);
       v.items = LG.items; v.cd = LG.cd;
       const touch = matchMedia('(pointer:coarse)').matches;
-      v.players = [Object.assign({ name: touch ? '' : 'WASD or mouse' }, L[0]), Object.assign({ name: touch ? '' : 'Arrow keys' }, L[1])];
-      if (v.ph === 'over' && !overShown) { overShown = true; onOver(v); }
+      v.players = [Object.assign({ name: (touch || DEMO) ? '' : 'WASD or mouse' }, L[0]), Object.assign({ name: (touch || DEMO) ? '' : 'Arrow keys' }, L[1])];
+      if (DEMO && v.ph === 'over') { demoOver += dt; if (demoOver > 2.5) { LG = JJ.newGame(LG.rd + 1); demoOver = 0; } }
+      else if (v.ph === 'over' && !overShown) { overShown = true; onOver(v); }
     } else {
       // attract mode behind the start screen
       const a = { x: W / 2 + Math.cos(t * 0.9) * 200, y: 250 + Math.sin(t * 1.3) * 60, vx: -Math.sin(t * 0.9) * 180 };

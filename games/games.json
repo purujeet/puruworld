@@ -54,6 +54,7 @@
     "bestOn": "both",
     "added": "2026-12-30",
     "game": "jugnu-jodi/game.html",
+    "trailer": "jugnu-jodi/trailer.html",
     "controls": "Mouse, finger or arrow keys (WASD too) to fly your firefly. On a phone you can also tilt to fly. On one device, player 1 uses WASD or the mouse and player 2 the arrow keys, or each player drags a finger. M for sound, F for full screen.",
     "ownFullscreen": true,
     "image": "jugnu-jodi/cover.jpg"
