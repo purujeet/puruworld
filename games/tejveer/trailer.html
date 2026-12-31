@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tejveer trailer</title>
+<meta name="description" content="An animated trailer for Tejveer, an original palace adventure game. About a minute of real gameplay with a sitar and tabla score: Prince Tejveer running, leaping, climbing and duelling wooden puppet guards through the sandstone halls of Kesarkot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff6e4;--line:rgba(255,201,74,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1a0b05;color:var(--ink);font:16px/1.5 'Baloo 2',system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+#veil{position:fixed;inset:0;background:#1a0b05;opacity:1;transition:opacity .9s;pointer-events:none;z-index:2}
+.lb{position:fixed;left:0;right:0;height:8vh;background:#000;z-index:2;transition:transform .8s;pointer-events:none}
+#lt{top:0;transform:translateY(-100%)}#lb{bottom:0;transform:translateY(100%)}
+body.cine #lt,body.cine #lb{transform:none}
+.cap{position:fixed;left:50%;bottom:14vh;transform:translate(-50%,20px);z-index:3;text-align:center;opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1);pointer-events:none;width:min(92vw,900px)}
+.cap.on{opacity:1;transform:translate(-50%,0)}
+.cap b{display:block;font-weight:800;font-size:clamp(30px,6vw,62px);line-height:1.05;background:linear-gradient(180deg,#fff8dc,#ffc94a 60%,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(60,20,0,.8)) drop-shadow(0 0 16px rgba(0,0,0,.6))}
+.cap span{display:block;font-weight:700;font-size:clamp(16px,2.5vw,24px);color:#ffe9c4;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+h1{font:800 clamp(56px,11vw,120px)/1 'Baloo 2',sans-serif;margin:0;background:linear-gradient(180deg,#fff8dc 6%,#ffd36b 48%,#ff8a1f 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(90,30,0,.7)) drop-shadow(0 0 26px rgba(255,170,60,.45))}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px;z-index:5;background:radial-gradient(ellipse at center,rgba(26,11,5,.35),rgba(16,5,0,.88))}
+.ov[hidden]{display:none}
+.ov p{margin:0;color:#f0d9b5;max-width:30em}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button,a.b{font:800 18px 'Baloo 2',sans-serif;color:#3a1a00;background:linear-gradient(180deg,#ffe07a,#ffb21f 55%,#f08a10);border:0;border-radius:16px;min-height:50px;padding:10px 28px;cursor:pointer;box-shadow:0 6px 0 #a85a00,0 10px 24px rgba(0,0,0,.35);text-decoration:none;display:inline-flex;align-items:center}
+button.alt,a.b.alt{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,220,160,.3)}
+button:focus-visible,a.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#ffc94a,#ff8a1f);width:0;z-index:4}
+#ctl{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:6}
+#ctl button{min-height:44px;padding:6px 14px;font-size:14px;background:rgba(40,16,4,.62);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+#ttl{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;opacity:0;transition:opacity .9s;pointer-events:none;text-align:center;background:radial-gradient(ellipse at center,rgba(20,6,0,.6) 0,rgba(20,6,0,.3) 40%,rgba(20,6,0,0) 70%)}
+#ttl.on{opacity:1}
+#ttl p{margin:6px 0 0;font-weight:700;font-size:clamp(16px,2.8vw,26px);color:#ffe2b0;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.pw-credit{font-size:14px!important;letter-spacing:.3px;color:#e8cfa8!important}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<iframe id="game" src="game.html?demo=1" title="Tejveer gameplay" tabindex="-1" aria-hidden="true"></iframe>
+<div id="veil"></div>
+<div class="lb" id="lt"></div><div class="lb" id="lb"></div>
+<div id="ttl"><h1>Tejveer</h1><p>A palace adventure in Kesarkot</p></div>
+<div class="cap" id="cap"><b id="capB"></b><span id="capS"></span></div>
+<div id="bar"></div>
+<div id="ctl" hidden><button id="bPause">Pause</button><button id="bMute">Sound off</button></div>
+<div class="ov" id="start">
+  <h1>Tejveer</h1>
+  <p>The trailer runs about a minute, with sound.</p>
+  <div class="row"><button id="bPlay">Play trailer</button></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+</div>
+<div class="ov" id="end" hidden>
+  <h1>Tejveer</h1>
+  <p>Run, leap, climb and duel through endless palace halls. Find every golden key and beat your own best score.</p>
+  <div class="row"><button class="alt" id="bReplay">Watch again</button><a class="b" id="bGame" href="../play.html?id=tejveer" target="_top">Play the game</a></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fr=$('game');
+const post=m=>{try{fr.contentWindow.postMessage(m,'*')}catch(e){}};
+/* ---------- audio: tanpura drone, tabla and a plucked raga line, all synthesized here ---------- */
+let AC=null,master=null,verb=null,muted=false,noiseBuf=null;const KS={};
+const SA=146.83,SCALE=[0,2,4,6,7,9,11];const noteF=(d,o)=>SA*Math.pow(2,(SCALE[((d%7)+7)%7]+12*(Math.floor(d/7)+(o||0)))/12);
+function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}master=AC.createGain();master.gain.value=muted?0:.7;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ verb=AC.createConvolver();const L=Math.floor(AC.sampleRate*2.4),ir=AC.createBuffer(2,L,AC.sampleRate);for(let ch=0;ch<2;ch++){const b=ir.getChannelData(ch);for(let i=0;i<L;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}verb.buffer=ir;const vg=AC.createGain();vg.gain.value=.35;verb.connect(vg);vg.connect(master);
+ for(let k=-3;k<14;k++){const f=noteF(k,1),sr=AC.sampleRate,N=Math.floor(sr*1.8),b=AC.createBuffer(1,N,sr),dd=b.getChannelData(0),P=Math.round(sr/f),ring=new Float32Array(P);for(let i=0;i<P;i++)ring[i]=Math.random()*2-1;let ix=0;for(let i=0;i<N;i++){const cur=ring[ix],nx=ring[(ix+1)%P];ring[ix]=(cur+nx)*.5*.996;dd[i]=cur*.8+Math.tanh(cur*3)*.2;ix=(ix+1)%P}KS[k]=b}}
+function env(g,at,a,p,dec){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(p,at+a);g.gain.exponentialRampToValueAtTime(.0001,at+a+dec)}
+function tone(f,dur,type,vol,at,glide,cut,wet){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(glide)o.frequency.exponentialRampToValueAtTime(f*glide,at+dur);let n=o;if(cut){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);env(g,at,.005,vol,dur);g.connect(master);if(wet){const w=AC.createGain();w.gain.value=wet;g.connect(w);w.connect(verb)}o.start(at);o.stop(at+dur+.05)}
+function hit(freq,dur,vol,at,type,q){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=freq;fl.Q.value=q||1;const g=AC.createGain();s.connect(fl);fl.connect(g);env(g,at,.003,vol,dur);g.connect(master);s.start(at);s.stop(at+dur+.05)}
+function pluck(d,vol,at){if(!AC||!KS[d])return;const s=AC.createBufferSource();s.buffer=KS[d];const g=AC.createGain();g.gain.value=vol;s.connect(g);g.connect(master);const w=AC.createGain();w.gain.value=.5;g.connect(w);w.connect(verb);s.start(at)}
+let drone=null;function droneOn(){if(!AC||drone)return;const g=AC.createGain();g.gain.value=0;g.connect(master);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(g);
+ drone={g,os:[SA/2,SA*.75,SA/2*1.003,SA].map((f,i)=>{const o=AC.createOscillator();o.type=i===1?'triangle':'sawtooth';o.frequency.value=f;const og=AC.createGain();og.gain.value=i===1?.1:.05;o.connect(og);og.connect(lp);o.start();return o})};g.gain.linearRampToValueAtTime(.25,AC.currentTime+3)}
+function droneOff(){if(drone){drone.g.gain.setTargetAtTime(0,AC.currentTime,.6);const d=drone;setTimeout(()=>d.os.forEach(o=>o.stop()),3000);drone=null}}
+const MEL=[0,2,4,6,7,6,4,2, 4,6,7,9,11,9,7,6, 7,9,11,14,11,9,7,4, 6,4,2,0,2,-1,0,null];
+let mNext=0,mStep=0;const bpm=96;
+function musicTick(T){if(!AC||paused)return;const st=60/bpm/4;while(mNext<AC.currentTime+.25){const s=mStep%16,n=mNext,I=T<4.5?0:T<10?1:T<53?2:1;
+  if(I>0&&(s===0||s===10))tone(95,.4,'sine',.32,n,.55);if(I>0&&(s===6||s===14))tone(110,.45,'sine',.22,n,1.5);
+  if(I>1&&(s===4||s===12))tone(660,.16,'sine',.12,n,1.02);if(I>1&&s%2===1)hit(6000,.03,.05,n,'highpass');if(I>1&&s===8)hit(3000,.06,.08,n);
+  if(s%2===0&&I>0){const d=MEL[(mStep/2)%MEL.length];if(d!==null&&d!==undefined)pluck(d,I>1?.32:.2,n)}
+  mNext+=st;mStep++}}
+function boom(at){if(!AC)return;tone(60,2,'sine',.45,at,.5);tone(noteF(0,-1),2.2,'sawtooth',.06,at,0,600,.5);hit(500,1.2,.12,at,'lowpass')}
+function sparkle(at){if(!AC)return;[0,4,7,11].forEach((d,i)=>pluck(d+7,.18,at+i*.05))}
+function whoosh(at){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.Q.value=1;fl.frequency.setValueAtTime(300,at);fl.frequency.exponentialRampToValueAtTime(3500,at+.6);const g=AC.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.16,at+.3);g.gain.exponentialRampToValueAtTime(.001,at+.8);s.connect(fl);fl.connect(g);g.connect(master);s.start(at);s.stop(at+.9)}
+/* ---------- timeline ---------- */
+const LEN=58;
+const EV=[
+ {t:0,f:()=>{scene('run');$('veil').style.opacity=0;document.body.classList.add('cine');droneOn()}},
+ {t:.6,f:()=>{$('ttl').classList.add('on');boom(AC&&AC.currentTime)}},
+ {t:4.6,f:()=>$('ttl').classList.remove('on')},
+ {t:5.4,f:()=>cap('Run and leap through the palace','Arrow keys to run, up to leap'),s:1},
+ {t:10.8,f:()=>scene('climb'),cut:1},
+ {t:11.4,f:()=>cap('Climb every ledge','Jump up, grab on and pull yourself over'),s:1},
+ {t:17.8,f:()=>scene('duel'),cut:1},
+ {t:18.4,f:()=>cap('Duel the puppet guards','Block when the sword glints, then strike back'),s:1},
+ {t:25.4,f:()=>scene('traps'),cut:1},
+ {t:26,f:()=>cap('Dodge maces and fire vents','Wait for your moment, then dash'),s:1},
+ {t:32.4,f:()=>scene('gate'),cut:1},
+ {t:33,f:()=>cap('Beat the closing gates','Step on the plate and run!'),s:1},
+ {t:38.6,f:()=>scene('boss'),cut:1},
+ {t:39.2,f:()=>cap('Face the giant puppet captain','He guards every fourth hall'),s:1},
+ {t:46.2,f:()=>scene('door'),cut:1},
+ {t:46.8,f:()=>cap('Find the golden key','Endless halls, from dawn to moonlit night'),s:1},
+ {t:52,f:()=>cap('Beat your own best score','A new palace every hall'),s:1},
+ {t:54.6,f:()=>{capOff();$('veil').style.opacity=.6;boom(AC&&AC.currentTime);droneOff()}},
+ {t:LEN,f:()=>end()}
+];
+function scene(id){post({tj:'scene',id})}
+function cap(a,b){$('capB').textContent=a;$('capS').textContent=b||'';$('cap').classList.remove('on');void $('cap').offsetWidth;$('cap').classList.add('on')}
+function capOff(){$('cap').classList.remove('on')}
+let T=0,ei=0,paused=false,running=false,lastNow=0;
+function loop(now){if(!running)return;requestAnimationFrame(loop);const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;if(paused)return;T+=dt;
+ while(ei<EV.length&&EV[ei].t<=T){const e=EV[ei++];if(e.s)sparkle(AC&&AC.currentTime);if(e.cut)whoosh(AC&&AC.currentTime);e.f()}
+ $('bar').style.width=Math.min(100,T/LEN*100)+'%';musicTick(T);
+ if(ei>0&&T>EV[ei-1].t+4.6&&$('cap').classList.contains('on')&&T<54)capOff()}
+function play(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('start').hidden=true;$('end').hidden=true;$('ctl').hidden=false;T=0;ei=0;paused=false;running=true;lastNow=performance.now();
+ if(AC){mNext=AC.currentTime+.05;mStep=0}post({tj:'pause',on:false});requestAnimationFrame(loop)}
+function end(){running=false;capOff();document.body.classList.remove('cine');$('ctl').hidden=true;$('end').hidden=false;$('bar').style.width='100%';if(AC){[0,4,7,11].forEach((d,i)=>pluck(d,.3,AC.currentTime+i*.12))}setTimeout(()=>$('bGame').focus(),50)}
+$('bPlay').addEventListener('click',play);
+$('bReplay').addEventListener('click',()=>{$('veil').style.opacity=1;setTimeout(play,300)});
+$('bPause').addEventListener('click',()=>{paused=!paused;$('bPause').textContent=paused?'Resume':'Pause';post({tj:'pause',on:paused});if(AC)paused?AC.suspend():AC.resume()});
+$('bMute').addEventListener('click',()=>{muted=!muted;if(master)master.gain.value=muted?0:.7;$('bMute').textContent=muted?'Sound on':'Sound off'});
+addEventListener('keydown',e=>{if(e.code==='Space'&&running){e.preventDefault();$('bPause').click()}});
+fr.addEventListener('load',()=>scene('run'));
+}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>
