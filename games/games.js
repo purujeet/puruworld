@@ -14,6 +14,21 @@
     });
   }
 
+  // Which device a game plays best on, from "bestOn" in games.json: "mobile", "computer" or "both".
+  var DEVICES = {
+    mobile: { icon: 'smartphone', tip: 'This will be good on mobile' },
+    computer: { icon: 'computer', tip: 'This will be good on computers' },
+    both: { icon: 'devices', tip: 'This will be good on mobile and computers' }
+  };
+  // Games from pull requests opened before this field existed; their own entry wins once it has "bestOn".
+  var BEST_ON_DEFAULTS = { 'chamki-gola': 'mobile', 'tic-tac-toe': 'both', 'spin-the-bottle': 'mobile', 'orbit-drop': 'both' };
+  function deviceHtml(g) {
+    var d = DEVICES[g.bestOn || BEST_ON_DEFAULTS[g.id]];
+    if (!d) return '';
+    return '<span class="games-device" tabindex="0" role="img" aria-label="' + esc(d.tip) + '" data-tip="' + esc(d.tip) + '">' +
+      '<span class="material-icons" aria-hidden="true">' + d.icon + '</span></span>';
+  }
+
   function cardHtml(g) {
     var live = g.status === 'live';
     var playUrl = 'play.html?id=' + encodeURIComponent(g.id);
@@ -22,7 +37,7 @@
       ? '<a href="' + playUrl + '" style="color: var(--text-primary); text-decoration: none; font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</a>'
       : '<span style="color: var(--text-primary); font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</span>';
     var actions = live
-      ? '<a href="' + playUrl + '" class="back-btn games-card-btn">Play now <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z"/></svg></a>' +
+      ? '<span class="games-play-wrap"><a href="' + playUrl + '" class="back-btn games-card-btn">Play now <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z"/></svg></a>' + deviceHtml(g) + '</span>' +
         (g.trailer ? '<a href="' + trailerUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">movie</span> Trailer</a>' : '')
       : '<span class="games-soon-pill">Coming soon</span>';
     return '' +
