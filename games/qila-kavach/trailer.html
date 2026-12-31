@@ -36,6 +36,7 @@ button:focus-visible,a.b:focus-visible{outline:3px solid #fff;outline-offset:3px
 #ttl.on{opacity:1}
 #ttl p{margin:6px 0 0;font-weight:700;font-size:clamp(16px,2.8vw,26px);color:#bdfcff;text-shadow:0 0 12px rgba(63,243,255,.8),0 2px 10px rgba(0,0,0,.8)}
 .pw-credit{font-size:14px!important;letter-spacing:.3px;color:#cbbfe6!important}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -113,7 +114,7 @@ function loop(now){if(!running)return;requestAnimationFrame(loop);const dt=Math.
 function play(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('start').hidden=true;$('end').hidden=true;$('ctl').hidden=false;T=0;ei=0;paused=false;running=true;lastNow=performance.now();
  if(AC){mNext=AC.currentTime+.05;mStep=0}post({cg:'pause',on:false});requestAnimationFrame(loop)}
 function end(){running=false;capOff();document.body.classList.remove('cine');$('ctl').hidden=true;$('end').hidden=false;$('bar').style.width='100%';if(AC){[0,3,7,12].forEach((s,i)=>tone(220*Math.pow(2,s/12),1.4,'triangle',.1,AC.currentTime+i*.12))}setTimeout(()=>$('bGame').focus(),50)}
-$('bPlay').addEventListener('click',play);
+let qkReady=false;addEventListener('message',e=>{if(e.data&&e.data.qkReady){qkReady=true;$('bPlay').disabled=false;$('bPlay').textContent='Play trailer'}});$('bPlay').disabled=true;$('bPlay').textContent='Loading…';setTimeout(()=>{if(!qkReady){$('bPlay').disabled=false;$('bPlay').textContent='Play trailer'}},20000);$('bPlay').addEventListener('click',play);
 $('bReplay').addEventListener('click',()=>{$('veil').style.opacity=1;setTimeout(play,300)});
 $('bPause').addEventListener('click',()=>{paused=!paused;$('bPause').textContent=paused?'Resume':'Pause';Q({qk:'pause',on:paused});if(AC)paused?AC.suspend():AC.resume()});
 $('bMute').addEventListener('click',()=>{muted=!muted;if(master)master.gain.value=muted?0:.6;$('bMute').textContent=muted?'Sound on':'Sound off'});
