@@ -8,7 +8,7 @@ is made by puruworld.com itself, in code, and is ours to use commercially.
 
 | Library | Version | Used in | Licence |
 |---|---|---|---|
-| three.js (with its EffectComposer, bloom and BufferGeometryUtils add-ons) | 0.128.0 | Chamki Gola, Siren Saathi, Qila Kavach | MIT |
+| three.js (with its EffectComposer, bloom, Water and BufferGeometryUtils add-ons) | 0.128.0 | Chamki Gola, Siren Saathi, Qila Kavach, Jhanda Jeet | MIT |
 | Phaser | 3.60.0 | Orbit Drop | MIT |
 | PeerJS | 1.5.2 / 1.5.4 | Orbit Drop, Jugnu Jodi | MIT |
 | MQTT.js | 5.17.0 | Jugnu Jodi | MIT |

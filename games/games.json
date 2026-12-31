@@ -17,7 +17,7 @@
   {
     "id": "qila-kavach",
     "title": "Qila Kavach",
-    "description": "An old hill fort stands on a hilltop, ringed by a moat with one gate. The Gadbad Gang marches up the winding road around the hill, with fast horse riders, heavy shield bearers and war elephants that try to smash the gate. Build archer bastions, cannons, magic lamps and spike gates on stone pads beside the road, upgrade them, and hold out through endless waves from morning to night. Every tenth wave brings the Gadbad Raja. Beat your own best score.",
+    "description": "An old hill fort stands on a hilltop, ringed by a moat with one gate. The Gadbad Gang sails in on ships, lands at the jetty and marches up the winding road around the hill, with fast horse riders, heavy shield bearers and war elephants that try to smash the gate. Build archer bastions, cannons, magic lamps and spike gates on stone pads beside the road, upgrade them, and power up the fort's own big cannon until it fires the golden Surya Kiran beam. Hold out through endless waves, from sunny mornings to moonlit, lantern-lit nights, through rain and dust storms. Every tenth wave brings the Gadbad Raja. Beat your own best score.",
     "tag": "Tower Defense",
     "icon": "fort",
     "status": "live",
@@ -25,7 +25,7 @@
     "added": "2026-12-31",
     "game": "qila-kavach/game.html",
     "trailer": "qila-kavach/trailer.html",
-    "controls": "Click a stone pad to build. Keys 1 to 4 pick a tower, U upgrades, S sells, Space calls the next wave, T changes speed. Drag or Q and E to look around, wheel to zoom, P to pause, M for sound, F for full screen.",
+    "controls": "Click a stone pad to build. Keys 1 to 4 pick a tower, U upgrades, S sells, G picks or upgrades the fort cannon, Space calls the next wave, T changes speed. Drag or Q and E to look around, wheel to zoom, P to pause, M for sound, F for full screen.",
     "ownFullscreen": true,
     "image": "qila-kavach/cover.jpg"
   },
