@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tejveer trailer</title>
-<meta name="description" content="An animated trailer for Tejveer, an original palace adventure game. About a minute of real gameplay with a sitar and tabla score: Prince Tejveer running, leaping, climbing and duelling wooden puppet guards through the sandstone halls of Kesarkot.">
+<meta name="description" content="An animated trailer for Tejveer, an original palace treasure hunt in 25 missions. About a minute of real gameplay with a sitar and tabla score: Prince Tejveer running, leaping, climbing, duelling wooden puppet guards and finding the lost treasure of Kesarkot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ button:focus-visible,a.b:focus-visible{outline:3px solid #fff;outline-offset:3px
 <iframe id="game" src="game.html?demo=1" title="Tejveer gameplay" tabindex="-1" aria-hidden="true"></iframe>
 <div id="veil"></div>
 <div class="lb" id="lt"></div><div class="lb" id="lb"></div>
-<div id="ttl"><h1>Tejveer</h1><p>A palace adventure in Kesarkot</p></div>
+<div id="ttl"><h1>Tejveer</h1><p>Find the lost treasure of Kesarkot</p></div>
 <div class="cap" id="cap"><b id="capB"></b><span id="capS"></span></div>
 <div id="bar"></div>
 <div id="ctl" hidden><button id="bPause">Pause</button><button id="bMute">Sound off</button></div>
@@ -54,7 +54,7 @@ button:focus-visible,a.b:focus-visible{outline:3px solid #fff;outline-offset:3px
 </div>
 <div class="ov" id="end" hidden>
   <h1>Tejveer</h1>
-  <p>Run, leap, climb and duel through endless palace halls. Find every golden key and beat your own best score.</p>
+  <p>A treasure hunt in 25 missions. Run, leap, climb and duel through the palace, collect every piece of the map and find the lost treasure.</p>
   <div class="row"><button class="alt" id="bReplay">Watch again</button><a class="b" id="bGame" href="../play.html?id=tejveer" target="_top">Play the game</a></div>
   <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
 </div>
@@ -93,7 +93,7 @@ const EV=[
  {t:0,f:()=>{scene('run');$('veil').style.opacity=0;document.body.classList.add('cine');droneOn()}},
  {t:.6,f:()=>{$('ttl').classList.add('on');boom(AC&&AC.currentTime)}},
  {t:4.6,f:()=>$('ttl').classList.remove('on')},
- {t:5.4,f:()=>cap('Run and leap through the palace','Arrow keys to run, up to leap'),s:1},
+ {t:5.4,f:()=>cap('A treasure hunt in 25 missions','Find a piece of the map in every hall'),s:1},
  {t:10.8,f:()=>scene('climb'),cut:1},
  {t:11.4,f:()=>cap('Climb every ledge','Jump up, grab on and pull yourself over'),s:1},
  {t:17.8,f:()=>scene('duel'),cut:1},
@@ -103,10 +103,10 @@ const EV=[
  {t:32.4,f:()=>scene('gate'),cut:1},
  {t:33,f:()=>cap('Beat the closing gates','Step on the plate and run!'),s:1},
  {t:38.6,f:()=>scene('boss'),cut:1},
- {t:39.2,f:()=>cap('Face the giant puppet captain','He guards every fourth hall'),s:1},
- {t:46.2,f:()=>scene('door'),cut:1},
- {t:46.8,f:()=>cap('Find the golden key','Endless halls, from dawn to moonlit night'),s:1},
- {t:52,f:()=>cap('Beat your own best score','A new palace every hall'),s:1},
+ {t:39.2,f:()=>cap('Face the giant puppet captains','They guard every fifth mission'),s:1},
+ {t:45.4,f:()=>scene('treasure'),cut:1},
+ {t:46,f:()=>cap('Open the vault','The golden key opens every door'),s:1},
+ {t:51.2,f:()=>cap('The treasure is yours!','25 missions, dawn to moonlit night. Progress saves as you go'),s:1},
  {t:54.6,f:()=>{capOff();$('veil').style.opacity=.6;boom(AC&&AC.currentTime);droneOff()}},
  {t:LEN,f:()=>end()}
 ];
