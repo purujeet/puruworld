@@ -109,5 +109,47 @@
     "controls": "Arrow keys or WASD to steer, Up, W or Space to tug the kite up, Down or S to dive. On phones, tilt to steer and hold anywhere to tug, or switch to touch buttons.",
     "ownFullscreen": true,
     "image": "hawa-heights/cover.jpg"
+  },
+  {
+    "id": "tic-tac-toe",
+    "title": "Tic Tac Toe",
+    "description": "The classic game of noughts and crosses. Get three in a row to win. Pass the phone to a friend, or take on the computer, which blocks your moves, so think ahead.",
+    "tag": "Classic Game",
+    "icon": "grid_on",
+    "status": "live",
+    "added": "2026-12-31",
+    "game": "tic-tac-toe/game.html",
+    "trailer": "tic-tac-toe/trailer.html",
+    "controls": "Choose Pass N Play or Player vs CPU, then click or tap a square. Reset starts a new round. F for full screen.",
+    "ownFullscreen": true,
+    "image": "tic-tac-toe/cover.jpg"
+  },
+  {
+    "id": "spin-the-bottle",
+    "title": "Spin the Bottle",
+    "description": "A party game for friends sitting in a circle. Tap the bottle or the Spin button, watch it whirl round and see who it points to. Pick from four bottles: Green Glass, Champagne, Neon Cyber and Ruby Decanter.",
+    "tag": "Party Game",
+    "icon": "cached",
+    "status": "live",
+    "added": "2026-12-31",
+    "game": "spin-the-bottle/game.html",
+    "trailer": "spin-the-bottle/trailer.html",
+    "controls": "Click or tap the bottle, or the Spin Bottle button. Pick a bottle style at the top. F for full screen.",
+    "ownFullscreen": true,
+    "image": "spin-the-bottle/cover.jpg"
+  },
+  {
+    "id": "orbit-drop",
+    "title": "Orbit Drop",
+    "description": "Spin your planet to blast the meteors falling towards it. Your laser fires on its own, so aim and grab power-ups like spread shots, shields and slow motion to survive each wave. Play alone, or create a room and play a friend online: one defends, the other sends the meteors.",
+    "tag": "Arcade Game",
+    "icon": "rocket_launch",
+    "status": "live",
+    "added": "2026-12-31",
+    "game": "orbit-drop/game.html",
+    "trailer": "orbit-drop/trailer.html",
+    "controls": "Move the mouse to aim, or drag your finger on a phone. Your planet fires by itself. F for full screen.",
+    "ownFullscreen": true,
+    "image": "orbit-drop/cover.jpg"
   }
 ]

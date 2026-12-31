@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spin the Bottle</title>
+<meta name="description" content="Spin the Bottle on puruworld.com: a party game where you tap to spin a glass bottle and see who it points to. Pick from four bottles. Built by puruworld.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg-primary:#0b0f19;--bg-secondary:#131c2e;--bg-glass:rgba(19,28,46,.85);--text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;--accent-color:#8b5cf6;--accent-gradient:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);--border-color:#1e293b;--shadow-sm:0 1px 3px rgba(0,0,0,.2);--shadow-md:0 4px 6px -1px rgba(0,0,0,.25),0 2px 4px -1px rgba(0,0,0,.15);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -2px rgba(0,0,0,.2)}
+html,body{margin:0;min-height:100%}
+body.pw-shell{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 12px 76px;box-sizing:border-box;background:radial-gradient(circle at 18% 12%,rgba(139,92,246,.28),transparent 42%),radial-gradient(circle at 85% 88%,rgba(56,189,248,.2),transparent 45%),var(--bg-primary);color:var(--text-primary);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden}
+.pw-title{margin:0;font:800 clamp(30px,6vw,46px)/1.05 'Outfit',sans-serif;background:linear-gradient(135deg,#c4b5fd,#8b5cf6 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.pw-game{width:min(560px,100%);display:flex;justify-content:center}
+.pw-credit{margin:4px 0 0;font-size:14px;letter-spacing:.3px;color:#cbbfe6;text-align:center}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+#pw-fs{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:50;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;padding:0;background:rgba(19,28,46,.75);border:1px solid rgba(167,139,250,.45);cursor:pointer}
+#pw-fs svg{width:22px;height:22px;fill:none;stroke:#f1f5f9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pw-fs:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.demo #pw-fs,body.demo .pw-badge{display:none!important}
+@media (max-width:520px){.pw-orbit-credit{bottom:56px!important}}
+</style>
+<style>
+        body-old {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .bottle-container {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            perspective: 1000px;
+            margin-bottom: 2rem;
+            cursor: pointer;
+        }
+
+        .bottle {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 2s ease-out;
+        }
+
+        .bottle-body-old {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bottle-neck {
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(#2e7d32, #1b5e20);
+            border-radius: 10px 10px 0 0;
+            border: 2px solid #1b5e20;
+        }
+
+        .bottle-main {
+            width: 80px;
+            height: 180px;
+            background: linear-gradient(#4caf50, #2e7d32);
+            border: 2px solid #1b5e20;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .spin-button {
+            background: var(--accent-gradient) !important;
+            color: white !important;
+            padding: 10px 24px !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            box-shadow: var(--shadow-sm) !important;
+            transition: all 0.2s !important;
+        }
+        .spin-button-old {
+            background: #d81b60;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            text-transform: uppercase;
+        }
+
+        .spin-button:hover {
+            background: #ad1457;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .spin-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .spin-button .material-icons {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .bottle-container {
+                width: 150px;
+                height: 225px;
+            }
+
+            .bottle-neck {
+                width: 30px;
+                height: 60px;
+            }
+
+            .bottle-main {
+                width: 60px;
+                height: 135px;
+            }
+
+            .spin-button {
+            background: var(--accent-gradient) !important;
+            color: white !important;
+            padding: 10px 24px !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            box-shadow: var(--shadow-sm) !important;
+            transition: all 0.2s !important;
+        }
+        .spin-button-old {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .spin-button .material-icons {
+                font-size: 1.2rem;
+            }
+        }
+    
+.theme-btn.active{border-color:#a78bfa!important;color:#fff!important;background:rgba(139,92,246,.25)!important}</style>
+</head>
+<body class="pw-shell">
+<button id="pw-fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<h1 class="pw-title">Spin the Bottle</h1>
+<main class="pw-game"><div>
+<center>
+    <div class="bottle-selector" style="display: flex; gap: 8px; margin-bottom: 24px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="changeBottleTheme('green')" class="theme-btn active" style="padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 20px; background: rgba(0,0,0,0.03); color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Green Glass</button>
+        <button onclick="changeBottleTheme('gold')" class="theme-btn" style="padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 20px; background: rgba(0,0,0,0.03); color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Champagne</button>
+        <button onclick="changeBottleTheme('neon')" class="theme-btn" style="padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 20px; background: rgba(0,0,0,0.03); color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Neon Cyber</button>
+        <button onclick="changeBottleTheme('ruby')" class="theme-btn" style="padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 20px; background: rgba(0,0,0,0.03); color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">Ruby Decanter</button>
+    </div>
+    <div class="bottle-container" onclick="spinBottle()" style="display: inline-block; cursor: pointer; transition: transform 0.2s; margin-top: 10px;">
+        <div class="bottle" id="bottle" style="transition: transform 2.5s cubic-bezier(0.25, 0.1, 0.25, 1);">
+            <svg class="bottle-svg" viewBox="0 0 100 240" style="width: 100px; height: 240px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));">
+                <defs>
+                    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1b5e20" />
+                        <stop offset="25%" stop-color="#4caf50" />
+                        <stop offset="50%" stop-color="#81c784" />
+                        <stop offset="75%" stop-color="#2e7d32" />
+                        <stop offset="100%" stop-color="#1b5e20" />
+                    </linearGradient>
+                    <linearGradient id="labelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ffd700" />
+                        <stop offset="50%" stop-color="#fff" />
+                        <stop offset="100%" stop-color="#ffaa00" />
+                    </linearGradient>
+                    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#d4af37" />
+                        <stop offset="50%" stop-color="#fff" />
+                        <stop offset="100%" stop-color="#aa7c11" />
+                    </linearGradient>
+                    <linearGradient id="goldGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#b7950b" />
+                        <stop offset="25%" stop-color="#f1c40f" />
+                        <stop offset="50%" stop-color="#f9e79f" />
+                        <stop offset="75%" stop-color="#d4ac0d" />
+                        <stop offset="100%" stop-color="#9a7d0a" />
+                    </linearGradient>
+                    <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fff" />
+                        <stop offset="50%" stop-color="#e5e7eb" />
+                        <stop offset="100%" stop-color="#9ca3af" />
+                    </linearGradient>
+                    <linearGradient id="neonGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4a0e4e" />
+                        <stop offset="25%" stop-color="#9c27b0" />
+                        <stop offset="50%" stop-color="#e040fb" />
+                        <stop offset="75%" stop-color="#7b1fa2" />
+                        <stop offset="100%" stop-color="#4a0e4e" />
+                    </linearGradient>
+                    <linearGradient id="neonCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00ffff" />
+                        <stop offset="50%" stop-color="#fff" />
+                        <stop offset="100%" stop-color="#008080" />
+                    </linearGradient>
+                    <linearGradient id="rubyGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#78281f" />
+                        <stop offset="25%" stop-color="#c0392b" />
+                        <stop offset="50%" stop-color="#f1948a" />
+                        <stop offset="75%" stop-color="#922b21" />
+                        <stop offset="100%" stop-color="#641e16" />
+                    </linearGradient>
+                    <linearGradient id="rubyCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#d4af37" />
+                        <stop offset="50%" stop-color="#fff" />
+                        <stop offset="100%" stop-color="#aa7c11" />
+                    </linearGradient>
+                </defs>
+                <rect id="bottle-cap-rect" x="42" y="10" width="16" height="15" rx="3" fill="url(#capGrad)" />
+                <path id="bottle-body-path" d="M44 25 L44 80 Q40 100 25 110 L25 210 Q25 230 40 230 L60 230 Q75 230 75 210 L75 110 Q60 100 56 80 L56 25 Z" fill="url(#glassGrad)" />
+                <path d="M30 115 Q40 105 50 105" stroke="rgba(255, 255, 255, 0.4)" stroke-width="4" fill="none" stroke-linecap="round" />
+                <path d="M30 125 L30 200" stroke="rgba(255, 255, 255, 0.3)" stroke-width="3" fill="none" stroke-linecap="round" />
+                <rect x="29" y="130" width="42" height="50" rx="4" fill="url(#labelGrad)" />
+                <text id="bottle-label-text" x="50" y="160" font-family="'Outfit', sans-serif" font-size="9" font-weight="bold" fill="#333" text-anchor="middle">puruworld</text>
+            </svg>
+        </div>
+    </div>
+    <div style="margin-top: 15px;">
+        <button class="spin-button" onclick="spinBottle()">
+            <span class="material-icons">refresh</span> Spin Bottle
+        </button>
+    </div>
+</center>
+    <script>
+        const colorSets = [
+            {
+                neck: { gradient: 'linear-gradient(#2e7d32, #1b5e20)', border: '#1b5e20' },
+                main: { gradient: 'linear-gradient(#4caf50, #2e7d32)', border: '#1b5e20' }
+            },
+            {
+                neck: { gradient: 'linear-gradient(#d81b60, #ad1457)', border: '#ad1457' },
+                main: { gradient: 'linear-gradient(#f06292, #d81b60)', border: '#ad1457' }
+            },
+            {
+                neck: { gradient: 'linear-gradient(#0288d1, #01579b)', border: '#01579b' },
+                main: { gradient: 'linear-gradient(#29b6f6, #0288d1)', border: '#01579b' }
+            },
+            {
+                neck: { gradient: 'linear-gradient(#ff6f00, #e65100)', border: '#e65100' },
+                main: { gradient: 'linear-gradient(#ffa726, #ff6f00)', border: '#e65100' }
+            }
+        ];
+
+        let currentAngle = 0;
+
+        const bottleThemes = {
+            green: { cap: 'url(#capGrad)', body: 'url(#glassGrad)', text: 'puruworld' },
+            gold: { cap: 'url(#goldCap)', body: 'url(#goldGlass)', text: 'CELEBRATE' },
+            neon: { cap: 'url(#neonCap)', body: 'url(#neonGlass)', text: 'CYBER' },
+            ruby: { cap: 'url(#rubyCap)', body: 'url(#rubyGlass)', text: 'ROYAL' }
+        };
+        window.changeBottleTheme = function(theme) {
+            const data = bottleThemes[theme];
+            document.getElementById('bottle-cap-rect').setAttribute('fill', data.cap);
+            document.getElementById('bottle-body-path').setAttribute('fill', data.body);
+            document.getElementById('bottle-label-text').textContent = data.text;
+            
+            const container = document.querySelector('.bottle-selector');
+            if (container) {
+                container.querySelectorAll('.theme-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+            }
+            event.currentTarget.classList.add('active');
+        };
+
+        function spinBottle() {
+            const bottle = document.getElementById('bottle');
+            const randomAngle = 1440 + Math.floor(Math.random() * 360);
+            currentAngle += randomAngle;
+            bottle.style.transform = `rotate(${currentAngle}deg)`;
+        }
+    </script>
+</div></main>
+<p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+<script>
+(()=>{const b=document.getElementById('pw-fs');const ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+ const docs=()=>{const d=[document];try{if(window.parent!==window&&window.parent.document)d.push(window.parent.document)}catch(e){}return d};
+ const act=()=>docs().some(d=>d.fullscreenElement||d.webkitFullscreenElement);
+ const paint=()=>{const on=act();b.querySelector('svg').innerHTML=on?OFF:ON;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (F or Esc)':'Full screen (F)'};
+ const tog=()=>{try{if(act()){for(const d of docs()){if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);break}}}else{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}};
+ b.addEventListener('click',e=>{e.stopPropagation();tog()});
+ addEventListener('keydown',e=>{if(e.code==='KeyF'&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();tog()}});
+ for(const d of docs()){d.addEventListener('fullscreenchange',paint);d.addEventListener('webkitfullscreenchange',paint)}paint();
+ if(new URLSearchParams(location.search).has('demo'))document.body.classList.add('demo');})();
+</script>
+<script>
+/* trailer mode (?demo): plays by itself so the trailer can show real gameplay */
+if(new URLSearchParams(location.search).has('demo')){const th=[...document.querySelectorAll('.theme-btn')];let n=0;
+setTimeout(function loop(){n++;if(n%2===0&&th.length)th[(n/2)%th.length].click();spinBottle();setTimeout(loop,3600)},700);}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tic Tac Toe</title>
+<meta name="description" content="Play Tic Tac Toe on puruworld.com: pass the phone to a friend, or take on the computer. Built by puruworld.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg-primary:#0b0f19;--bg-secondary:#131c2e;--bg-glass:rgba(19,28,46,.85);--text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;--accent-color:#8b5cf6;--accent-gradient:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);--border-color:#1e293b;--shadow-sm:0 1px 3px rgba(0,0,0,.2);--shadow-md:0 4px 6px -1px rgba(0,0,0,.25),0 2px 4px -1px rgba(0,0,0,.15);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -2px rgba(0,0,0,.2)}
+html,body{margin:0;min-height:100%}
+body.pw-shell{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 12px 76px;box-sizing:border-box;background:radial-gradient(circle at 18% 12%,rgba(139,92,246,.28),transparent 42%),radial-gradient(circle at 85% 88%,rgba(56,189,248,.2),transparent 45%),var(--bg-primary);color:var(--text-primary);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden}
+.pw-title{margin:0;font:800 clamp(30px,6vw,46px)/1.05 'Outfit',sans-serif;background:linear-gradient(135deg,#c4b5fd,#8b5cf6 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.pw-game{width:min(560px,100%);display:flex;justify-content:center}
+.pw-credit{margin:4px 0 0;font-size:14px;letter-spacing:.3px;color:#cbbfe6;text-align:center}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+#pw-fs{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:50;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;padding:0;background:rgba(19,28,46,.75);border:1px solid rgba(167,139,250,.45);cursor:pointer}
+#pw-fs svg{width:22px;height:22px;fill:none;stroke:#f1f5f9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pw-fs:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.demo #pw-fs,body.demo .pw-badge{display:none!important}
+@media (max-width:520px){.pw-orbit-credit{bottom:56px!important}}
+</style>
+
+</head>
+<body class="pw-shell">
+<button id="pw-fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<main class="pw-game">
+<div id="tictactoe-game">
+    <style>
+        #tictactoe-game-old-star {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #tictactoe-game {
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+        #tictactoe-game .container {
+            background: var(--bg-secondary) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            box-shadow: var(--shadow-sm) !important;
+            padding: 24px !important;
+            max-width: 400px !important;
+            width: 100% !important;
+        }
+        #tictactoe-game h1 {
+            text-align: center !important;
+            color: var(--text-primary) !important;
+            margin-bottom: 24px !important;
+            font-weight: 700 !important;
+            font-size: 1.8rem !important;
+        }
+        #tictactoe-game .mode-selection {
+            display: flex !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            margin-bottom: 24px !important;
+        }
+        #tictactoe-game .mode-btn {
+            flex: 1 !important;
+            background: rgba(0, 0, 0, 0.05) !important;
+            border: 1px solid var(--border-color) !important;
+            padding: 10px !important;
+            border-radius: 8px !important;
+            cursor: pointer !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            color: var(--text-secondary) !important;
+            transition: all 0.2s !important;
+        }
+        [data-theme="dark"] #tictactoe-game .mode-btn {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+        #tictactoe-game .mode-btn:hover {
+            border-color: var(--accent-color) !important;
+            color: var(--accent-color) !important;
+        }
+        #tictactoe-game .mode-btn.active {
+            background: var(--accent-gradient) !important;
+            color: white !important;
+            border-color: transparent !important;
+        }
+        #tictactoe-game .status {
+            text-align: center !important;
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            color: var(--text-primary) !important;
+            margin-bottom: 20px !important;
+            min-height: 24px !important;
+            padding: 12px !important;
+            border-radius: 8px !important;
+            background: rgba(0, 0, 0, 0.02) !important;
+            border: 1px solid var(--border-color) !important;
+            transition: all 0.3s !important;
+        }
+        [data-theme="dark"] #tictactoe-game .status {
+            background: rgba(255, 255, 255, 0.02) !important;
+        }
+        #tictactoe-game .board {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 10px !important;
+            margin-bottom: 24px !important;
+        }
+        #tictactoe-game .cell {
+            aspect-ratio: 1 !important;
+            background: rgba(0, 0, 0, 0.01) !important;
+            border: 1px solid var(--border-color) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 2.5rem !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            transition: all 0.2s !important;
+            border-radius: 12px !important;
+            user-select: none !important;
+            color: var(--text-primary) !important;
+        }
+        [data-theme="dark"] #tictactoe-game .cell {
+            background: rgba(255, 255, 255, 0.01) !important;
+        }
+        #tictactoe-game .cell:hover {
+            background: rgba(0, 0, 0, 0.03) !important;
+            border-color: var(--accent-color) !important;
+        }
+        [data-theme="dark"] #tictactoe-game .cell:hover {
+            background: rgba(255, 255, 255, 0.03) !important;
+        }
+        #tictactoe-game .cell.x {
+            color: #ef4444 !important;
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.45) !important;
+        }
+        #tictactoe-game .cell.o {
+            color: #06b6d4 !important;
+            text-shadow: 0 0 12px rgba(6, 182, 212, 0.45) !important;
+        }
+        #tictactoe-game .cell.winning-cell {
+            background: rgba(34, 197, 94, 0.15) !important;
+            border-color: #22c55e !important;
+            color: #22c55e !important;
+            animation: pulse-win 1s infinite alternate !important;
+        }
+        @keyframes pulse-win {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+        #tictactoe-game .controls {
+            display: flex !important;
+            justify-content: center !important;
+        }
+        #tictactoe-game .reset-btn {
+            background: var(--accent-gradient) !important;
+            color: white !important;
+            border: none !important;
+            padding: 10px 24px !important;
+            border-radius: 8px !important;
+            cursor: pointer !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+            transition: all 0.2s !important;
+            width: 100% !important;
+        }
+        #tictactoe-game .reset-btn:hover {
+            opacity: 0.9 !important;
+            transform: translateY(-1px) !important;
+        }
+        #tictactoe-game .winner {
+            color: #22c55e !important;
+            background: rgba(34, 197, 94, 0.1) !important;
+            border-color: rgba(34, 197, 94, 0.2) !important;
+        }
+        #tictactoe-game .draw {
+            color: #eab308 !important;
+            background: rgba(234, 179, 8, 0.1) !important;
+            border-color: rgba(234, 179, 8, 0.2) !important;
+        }
+        #tictactoe-game-old {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        #tictactoe-game > .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        #tictactoe-game h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        #tictactoe-game .mode-selection {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 24px;
+        }
+
+        #tictactoe-game .mode-btn {
+            background: #e0e0e0;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: background 0.2s;
+        }
+
+        #tictactoe-game .mode-btn:hover {
+            background: #d0d0d0;
+        }
+
+        #tictactoe-game .mode-btn.active {
+            background: #2196f3;
+            color: white;
+        }
+
+        #tictactoe-game .status {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 16px;
+            min-height: 24px;
+            padding: 8px;
+            border-radius: 4px;
+            background: #f0f0f0;
+        }
+
+        #tictactoe-game .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        #tictactoe-game .cell {
+            aspect-ratio: 1;
+            background: #fafafa;
+            border: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 4px;
+        }
+
+        #tictactoe-game .cell:hover {
+            background: #f0f0f0;
+        }
+
+        #tictactoe-game .cell.x {
+            color: #f44336;
+        }
+
+        #tictactoe-game .cell.o {
+            color: #2196f3;
+        }
+
+        #tictactoe-game .controls {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #tictactoe-game .reset-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        #tictactoe-game .reset-btn:hover {
+            background: #f57c00;
+        }
+
+        #tictactoe-game .winner {
+            color: #4caf50;
+            font-weight: bold;
+            background: #e8f5e8;
+        }
+
+        #tictactoe-game .draw {
+            color: #ff9800;
+            background: #fff3e0;
+        }
+
+        #tictactoe-game .idle {
+            color: #666;
+            background: #f0f0f0;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <div class="container">
+        <h1>Tic-Tac-Toe</h1>
+        
+        <div class="mode-selection">
+            <button class="mode-btn active" id="pnp">Pass N Play</button>
+            <button class="mode-btn" id="pvcpu">Player vs CPU</button>
+        </div>
+
+        <div class="status idle" id="status">Select a mode to start playing!</div>
+
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="controls">
+            <div></div> <!-- Spacer -->
+            <button class="reset-btn" id="reset">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Scope the script to the game container
+            const gameContainer = document.getElementById('tictactoe-game');
+            if (!gameContainer) return;
+
+            class TicTacToe {
+                constructor() {
+                    this.board = Array(9).fill(null);
+                    this.currentPlayer = 'X';
+                    this.gameMode = null;
+                    this.gameActive = false;
+                    this.init();
+                }
+
+                init() {
+                    this.bindEvents();
+                    this.updateStatus();
+                }
+
+                bindEvents() {
+                    const pnpBtn = gameContainer.querySelector('#pnp');
+                    const pvcpuBtn = gameContainer.querySelector('#pvcpu');
+                    const cells = gameContainer.querySelectorAll('.cell');
+                    const resetBtn = gameContainer.querySelector('#reset');
+
+                    pnpBtn.addEventListener('click', () => this.setMode('pnp'));
+                    pvcpuBtn.addEventListener('click', () => this.setMode('pvcpu'));
+
+                    cells.forEach(cell => {
+                        cell.addEventListener('click', (e) => this.handleCellClick(e));
+                    });
+
+                    resetBtn.addEventListener('click', () => this.reset());
+                }
+
+                setMode(mode) {
+                    this.gameMode = mode;
+                    gameContainer.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+                    gameContainer.querySelector(`#${mode}`).classList.add('active');
+                    this.startGame();
+                }
+
+                handleCellClick(e) {
+                    if (!this.gameActive || !this.gameMode) {
+                        return;
+                    }
+
+                    const cell = e.target;
+                    const index = parseInt(cell.dataset.index);
+
+                    if (this.board[index] !== null) return;
+
+                    this.makeMove(index, this.currentPlayer);
+                    cell.classList.add(this.currentPlayer.toLowerCase());
+                    cell.textContent = this.currentPlayer;
+
+                    if (this.checkWinner()) {
+                        this.endGame(`Player ${this.currentPlayer} wins!`);
+                        return;
+                    }
+
+                    if (this.isDraw()) {
+                        this.endGame("It's a draw!");
+                        return;
+                    }
+
+                    this.switchPlayer();
+
+                    if (this.gameMode === 'pvcpu' && this.currentPlayer === 'O' && this.gameActive) {
+                        setTimeout(() => this.cpuMove(), 500);
+                    }
+
+                    this.updateStatus();
+                }
+
+                makeMove(index, player) {
+                    this.board[index] = player;
+                }
+
+                switchPlayer() {
+                    this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
+                }
+
+                cpuMove() {
+                    const bestMove = this.findBestMove();
+                    if (bestMove === -1) return;
+
+                    this.makeMove(bestMove, 'O');
+
+                    const cell = gameContainer.querySelector(`[data-index="${bestMove}"]`);
+                    cell.classList.add('o');
+                    cell.textContent = 'O';
+
+                    if (this.checkWinner()) {
+                        this.endGame('CPU wins!');
+                        return;
+                    }
+
+                    if (this.isDraw()) {
+                        this.endGame("It's a draw!");
+                        return;
+                    }
+
+                    this.switchPlayer();
+                    this.updateStatus();
+                }
+
+                findBestMove() {
+                    let bestScore = -Infinity;
+                    let move = -1;
+
+                    for (let i = 0; i < 9; i++) {
+                        if (this.board[i] === null) {
+                            this.board[i] = 'O';
+                            let score = this.minimax(false);
+                            this.board[i] = null;
+
+                            if (score > bestScore) {
+                                bestScore = score;
+                                move = i;
+                            }
+                        }
+                    }
+                    return move;
+                }
+
+                minimax(isMaximizing) {
+                    let winner = this.getWinner();
+                    if (winner) {
+                        return winner === 'O' ? 10 : -10;
+                    }
+
+                    if (this.isDraw()) {
+                        return 0;
+                    }
+
+                    let bestScore = isMaximizing ? -Infinity : Infinity;
+
+                    for (let i = 0; i < 9; i++) {
+                        if (this.board[i] === null) {
+                            this.board[i] = isMaximizing ? 'O' : 'X';
+                            let score = this.minimax(!isMaximizing);
+                            this.board[i] = null;
+
+                            if (isMaximizing) {
+                                bestScore = Math.max(score, bestScore);
+                            } else {
+                                bestScore = Math.min(score, bestScore);
+                            }
+                        }
+                    }
+
+                    return bestScore;
+                }
+
+                getWinner() {
+                    const winPatterns = [
+                        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                        [0, 4, 8], [2, 4, 6]
+                    ];
+
+                    for (let pattern of winPatterns) {
+                        const [a, b, c] = pattern;
+                        if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                            return this.board[a];
+                        }
+                    }
+                    return null;
+                }
+
+                checkWinner() {
+                    const winPatterns = [
+                        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                        [0, 4, 8], [2, 4, 6]
+                    ];
+                    for (let pattern of winPatterns) {
+                        const [a, b, c] = pattern;
+                        if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                            [a, b, c].forEach(idx => {
+                                const cell = gameContainer.querySelector(`[data-index="${idx}"]`);
+                                if (cell) cell.classList.add('winning-cell');
+                            });
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+
+                isDraw() {
+                    return this.board.every(cell => cell !== null);
+                }
+
+                updateStatus() {
+                    const statusEl = gameContainer.querySelector('#status');
+                    statusEl.classList.remove('winner', 'draw', 'idle');
+
+                    if (!this.gameActive || !this.gameMode) {
+                        statusEl.textContent = 'Select a mode to start playing!';
+                        statusEl.classList.add('idle');
+                        return;
+                    }
+
+                    let message;
+                    if (this.currentPlayer === 'X') {
+                        message = this.gameMode === 'pnp' ? "Player X's turn" : "Your turn (X)";
+                    } else {
+                        message = this.gameMode === 'pnp' ? "Player O's turn" : "CPU's turn (O)";
+                    }
+
+                    statusEl.textContent = message;
+                }
+
+                endGame(message) {
+                    this.gameActive = false;
+                    const statusEl = gameContainer.querySelector('#status');
+                    statusEl.textContent = message;
+                    if (message.includes('wins')) {
+                        statusEl.classList.add('winner');
+                    } else {
+                        statusEl.classList.add('draw');
+                    }
+                }
+
+                startGame() {
+                    this.gameActive = true;
+                    this.currentPlayer = 'X';
+                    this.board.fill(null);
+                    gameContainer.querySelectorAll('.cell').forEach(cell => {
+                        cell.textContent = '';
+                        cell.classList.remove('x', 'o', 'winning-cell');
+                    });
+                    this.updateStatus();
+                }
+
+                reset() {
+                    gameContainer.querySelector('#status').classList.remove('winner', 'draw', 'idle');
+                    this.startGame();
+                }
+            }
+
+            // Initialize only if the container exists
+            new TicTacToe();
+        })();
+    </script>
+</div>
+</main>
+<p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+<script>
+(()=>{const b=document.getElementById('pw-fs');const ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+ const docs=()=>{const d=[document];try{if(window.parent!==window&&window.parent.document)d.push(window.parent.document)}catch(e){}return d};
+ const act=()=>docs().some(d=>d.fullscreenElement||d.webkitFullscreenElement);
+ const paint=()=>{const on=act();b.querySelector('svg').innerHTML=on?OFF:ON;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (F or Esc)':'Full screen (F)'};
+ const tog=()=>{try{if(act()){for(const d of docs()){if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);break}}}else{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}};
+ b.addEventListener('click',e=>{e.stopPropagation();tog()});
+ addEventListener('keydown',e=>{if(e.code==='KeyF'&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();tog()}});
+ for(const d of docs()){d.addEventListener('fullscreenchange',paint);d.addEventListener('webkitfullscreenchange',paint)}paint();
+ if(new URLSearchParams(location.search).has('demo'))document.body.classList.add('demo');})();
+</script>
+<script>
+/* trailer mode (?demo): plays by itself so the trailer can show real gameplay */
+if(new URLSearchParams(location.search).has('demo')){const g=document.getElementById('tictactoe-game');const q=s=>g.querySelector(s);let t=0;
+q('#pvcpu').click();
+setTimeout(function loop(){const st=(q('.status')||{}).textContent||'';const cells=[...g.querySelectorAll('.cell')];
+ if(!q('.mode-btn.active')){q('#pvcpu').click()}
+ else if(/wins|draw|tie|win/i.test(st)&&!/turn/i.test(st)){t++;if(t>3){q('#reset').click();t=0;setTimeout(()=>q(t%2?'#pnp':'#pvcpu').click(),400)}}
+ else{const free=cells.filter(c=>!c.textContent.trim());if(free.length){const pref=[4,0,2,6,8,1,3,5,7].map(i=>cells[i]).filter(c=>free.includes(c));(Math.random()<.6?pref[0]:free[Math.floor(Math.random()*free.length)]).click()}}
+ setTimeout(loop,1100)},900);}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>

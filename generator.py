@@ -2212,24 +2212,6 @@ const allApps = [
     isExternal: false
   },
   {
-    title: "Tic Tac Toe",
-    description: "Play the classic Tic Tac Toe game with a friend or challenge the AI bot.",
-    url: "p/tic-tac-toe.html",
-    icon: "grid_on",
-    tag: "Classic Game",
-    category: "game",
-    isExternal: false
-  },
-  {
-    title: "Spin the Bottle",
-    description: "An interactive spin-the-bottle party game with smooth CSS rotation physics.",
-    url: "p/spin-bottle.html",
-    icon: "cached",
-    tag: "Party Game",
-    category: "game",
-    isExternal: false
-  },
-  {
     title: "JSON Formatter",
     description: "A developer tool to format, validate, and beautify raw JSON strings easily.",
     url: "p/json-formatter.html",
@@ -2272,15 +2254,6 @@ const allApps = [
     icon: "swap_horiz",
     tag: "Web App",
     category: "tool",
-    isExternal: false
-  },
-  {
-    title: "Orbit Drop",
-    description: "Challenge friends to a multiplayer space-themed physics arcade game powered by Phaser and PeerJS.",
-    url: "orbit-drop/index.html",
-    icon: "rocket_launch",
-    tag: "Arcade Game",
-    category: "game",
     isExternal: false
   },
   {
@@ -3628,6 +3601,31 @@ def generate_related_posts_section(post, all_posts_metadata, rel_path):
     </section>
   """
 
+# Games that moved from the Tools page to the Games page (old page -> games.json id)
+MOVED_TO_GAMES = {
+  'p/tic-tac-toe.html': 'tic-tac-toe',
+  'p/spin-bottle.html': 'spin-the-bottle',
+}
+
+def moved_redirect_html(game_id, title):
+  url = f'../games/play.html?id={game_id}'
+  return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} has moved - puruworld.com</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://puruworld.com/games/play.html?id={game_id}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace('{url}');</script>
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f19;color:#f1f5f9;font-family:system-ui,sans-serif;text-align:center;padding:16px">
+<p>{title} now lives on the <a href="{url}" style="color:#a78bfa;font-weight:700">puruworld.com Games page</a>.</p>
+</body>
+</html>
+"""
+
 def main():
   print("Starting migration process...")
   
@@ -4464,6 +4462,10 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     
     page_html = page_tmpl_patched.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer).replace('{{PAGE_TITLE}}', page['title']).replace('{{PAGE_CONTENT}}', content_sanitized)
     
+    # These games moved to the Games page; their old addresses now forward there
+    moved_id = MOVED_TO_GAMES.get(page['filename'].lstrip('/'))
+    if moved_id:
+      page_html = moved_redirect_html(moved_id, page['title'])
     dest_path = os.path.join(output_dir, page['filename'].lstrip('/'))
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     with open(dest_path, 'w', encoding='utf-8') as f:
@@ -4486,7 +4488,7 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     'pythonVisualizer/index.html',
     'universaltextconverter/index.html',
     'Image2Pdf/index.html',
-    'orbit-drop/index.html',
+    'games/index.html',
     'Barter-platform/index.html',
     'SFMetaToExcel/index.html'
   ]:
@@ -4495,6 +4497,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
   # Add tools & games
   for page in raw_pages:
     clean_fn = page['filename'].lstrip('/')
+    if clean_fn in MOVED_TO_GAMES:
+      continue
     sitemap_entries.append(f'  <url><loc>https://puruworld.com/{clean_fn}</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>')
     
   # Add legal pages

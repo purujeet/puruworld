@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Drop</title>
+    <meta name="description" content="Orbit Drop on puruworld.com: spin your planet to blast falling meteors, grab power-ups and survive each wave, alone or with a friend online. Built by puruworld.com.">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #030307;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        #game-container {
+            background-color: #030307;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        canvas {
+            background-color: #030307 !important;
+            display: block;
+        }
+    </style>
+    <style>
+:root{color-scheme:dark;--bg-primary:#0b0f19;--bg-secondary:#131c2e;--bg-glass:rgba(19,28,46,.85);--text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;--accent-color:#8b5cf6;--accent-gradient:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 100%);--border-color:#1e293b;--shadow-sm:0 1px 3px rgba(0,0,0,.2);--shadow-md:0 4px 6px -1px rgba(0,0,0,.25),0 2px 4px -1px rgba(0,0,0,.15);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -2px rgba(0,0,0,.2)}
+
+body.pw-shell{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 12px 76px;box-sizing:border-box;background:radial-gradient(circle at 18% 12%,rgba(139,92,246,.28),transparent 42%),radial-gradient(circle at 85% 88%,rgba(56,189,248,.2),transparent 45%),var(--bg-primary);color:var(--text-primary);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden}
+.pw-title{margin:0;font:800 clamp(30px,6vw,46px)/1.05 'Outfit',sans-serif;background:linear-gradient(135deg,#c4b5fd,#8b5cf6 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.pw-game{width:min(560px,100%);display:flex;justify-content:center}
+.pw-credit{margin:4px 0 0;font-size:14px;letter-spacing:.3px;color:#cbbfe6;text-align:center}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+#pw-fs{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:50;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;padding:0;background:rgba(19,28,46,.75);border:1px solid rgba(167,139,250,.45);cursor:pointer}
+#pw-fs svg{width:22px;height:22px;fill:none;stroke:#f1f5f9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#pw-fs:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.demo #pw-fs,body.demo .pw-badge{display:none!important}
+@media (max-width:520px){.pw-orbit-credit{bottom:56px!important}}
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+        <div id="game-container"></div>
+        
+        <!-- Lobby Overlay -->
+        <div id="lobby-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3,3,7,0.95); z-index: 10; flex-direction: column; justify-content: center; align-items: center; font-family: monospace; color: #ffffff; border-radius: 8px; overflow: hidden; padding: 20px; text-align: center; box-sizing: border-box;">
+            <h2 style="color: #00ffcc; font-size: 28px; margin-bottom: 20px; font-weight: bold; letter-spacing: 2px;">MULTIPLAYER LOBBY</h2>
+            
+            <div id="lobby-create-section" style="display: none;">
+                <p style="font-size: 18px; color: #ffffff; margin-bottom: 5px;">Share Room Code:</p>
+                <h1 id="room-code-display" style="color: #ffcc00; font-size: 48px; letter-spacing: 8px; margin: 15px 0; font-weight: bold; background: #111125; padding: 10px 30px; border-radius: 8px; border: 1px solid #ffcc00; display: inline-block;">....</h1>
+                <p style="color: #8888aa; animation: lobbyPulse 1.5s infinite; font-size: 14px; margin-top: 15px;">Waiting for player 2 to connect...</p>
+            </div>
+            
+            <div id="lobby-join-section" style="display: none; flex-direction: column; align-items: center;">
+                <p style="font-size: 18px; color: #ffffff; margin-bottom: 15px;">Enter Room Code:</p>
+                <input type="text" id="room-code-input" maxlength="4" style="background: #111125; border: 2px solid #00ffcc; color: #ffffff; font-size: 32px; text-transform: uppercase; text-align: center; width: 180px; padding: 12px; border-radius: 8px; font-family: monospace; outline: none; margin-bottom: 25px; letter-spacing: 4px;">
+                <button id="join-btn" style="background: #ff0055; color: #ffffff; border: none; padding: 14px 40px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; font-family: monospace; letter-spacing: 1px; transition: background 0.2s;">CONNECT</button>
+            </div>
+            
+            <p id="lobby-status" style="color: #ff0055; margin-top: 20px; font-size: 15px; height: 20px;"></p>
+            
+            <button id="lobby-back-btn" style="background: transparent; color: #8888aa; border: 1px solid #8888aa; padding: 10px 25px; border-radius: 8px; cursor: pointer; margin-top: 30px; font-family: monospace; transition: all 0.2s;">LEAVE LOBBY</button>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes lobbyPulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+        #join-btn:hover {
+            background: #ff3377 !important;
+        }
+        #lobby-back-btn:hover {
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+            background: rgba(255,255,255,0.05);
+        }
+    </style>
+    <!-- Floating Footer -->
+    <div class="pw-credit pw-orbit-credit" style="position: absolute; bottom: 10px; left: 0; width: 100%; text-align: center; z-index: 1000; pointer-events: none;">
+      Built by <a href="https://puruworld.com/" target="_blank" rel="noopener" style="pointer-events: auto;">puruworld.com</a>
+    </div>
+    <button id="pw-fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <script src="game.js"></script>
+<script>
+(()=>{const b=document.getElementById('pw-fs');const ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+ const docs=()=>{const d=[document];try{if(window.parent!==window&&window.parent.document)d.push(window.parent.document)}catch(e){}return d};
+ const act=()=>docs().some(d=>d.fullscreenElement||d.webkitFullscreenElement);
+ const paint=()=>{const on=act();b.querySelector('svg').innerHTML=on?OFF:ON;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (F or Esc)':'Full screen (F)'};
+ const tog=()=>{try{if(act()){for(const d of docs()){if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);break}}}else{const el=document.documentElement,r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}};
+ b.addEventListener('click',e=>{e.stopPropagation();tog()});
+ addEventListener('keydown',e=>{if(e.code==='KeyF'&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();tog()}});
+ for(const d of docs()){d.addEventListener('fullscreenchange',paint);d.addEventListener('webkitfullscreenchange',paint)}paint();
+ if(new URLSearchParams(location.search).has('demo'))document.body.classList.add('demo');})();
+</script>
+<script>
+/* trailer mode (?demo): plays by itself so the trailer can show real gameplay */
+if(new URLSearchParams(location.search).has('demo')){window.isMultiplayer=false;window.myRole='single';
+const go=()=>{try{if(typeof game==='undefined'||!game.scene)return setTimeout(go,200);const m=game.scene.getScene('MainMenuScene');if(!m||!m.sys.settings.active)return setTimeout(go,200);m.scene.start('GameScene');
+ setInterval(()=>{const s=game.scene.getScene('GameScene');if(game.scene.isActive('GameOverScene')){if(!window._re){window._re=1;setTimeout(()=>{window._re=0;const o=game.scene.getScene('GameOverScene');o.scene.start('GameScene')},1800)}return}
+  if(!s||!s.sys.settings.active||!s.meteorsGroup)return;const cx=s.scale.width/2,cy=s.scale.height/2;let best=null,bd=1e9;s.meteorsGroup.getChildren().forEach(m=>{const d=Math.hypot(m.x-cx,m.y-cy);if(d<bd){bd=d;best=m}});
+  const p=s.input.activePointer;if(best){p.x=best.x;p.y=best.y}else{const a=performance.now()/900;p.x=cx+Math.cos(a)*100;p.y=cy+Math.sin(a)*100}},40)}catch(e){setTimeout(go,300)}};setTimeout(go,600);}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>

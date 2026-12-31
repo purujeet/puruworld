@@ -220,24 +220,6 @@ const allApps = [
     isExternal: false
   },
   {
-    title: "Tic Tac Toe",
-    description: "Play the classic Tic Tac Toe game with a friend or challenge the AI bot.",
-    url: "p/tic-tac-toe.html",
-    icon: "grid_on",
-    tag: "Classic Game",
-    category: "game",
-    isExternal: false
-  },
-  {
-    title: "Spin the Bottle",
-    description: "An interactive spin-the-bottle party game with smooth CSS rotation physics.",
-    url: "p/spin-bottle.html",
-    icon: "cached",
-    tag: "Party Game",
-    category: "game",
-    isExternal: false
-  },
-  {
     title: "JSON Formatter",
     description: "A developer tool to format, validate, and beautify raw JSON strings easily.",
     url: "p/json-formatter.html",
@@ -280,15 +262,6 @@ const allApps = [
     icon: "swap_horiz",
     tag: "Web App",
     category: "tool",
-    isExternal: false
-  },
-  {
-    title: "Orbit Drop",
-    description: "Challenge friends to a multiplayer space-themed physics arcade game powered by Phaser and PeerJS.",
-    url: "orbit-drop/index.html",
-    icon: "rocket_launch",
-    tag: "Arcade Game",
-    category: "game",
     isExternal: false
   },
   {
