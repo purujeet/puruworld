@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qila Kavach trailer</title>
+<meta name="description" content="An animated trailer for Qila Kavach on puruworld.com: about a minute of real play, building towers on a hill fort and stopping the Gadbad Gang and their war elephants, with music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ff;--line:rgba(120,220,255,.45)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#07031a;color:var(--ink);font:16px/1.5 'Baloo 2',system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+#veil{position:fixed;inset:0;background:#07031a;opacity:1;transition:opacity .9s;pointer-events:none;z-index:2}
+.lb{position:fixed;left:0;right:0;height:8vh;background:#000;z-index:2;transition:transform .8s;pointer-events:none}
+#lt{top:0;transform:translateY(-100%)}#lb{bottom:0;transform:translateY(100%)}
+body.cine #lt,body.cine #lb{transform:none}
+.cap{position:fixed;left:50%;bottom:10vh;transform:translate(-50%,20px);z-index:3;text-align:center;opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1);pointer-events:none;width:min(92vw,900px)}
+.cap.on{opacity:1;transform:translate(-50%,0)}
+.cap b{display:block;font-weight:800;font-size:clamp(30px,6.4vw,64px);line-height:1.05;color:#fff;text-shadow:0 0 6px #fff,0 0 18px #ffb347,0 0 40px #ffe28a,0 4px 14px rgba(0,0,0,.6)}
+.cap span{display:block;font-weight:700;font-size:clamp(16px,2.6vw,24px);color:#bdfcff;text-shadow:0 0 10px rgba(63,243,255,.8),0 2px 8px rgba(0,0,0,.85)}
+h1{font:800 clamp(48px,10vw,108px)/1 'Baloo 2',sans-serif;margin:0;color:#fff;text-shadow:0 0 8px #fff,0 0 22px #ffb347,0 0 48px #ffb347,0 0 90px rgba(63,243,255,.7)}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px;z-index:5;background:radial-gradient(ellipse at center,rgba(7,3,26,.35),rgba(7,3,26,.85))}
+.ov[hidden]{display:none}
+.ov p{margin:0;color:#d6d0f2;max-width:30em}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button,a.b{font:800 18px 'Baloo 2',sans-serif;color:#fff;background:linear-gradient(180deg,#ffb347,#ffb347 45%,#ffb347);border:0;border-radius:16px;min-height:50px;padding:10px 28px;cursor:pointer;box-shadow:0 6px 0 #8f1a7a,0 0 24px rgba(255,79,216,.55);text-decoration:none;display:inline-flex;align-items:center;text-shadow:0 1px 2px rgba(80,0,60,.6)}
+button.alt,a.b.alt{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.25);text-shadow:none}
+button:focus-visible,a.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#ffe28a,#ffb347);box-shadow:0 0 10px #ffb347;width:0;z-index:4}
+#ctl{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:6}
+#ctl button{min-height:44px;padding:6px 14px;font-size:14px;background:rgba(14,6,40,.6);color:var(--ink);box-shadow:none;border:1px solid var(--line);text-shadow:none}
+#ttl{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;opacity:0;transition:opacity .9s;pointer-events:none;text-align:center;background:radial-gradient(ellipse at center,rgba(7,3,26,.6) 0,rgba(7,3,26,.3) 40%,rgba(7,3,26,0) 70%)}
+#ttl.on{opacity:1}
+#ttl p{margin:6px 0 0;font-weight:700;font-size:clamp(16px,2.8vw,26px);color:#bdfcff;text-shadow:0 0 12px rgba(63,243,255,.8),0 2px 10px rgba(0,0,0,.8)}
+.pw-credit{font-size:14px!important;letter-spacing:.3px;color:#cbbfe6!important}.pw-credit a{color:#c4b5fd;font-weight:700;text-decoration:none}.pw-credit a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<iframe id="game" src="game.html?demo=1" title="Qila Kavach gameplay" tabindex="-1" aria-hidden="true"></iframe>
+<div id="veil"></div>
+<div class="lb" id="lt"></div><div class="lb" id="lb"></div>
+<div id="ttl"><h1>Qila Kavach</h1><p>Guard the hill fort from the Gadbad Gang</p></div>
+<div class="cap" id="cap"><b id="capB"></b><span id="capS"></span></div>
+<div id="bar"></div>
+<div id="ctl" hidden><button id="bPause">Pause</button><button id="bMute">Sound off</button></div>
+<div class="ov" id="start">
+  <h1>Qila Kavach</h1>
+  <p>The trailer runs about a minute, with sound.</p>
+  <div class="row"><button id="bPlay">Play trailer</button></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+</div>
+<div class="ov" id="end" hidden>
+  <h1>Qila Kavach</h1>
+  <p>Build towers, upgrade them, and keep the Gadbad Gang out of your fort.</p>
+  <div class="row"><button class="alt" id="bReplay">Watch again</button><a class="b" id="bGame" href="../play.html?id=qila-kavach" target="_top">Play the game</a></div>
+  <p class="pw-credit">Built by <a href="https://puruworld.com/" target="_blank" rel="noopener">puruworld.com</a></p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fr=$('game');
+const post=m=>{try{fr.contentWindow.postMessage(m,'*')}catch(e){}};
+/* ---------- audio: synthwave bass, arpeggio, pads and drums ---------- */
+let AC=null,master=null,muted=false,noiseBuf=null;
+function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.6;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
+function tone(f,d,type,v,at,slide,cut){if(!AC)return;const n=at,o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=type||'triangle';o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,n+d);
+ fl.type='lowpass';fl.frequency.setValueAtTime(cut||3200,n);fl.frequency.exponentialRampToValueAtTime(Math.min(cut||3200,600),n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(fl);fl.connect(g);g.connect(master);o.start(n);o.stop(n+d+.05)}
+function hit(f,d,v,at,type){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=1;const g=AC.createGain();g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.001,at+d);s.connect(fl);fl.connect(g);g.connect(master);s.start(at);s.stop(at+d+.05)}
+function kick(at){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,at);o.frequency.exponentialRampToValueAtTime(45,at+.12);g.gain.setValueAtTime(.55,at);g.gain.exponentialRampToValueAtTime(.001,at+.25);o.connect(g);g.connect(master);o.start(at);o.stop(at+.3)}
+const ROOT=98,PROG=[[0,3,7],[-4,0,3],[-9,-5,-2],[-2,2,5]];
+let mNext=0,mStep=0,pads=[];const bpm=112;
+function musicTick(T){if(!AC||paused)return;const st=60/bpm/4;while(mNext<AC.currentTime+.25){const s=mStep%16,bar=Math.floor(mStep/16)%4,ch=PROG[bar],n=mNext;
+  const I=T<4.5?0:T<10?1:T<52?2:1;
+  if(s===0&&I>0)ch.forEach(c=>tone(ROOT*2*Math.pow(2,c/12),st*16,'sawtooth',.03,n,0,1200));
+  if(I>0&&s%2===0)tone(ROOT*Math.pow(2,ch[0]/12)*(s%4===0?.5:1),.22,'sawtooth',.15,n,0,900);
+  if(I>1)tone(ROOT*2*Math.pow(2,(ch[s%3]+12*(1+((s>>2)&1)))/12),.12,'square',.028,n,0,2600);
+  if(I>0&&s%4===0)kick(n);if(I>1&&(s===4||s===12))hit(1700,.16,.22,n);if(I>1&&s%2===1)hit(9000,.04,.05,n,'highpass');
+  mNext+=st;mStep++}}
+function sparkle(at){if(!AC)return;[0,4,7,12,16].forEach((s,i)=>tone(880*Math.pow(2,s/12),.35,'sine',.05,at+i*.05))}
+function whoosh(at){if(!AC)return;const s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.Q.value=1;fl.frequency.setValueAtTime(300,at);fl.frequency.exponentialRampToValueAtTime(4000,at+.6);const g=AC.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.16,at+.3);g.gain.exponentialRampToValueAtTime(.001,at+.8);s.connect(fl);fl.connect(g);g.connect(master);s.start(at);s.stop(at+.9)}
+function boom(at){if(!AC)return;tone(65,1.8,'sine',.4,at,.5);tone(130,1.4,'sawtooth',.08,at,.5,600);hit(4000,1.2,.08,at,'highpass')}
+/* ---------- timeline ---------- */
+const LEN=60;
+const Q=o=>{try{fr.contentWindow.postMessage(o,'*')}catch(e){}};
+const EV=[
+ {t:0,f:()=>{$('veil').style.opacity=0;document.body.classList.add('cine')}},
+ {t:.6,f:()=>{$('ttl').classList.add('on');boom(AC&&AC.currentTime)}},
+ {t:4.4,f:()=>$('ttl').classList.remove('on')},
+ {t:0.1,f:()=>{Q({qk:'setup',wave:5,coins:2600,tod:.12});Q({qk:'cam',snap:1,yawRel:.9,pitch:.62,dist:210,ty:8,auto:.06});},s:1},
+ {t:5,f:()=>{cap('Defend the hill fort','An old fort on a hilltop, with a moat all around and one gate');Q({qk:'cam',yawRel:.5,pitch:.5,dist:125,auto:.05});},s:1},
+ {t:11,f:()=>{cap('The Gadbad Gang is coming','They march up the winding road around the hill');Q({qk:'cam',yawRel:2.2,pitch:.2,dist:150,ty:4,auto:-.04});},s:1},
+ {t:17,f:()=>{cap('Build towers beside the road','Archers, cannons, magic lamps and spike gates');Q({qk:'cam',yawRel:.35,pitch:.48,dist:82,ty:14,auto:.03});},s:1},
+ {t:23,f:()=>{cap('Upgrade every tower','Three levels each, with bigger and faster shots');Q({qk:'cam',yawRel:-.6,pitch:.42,dist:95,ty:12,auto:.04});},s:1},
+ {t:29,f:()=>{cap('Watch out for war elephants!','They charge straight for the gate');Q({qk:'spawn',type:'elephant',n:2,s:690});Q({qk:'spawn',type:'shield',n:4,s:640});Q({qk:'cam',yawRel:.2,pitch:.36,dist:70,ty:16,auto:.02});},s:1},
+ {t:35,f:()=>{cap('From morning to night','The sky changes as the waves roll in');Q({qk:'tod',t:.66,rate:.8});Q({qk:'cam',yawRel:1.2,pitch:.55,dist:140,ty:10,auto:.07});},s:1},
+ {t:41,f:()=>{cap('Every tenth wave, the Gadbad Raja','The biggest troublemaker of them all');Q({qk:'tod',t:.86,rate:.9});Q({qk:'spawn',type:'boss',n:1,s:600});Q({qk:'spawn',type:'horse',n:6,s:560});Q({qk:'cam',yawRel:-.1,pitch:.4,dist:80,ty:14,auto:.03});},s:1},
+ {t:48,f:()=>{cap('How long can your fort hold?','Play now on puruworld.com');Q({qk:'tod',t:1.1,rate:.6});Q({qk:'cam',yawRel:.6,pitch:.6,dist:170,ty:8,auto:.06});},s:1},
+ {t:55.8,f:()=>{capOff();$('veil').style.opacity=.6;boom(AC&&AC.currentTime)}},
+ {t:LEN,f:()=>end()}
+];
+function scene(s){post(Object.assign({cg:'scene'},s))}
+function cap(a,b){$('capB').textContent=a;$('capS').textContent=b||'';$('cap').classList.remove('on');void $('cap').offsetWidth;$('cap').classList.add('on')}
+function capOff(){$('cap').classList.remove('on')}
+let T=0,ei=0,paused=false,running=false,lastNow=0;
+function loop(now){if(!running)return;requestAnimationFrame(loop);const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;if(paused)return;T+=dt;
+ while(ei<EV.length&&EV[ei].t<=T){const e=EV[ei++];if(e.s)sparkle(AC&&AC.currentTime);if(e.cut)whoosh(AC&&AC.currentTime);e.f()}
+ $('bar').style.width=Math.min(100,T/LEN*100)+'%';musicTick(T);
+ if(ei>0&&T>EV[ei-1].t+4.4&&$('cap').classList.contains('on')&&T<LEN-4.2)capOff()}
+function play(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('start').hidden=true;$('end').hidden=true;$('ctl').hidden=false;T=0;ei=0;paused=false;running=true;lastNow=performance.now();
+ if(AC){mNext=AC.currentTime+.05;mStep=0}post({cg:'pause',on:false});requestAnimationFrame(loop)}
+function end(){running=false;capOff();document.body.classList.remove('cine');$('ctl').hidden=true;$('end').hidden=false;$('bar').style.width='100%';if(AC){[0,3,7,12].forEach((s,i)=>tone(220*Math.pow(2,s/12),1.4,'triangle',.1,AC.currentTime+i*.12))}setTimeout(()=>$('bGame').focus(),50)}
+$('bPlay').addEventListener('click',play);
+$('bReplay').addEventListener('click',()=>{$('veil').style.opacity=1;setTimeout(play,300)});
+$('bPause').addEventListener('click',()=>{paused=!paused;$('bPause').textContent=paused?'Resume':'Pause';Q({qk:'pause',on:paused});if(AC)paused?AC.suspend():AC.resume()});
+$('bMute').addEventListener('click',()=>{muted=!muted;if(master)master.gain.value=muted?0:.6;$('bMute').textContent=muted?'Sound on':'Sound off'});
+addEventListener('keydown',e=>{if(e.code==='Space'&&running){e.preventDefault();$('bPause').click()}});
+
+}
+</script>
+<script src="../puruworld-badge.js" defer></script>
+</body>
+</html>
