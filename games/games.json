@@ -10,14 +10,14 @@
     "added": "2026-12-31",
     "game": "jhanda-jeet/game.html",
     "trailer": "jhanda-jeet/trailer.html",
-    "controls": "Pick a road with Z, X or C (or click it), then press 1 to 5 or click a unit card to send soldiers. R beats the battle drum, T then a click calls arrow rain. Drag or WASD to look around, wheel to zoom, P to pause, M for sound, F for full screen.",
+    "controls": "Pick a road with Z, X or C (or click it), then press 1 to 5 or click a unit card to send soldiers. R beats the battle drum, T then a click calls arrow rain. Drag or WASD to look around, wheel to zoom toward the cursor, P to pause, M for sound, F for full screen.",
     "ownFullscreen": true,
     "image": "jhanda-jeet/cover.jpg"
   },
   {
     "id": "qila-kavach",
     "title": "Qila Kavach",
-    "description": "An old hill fort stands on a hilltop, ringed by a moat with one gate. The Gadbad Gang sails in on ships, lands at the jetty and marches up the winding road around the hill, with fast horse riders, heavy shield bearers and war elephants that try to smash the gate. Build archer bastions, cannons, magic lamps and spike gates on stone pads beside the road, upgrade them, and power up the fort's own big cannon until it fires the golden Surya Kiran beam. Hold out through endless waves, from sunny mornings to moonlit, lantern-lit nights, through rain and dust storms. Every tenth wave brings the Gadbad Raja. Beat your own best score.",
+    "description": "An old hill fort stands on a hilltop, ringed by a moat with one gate. Samrat Ghamandi wants Raja Suryavardhan's four island forts, and his Gadbad Gang sails in on ships, lands at the jetty and marches up the winding road around the hill, with fast horse riders, heavy shield bearers and war elephants that try to smash the gate. Build archer bastions, cannons, magic lamps and spike gates on stone pads beside the road, upgrade them, and power up the fort's own big cannon until it fires the golden Surya Kiran beam. Hold out through endless waves, from sunny mornings to moonlit, lantern-lit nights, through rain and dust storms. Ride out as the hero Veer Senapati on his white horse and use his war cry. Hold each island for ten waves, then sail on, with a story scene, from the green hill to the desert, the snowy island and the palm lagoon, where Samrat Ghamandi himself attacks. With its own dhol and shehnai music. Beat your own best score.",
     "tag": "Tower Defense",
     "icon": "fort",
     "status": "live",
@@ -25,7 +25,7 @@
     "added": "2026-12-31",
     "game": "qila-kavach/game.html",
     "trailer": "qila-kavach/trailer.html",
-    "controls": "Click a stone pad to build. Keys 1 to 4 pick a tower, U upgrades, S sells, G picks or upgrades the fort cannon, Space calls the next wave, T changes speed. Drag or Q and E to look around, wheel to zoom, P to pause, M for sound, F for full screen.",
+    "controls": "Click a stone pad to build. Keys 1 to 4 pick a tower, U upgrades, S sells, G picks or upgrades the fort cannon, H picks the hero (then click or right-click the ground to send him), V for his war cry, Space calls the next wave, T changes speed. Drag or Q and E to look around, wheel to zoom toward the cursor, P to pause, M for sound, F for full screen.",
     "ownFullscreen": true,
     "image": "qila-kavach/cover.jpg"
   },
