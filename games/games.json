@@ -1,5 +1,20 @@
 [
   {
+    "id": "anaar-aasmaan",
+    "title": "Anaar Aasmaan",
+    "description": "Paper lanterns float over the rooftops on a festival night. Launch rockets into the sky and pop lanterns of the same colour: every lantern you pop bursts too and can pop the next one, in long sparkling chains. Golden lanterns pop with any colour, later levels bring more colours and gusts of wind, and the people on the rooftops cheer your biggest chains. Tilt your phone to blow the wind. Endless levels with three diyas. Beat your own best score.",
+    "tag": "Fireworks Puzzle",
+    "icon": "celebration",
+    "status": "live",
+    "bestOn": "both",
+    "added": "2027-01-01",
+    "game": "anaar-aasmaan/game.html",
+    "trailer": "anaar-aasmaan/trailer.html",
+    "controls": "Tap or click the sky to launch a rocket there. Tilt your phone, or use the arrow keys or A and D, to blow the wind. Tap swap, right-click, S or Tab to swap your two rockets. Space launches at the mouse, P to pause, M for sound, F for full screen.",
+    "ownFullscreen": true,
+    "image": "anaar-aasmaan/cover.jpg"
+  },
+  {
     "id": "jhanda-jeet",
     "title": "Jhanda Jeet",
     "description": "Lead the saffron army of Gendagarh against cheeky rival kingdoms in a 3D battle. Send spear soldiers, archers, horse riders, elephants and cannon carts down three roads, win the golden shrines for more gold, beat the battle drum and call down arrow rain. Break the rival gate to raise your flag over their fort, pick a reward, and march on to the next fort. Beat your own best score.",
