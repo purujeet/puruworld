@@ -2104,21 +2104,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Dynamic View Counter for Article Detail Page
-  const titleEl = document.querySelector('.post-header-title');
-  if (titleEl) {
-    const postTitle = titleEl.textContent;
-    let seed = Math.abs(hashCode(postTitle));
-    const baseline = Math.floor(80 + seededRandom(seed++) * 1200);
-    const realTracked = getRealTrackedLogs();
-    let count = baseline;
-    const cleanPath = window.location.pathname.replace(/^\./, '');
-    realTracked.forEach(log => {
-      if (log.path.replace(/^\./, '').includes(cleanPath)) count++;
-    });
-    const valEl = document.getElementById('view-count-number');
-    if (valEl) valEl.textContent = count.toLocaleString();
-  }
 
   // Post Detail Page widgets
   initTableOfContents();
@@ -2755,8 +2740,6 @@ function renderPostsGrid() {
             <span>${featuredPost.formattedDate}</span>
             <span style="opacity: 0.5;">•</span>
             <span>${featuredPost.readTime} min read</span>
-            <span style="opacity: 0.5;">•</span>
-            <span style="color: var(--accent-color); font-weight: 600;">${getPostViews(featuredPost).toLocaleString()} views</span>
           </div>
           <h2 class="featured-title"><a href=".${featuredPost.url}">${featuredPost.title}</a></h2>
           <p class="featured-excerpt">${featuredPost.excerpt}</p>
@@ -2831,8 +2814,6 @@ function renderPostsGrid() {
             <span>${post.formattedDate}</span>
             <span style="opacity: 0.5;">•</span>
             <span>${post.readTime} min read</span>
-            <span style="opacity: 0.5;">•</span>
-            <span style="color: var(--accent-color); font-weight: 600;">${getPostViews(post).toLocaleString()} views</span>
           </div>
           <h2 class="card-title"><a href=".${post.url}">${displayTitle}</a></h2>
           <p class="card-excerpt">${displayExcerpt}</p>
@@ -3601,6 +3582,152 @@ def generate_related_posts_section(post, all_posts_metadata, rel_path):
     </section>
   """
 
+# --- Content quality settings (added Jan 2027 after the AdSense "low value content" review) ---
+# Most 2024-2026 posts were published in bulk, and many titles appear several times.
+# Google AdSense turned the site down for "low value content", so by default only the
+# posts listed in indexed-posts.txt are shown in the post lists, the search, the
+# assistant and the sitemap. Every other post stays online at its address, with
+# <meta name="robots" content="noindex, follow"> so search engines skip it.
+# When the same title was published more than once, the extra copies become
+# redirect pages that point to one copy.
+# To list a post again, add its address to indexed-posts.txt (best after rewriting it
+# in your own words). Set HIDE_BULK_POSTS = False to go back to listing every post.
+HIDE_BULK_POSTS = True
+INDEXED_POSTS_FILE = 'indexed-posts.txt'
+NOINDEX_META = '<meta name="robots" content="noindex, follow">'
+
+def load_indexed_posts(path=INDEXED_POSTS_FILE):
+  """Addresses (like /2018/03/house-expense.html) or folder prefixes ending in /."""
+  entries = []
+  if os.path.exists(path):
+    with open(path, 'r', encoding='utf-8') as f:
+      for line in f:
+        line = line.split('#', 1)[0].strip()
+        if line.startswith('/'):
+          entries.append(line)
+  return entries
+
+def is_listed_post(filename, indexed_entries):
+  for entry in indexed_entries:
+    if entry.endswith('/') and filename.startswith(entry):
+      return True
+    if filename == entry:
+      return True
+  return False
+
+def normalize_title(title):
+  return re.sub(r'[^a-z0-9]+', ' ', (title or '').lower()).strip()
+
+def plan_post_visibility(posts, indexed_entries=None, hide_bulk=None):
+  """Works out, for each post dict (with 'title', 'date' and 'filename' or 'url'),
+  whether it is listed and indexed, or is an extra copy that redirects.
+  Returns {filename: {'listed': bool, 'redirect_to': filename or None}}."""
+  if hide_bulk is None:
+    hide_bulk = HIDE_BULK_POSTS
+  if indexed_entries is None:
+    indexed_entries = load_indexed_posts()
+  plan = {}
+  def fn(p):
+    return p.get('filename') or p.get('url')
+  if not hide_bulk:
+    for p in posts:
+      plan[fn(p)] = {'listed': True, 'redirect_to': None}
+    return plan
+  groups = {}
+  for p in posts:
+    groups.setdefault(normalize_title(p.get('title')), []).append(p)
+  for key, group in groups.items():
+    # Keep a copy that is listed if there is one, then the address without a _N
+    # suffix, then the oldest, so the same copy is picked on every rebuild.
+    def sort_key(p):
+      f = fn(p)
+      return (
+        0 if is_listed_post(f, indexed_entries) else 1,
+        1 if re.search(r'_\d+\.html$', f) else 0,
+        p.get('date') or '',
+        f,
+      )
+    ordered = sorted(group, key=sort_key)
+    keeper = ordered[0]
+    keeper_fn = fn(keeper)
+    plan[keeper_fn] = {'listed': is_listed_post(keeper_fn, indexed_entries), 'redirect_to': None}
+    if key:
+      for p in ordered[1:]:
+        plan[fn(p)] = {'listed': False, 'redirect_to': keeper_fn}
+    else:
+      for p in ordered[1:]:
+        plan[fn(p)] = {'listed': is_listed_post(fn(p), indexed_entries), 'redirect_to': None}
+  return plan
+
+def add_noindex(page_html):
+  if 'name="robots"' in page_html:
+    return page_html
+  return page_html.replace('<head>', '<head>\n  ' + NOINDEX_META, 1)
+
+def duplicate_redirect_html(from_filename, to_filename, title):
+  depth = from_filename.lstrip('/').count('/')
+  rel = '../' * depth if depth > 0 else './'
+  url = rel + to_filename.lstrip('/')
+  safe_title = (title or 'This post').replace('<', '&lt;').replace('>', '&gt;')
+  return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{safe_title} - puruworld.com</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://puruworld.com/{to_filename.lstrip('/')}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace('{url}');</script>
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f19;color:#f1f5f9;font-family:system-ui,sans-serif;text-align:center;padding:16px">
+<p>This post is now at <a href="{url}" style="color:#a78bfa;font-weight:700">{safe_title}</a>.</p>
+</body>
+</html>
+"""
+
+def load_live_games(path=os.path.join('games', 'games.json')):
+  try:
+    with open(path, 'r', encoding='utf-8') as f:
+      games = json.load(f)
+  except Exception:
+    return []
+  return [g for g in games if g.get('status') == 'live' and g.get('id')]
+
+def _esc(text):
+  return (text or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+def first_sentences(text, limit=170):
+  text = ' '.join((text or '').split())
+  if len(text) <= limit:
+    return text
+  cut = text[:limit]
+  dot = cut.rfind('. ')
+  if dot > 60:
+    return cut[:dot + 1]
+  return cut.rsplit(' ', 1)[0] + '...'
+
+def render_home_games(games, limit=8):
+  """Static game cards for the homepage, so the games show without JavaScript."""
+  if not games:
+    return ''
+  games = sorted(games, key=lambda g: g.get('added', ''), reverse=True)[:limit]
+  cards = []
+  for g in games:
+    gid = _esc(g['id'])
+    img = ''
+    if g.get('image'):
+      img = f'<img src="games/{_esc(g["image"])}" alt="{_esc(g.get("title"))} cover" loading="lazy" width="400" height="225" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px 10px 0 0;display:block;">'
+    cards.append(f"""      <a class="home-game-card" href="games/{gid}/" style="display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;">
+        {img}
+        <span style="padding:12px 14px 14px;display:block;">
+          <span style="display:block;font-size:0.75rem;color:var(--accent-color);font-weight:600;">{_esc(g.get('tag'))}</span>
+          <strong style="display:block;font-family:'Outfit',sans-serif;font-size:1.05rem;margin:4px 0;color:var(--text-primary);">{_esc(g.get('title'))}</strong>
+          <span style="display:block;font-size:0.85rem;color:var(--text-secondary);line-height:1.45;">{_esc(first_sentences(g.get('description')))}</span>
+        </span>
+      </a>""")
+  return '\n'.join(cards)
+
 # Games that moved from the Tools page to the Games page (old page -> games.json id)
 MOVED_TO_GAMES = {
   'p/tic-tac-toe.html': 'tic-tac-toe',
@@ -3754,6 +3881,15 @@ def main():
 
   raw_posts.sort(key=lambda x: x['date'], reverse=True)
   posts_metadata.sort(key=lambda x: x['date'], reverse=True)
+
+  # Content quality: decide which posts are listed, hidden (noindex) or extra copies.
+  visibility = plan_post_visibility(raw_posts)
+  for post in raw_posts:
+    v = visibility.get(post['filename'], {'listed': True, 'redirect_to': None})
+    post['listed'] = v['listed']
+    post['redirect_to'] = v['redirect_to']
+  posts_metadata = [m for m in posts_metadata if visibility.get(m['url'], {'listed': True})['listed']]
+  print(f"Listing {len(posts_metadata)} of {len(raw_posts)} posts (see {INDEXED_POSTS_FILE})")
   
   with open(os.path.join(output_dir, 'posts-metadata.js'), 'w', encoding='utf-8') as f:
     f.write("window.postsData = ")
@@ -3773,7 +3909,8 @@ def main():
   
   # Load Index HTML modularly
   index_tmpl = load_template('index.html')
-  head = get_head("puru world official", "puru world official - A blog on everyday need daily. Exploring technology, lifeskills, travel, and more.", "./", "index.html", "")
+  head = get_head("puruworld - free browser games, web tools and videos by Puru", "Play free browser games made by puruworld, use handy web tools like Image to PDF and JSON formatter, and watch videos from the Puru World YouTube channel.", "./", "index.html", "")
+  index_tmpl = index_tmpl.replace('{{GAMES_LIST}}', render_home_games(load_live_games()))
   header = get_header("./", has_progress=False, id_val="Index")
   footer = get_footer("./")
   index_html = index_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer)
@@ -3806,7 +3943,7 @@ def main():
 
   # Write p/tools-games.html page modularly
   tools_tmpl = load_template('tools-games.html')
-  head_tools = get_head("Tools & Games - puru world official", "Play virtual casual games or launch interactive developer utility products.", "../", "p/tools-games.html")
+  head_tools = get_head("Tools - puru world official", "Free web tools from puruworld: Image to PDF converter, JSON formatter, text format converter, Python recursion visualizer and a Salesforce SFDX data dictionary.", "../", "p/tools-games.html")
   header_tools = get_header("../", has_progress=False, id_val="Tools")
   tools_html = tools_tmpl.replace('{{HEAD}}', head_tools).replace('{{HEADER}}', header_tools).replace('{{FOOTER}}', footer)
   with open(os.path.join(videos_page_dir, 'tools-games.html'), 'w', encoding='utf-8') as f:
@@ -3845,7 +3982,7 @@ def main():
   dashboard_tmpl = load_template('dashboard.html')
   
   # 1. Main site version (located at puruworld.com/dashboard/index.html)
-  dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', '')
+  dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
   dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
   dashboard_footer = get_footer('../')
   
@@ -3862,7 +3999,7 @@ def main():
   subdomain_dir = os.path.join(output_dir, 'dashboard-dist')
   os.makedirs(subdomain_dir, exist_ok=True)
   
-  subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', '')
+  subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', NOINDEX_META)
   subdomain_header = get_header('https://puruworld.com/', has_progress=False, id_val="Dashboard")
   subdomain_footer = get_footer('https://puruworld.com/')
   
@@ -3907,6 +4044,12 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
   
   print("Writing post HTML files...")
   for i, post in enumerate(raw_posts):
+    if post.get('redirect_to'):
+      dest_path = os.path.join(output_dir, post['filename'].lstrip('/'))
+      os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+      with open(dest_path, 'w', encoding='utf-8') as f:
+        f.write(duplicate_redirect_html(post['filename'], post['redirect_to'], post['title']))
+      continue
     content_rewritten = rewrite_internal_links(post['content'], post['depth'])
     content_linked = inject_contextual_links(content_rewritten, post['filename'], posts_metadata, post['rel_path'])
     content_sanitized = sanitize_blogger_html(content_linked, post['title'])
@@ -3923,6 +4066,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
       filename=post['filename'],
       related_posts_html=related_html
     )
+    if not post.get('listed', True):
+      post_html = add_noindex(post_html)
     
     dest_path = os.path.join(output_dir, post['filename'].lstrip('/'))
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
@@ -4479,8 +4624,7 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     '  <url><loc>https://puruworld.com/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/index.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
-    '  <url><loc>https://puruworld.com/p/tools-games.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>',
-    '  <url><loc>https://puruworld.com/dashboard/index.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>'
+    '  <url><loc>https://puruworld.com/p/tools-games.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>'
   ]
   
   # Add standalone merged tools & games
@@ -4493,7 +4637,12 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     'SFMetaToExcel/index.html'
   ]:
     sitemap_entries.append(f'  <url><loc>https://puruworld.com/{clean_url}</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>')
-  
+
+  # Add each game's own page (built by games/build_pages.py)
+  for game in load_live_games():
+    if os.path.exists(os.path.join(output_dir, 'games', game['id'], 'index.html')):
+      sitemap_entries.append(f"  <url><loc>https://puruworld.com/games/{game['id']}/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>")
+
   # Add tools & games
   for page in raw_pages:
     clean_fn = page['filename'].lstrip('/')
@@ -4507,6 +4656,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     
   # Add blog posts
   for post in raw_posts:
+    if not post.get('listed', True) or post.get('redirect_to'):
+      continue
     clean_fn = post['filename'].lstrip('/')
     sitemap_entries.append(f'  <url><loc>https://puruworld.com/{clean_fn}</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>')
     

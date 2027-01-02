@@ -5,100 +5,77 @@
   {{HEADER}}
 
   <main class="container" style="padding-top: 30px;">
-    <!-- Hero / Platform Mission & Value Proposition -->
+    <!-- Hero: what the site offers -->
     <section class="hub-intro">
-      <h1 style="font-size: 2.8rem; margin-bottom: 16px; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">The Multi-Disciplinary Knowledge Hub for Modern Engineers & Digital Builders</h1>
+      <h1 style="font-size: 2.8rem; margin-bottom: 16px; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Free browser games, handy web tools and videos by Puru</h1>
       <p class="hub-tagline">
-        Bridging the gap between deep algorithmic computer science, scalable digital monetization frameworks, and human-centric technical leadership. PuruWorld is a curated ecosystem designed for developers who build, scale, and thrive.
+        puruworld is Puru's own corner of the web. Every game here is made for this site and plays right in your browser, with no download. The tools help with everyday jobs like turning photos into a PDF or tidying up JSON, and the videos come from the Puru World YouTube channel.
       </p>
     </section>
 
-    <!-- Pillars of Knowledge -->
-    <h2 class="pillars-section-title">Pillars of Knowledge</h2>
+    <!-- Newest games, rendered when the site is built so they show without JavaScript -->
+    <h2 class="pillars-section-title">New games</h2>
+    <section class="home-games-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-bottom: 18px;">
+{{GAMES_LIST}}
+    </section>
+    <p style="margin: 0 0 50px;"><a href="games/" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">See all games and how to play them &rarr;</a></p>
+
+    <!-- Tools -->
+    <h2 class="pillars-section-title">Web tools</h2>
     <section class="pillars-container">
-      <!-- Technical Engineering -->
       <article class="pillar-card">
-        <div class="pillar-icon-wrapper">
-          <span class="material-icons">code</span>
-        </div>
-        <h3 class="pillar-title">Technical Engineering & Computational Architecture</h3>
-        <p class="pillar-desc">
-          Deep-dives into advanced data structures, performance-optimized cloud integration workflows, and client-side efficiency patterns. We design for minimal runtime overhead, reliable cache behaviors, and resilient network boundaries.
-        </p>
-        <div class="pillar-insight">
-          <span class="pillar-insight-label">Architectural Blueprint</span>
-          <strong>Service Worker Lifecycle Synchronization:</strong> Standard service worker strategies often lead to layout desynchronization. By establishing a duplex message-passing channel (<code>MessageChannel</code>) between the client application and active Service Worker, we enforce atomic cache reloads only when network hash verification changes, bypassing brute-force browser reloads.
-        </div>
+        <div class="pillar-icon-wrapper"><span class="material-icons">picture_as_pdf</span></div>
+        <h3 class="pillar-title"><a href="Image2Pdf/index.html" style="color: inherit; text-decoration: none;">Image to PDF Converter</a></h3>
+        <p class="pillar-desc">Turn JPG and PNG images into one PDF. Drag the pages into order, pick A4 or Letter, and the file is made in your browser without uploading your photos.</p>
       </article>
-
-      <!-- Digital Growth & Monetization -->
       <article class="pillar-card">
-        <div class="pillar-icon-wrapper">
-          <span class="material-icons">trending_up</span>
-        </div>
-        <h3 class="pillar-title">Digital Growth & Sustainable Monetization</h3>
-        <p class="pillar-desc">
-          Practical strategies and codebase mechanics for building organic digital assets, passive income models, and automated content frameworks. Discover how to leverage semantic indexing and optimize discoverability.
-        </p>
-        <div class="pillar-insight">
-          <span class="pillar-insight-label">Strategic Blueprint</span>
-          <strong>Semantic Schema Ingestion Optimization:</strong> Rather than relying on search engines to execute heavy client-side JavaScript (which can delay content indexing by up to 14 days), we engineer structured JSON-LD fallbacks mapped directly to the server-rendered template, reducing crawler overhead and guaranteeing near-instant search indexing.
-        </div>
+        <div class="pillar-icon-wrapper"><span class="material-icons">code</span></div>
+        <h3 class="pillar-title"><a href="p/json-formatter.html" style="color: inherit; text-decoration: none;">JSON Formatter</a></h3>
+        <p class="pillar-desc">Paste raw JSON to beautify, compact, validate or fix it, then browse it as a tree and copy or download the result.</p>
       </article>
-
-      <!-- Human & Behavioral Dynamics -->
       <article class="pillar-card">
-        <div class="pillar-icon-wrapper">
-          <span class="material-icons">psychology</span>
-        </div>
-        <h3 class="pillar-title">Human & Behavioral Dynamics</h3>
-        <p class="pillar-desc">
-          Psychologically grounded, actionable frameworks for establishing healthy technology boundaries for families, maintaining cognitive stamina, and mastering elite professional communication.
-        </p>
-        <div class="pillar-insight">
-          <span class="pillar-insight-label">Behavioral Blueprint</span>
-          <strong>The Cognitive Containment Protocol:</strong> Career burnouts rarely stem from a lack of technical capacity; they result from uncontrolled context switching. Implementing structured router-level DNS-bound focus blocks during deep engineering cycles reduces switching costs and restores neural focus.
-        </div>
+        <div class="pillar-icon-wrapper"><span class="material-icons">transform</span></div>
+        <h3 class="pillar-title"><a href="universaltextconverter/index.html" style="color: inherit; text-decoration: none;">Universal Text Converter</a></h3>
+        <p class="pillar-desc">Convert data between XML, CSV, JSON, YAML and TOML in either direction.</p>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-icon-wrapper"><span class="material-icons">visibility</span></div>
+        <h3 class="pillar-title"><a href="pythonVisualizer/index.html" style="color: inherit; text-decoration: none;">Python Recursion Visualizer</a></h3>
+        <p class="pillar-desc">Write a recursive Python function and watch the call stack build up and unwind step by step, with input and output support.</p>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-icon-wrapper"><span class="material-icons">table_chart</span></div>
+        <h3 class="pillar-title"><a href="SFMetaToExcel/index.html" style="color: inherit; text-decoration: none;">SFDX Data Dictionary</a></h3>
+        <p class="pillar-desc">For Salesforce developers: drop in your SFDX object metadata and get an Excel data dictionary with one sheet per object.</p>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-icon-wrapper"><span class="material-icons">smart_display</span></div>
+        <h3 class="pillar-title"><a href="p/videos.html" style="color: inherit; text-decoration: none;">Videos</a></h3>
+        <p class="pillar-desc">Gameplay, livestreams and tutorials from the Puru World YouTube channel, all in one place.</p>
       </article>
     </section>
+    <p style="margin: 0 0 50px;"><a href="p/tools-games.html" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">See every tool &rarr;</a></p>
 
-    <!-- Editorial Authority -->
-    <section class="editorial-authority-section">
-      <div class="editorial-layout">
-        <div class="editorial-badge-container">
-          <div class="editorial-badge-inner">
-            <span class="material-icons" style="font-size: 2.5rem;">verified</span>
-          </div>
-        </div>
-        <div class="editorial-content-wrapper">
-          <h3 class="editorial-title">Editorial Authority & Academic Rigor</h3>
-          <p class="editorial-text">
-            PuruWorld’s technical blueprints, architectural diagrams, and professional development modules are curated under the guidance of a senior enterprise software architect and academic research mentor with over 15 years of industry experience. Having supervised post-graduate and doctoral (PhD) research in advanced computational models alongside building high-throughput cloud integration pipelines, our core editorial engine bridges absolute academic rigor with hands-on production engineering. We don't publish generic content; we engineer actionable knowledge.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI Assistant Context -->
+    <!-- AI Assistant -->
     <section class="ai-companion-section">
       <div class="ai-companion-icon">
         <span class="material-icons">smart_toy</span>
       </div>
       <div class="ai-companion-info">
-        <h3 class="ai-companion-title">PuruWorld Assistant: Your Context-Aware Companion</h3>
+        <h3 class="ai-companion-title">PuruWorld Assistant</h3>
         <p class="ai-companion-desc">
-          Navigate our vast repository of technical blueprints, monetization guides, and behavioral strategies instantly. PuruWorld Assistant is an advanced, context-aware companion integrated directly into the workspace, trained to search, cross-reference, and surface the exact blueprint or code sample you need.
+          Not sure where to start? Ask the assistant to find a game, a tool, a video or a tutorial on this site.
         </p>
       </div>
       <button class="ai-launch-btn" onclick="document.getElementById('chat-toggle-btn').click();">
-        Launch AI Assistant
+        Open the assistant
       </button>
     </section>
 
     <!-- Feed Section Transition Header -->
     <div class="feed-transition-header">
-      <h2 class="feed-transition-title">Explore the Dynamic Knowledge Library</h2>
-      <p class="feed-transition-subtitle">Search, filter, and discover all technical blueprints, monetization tutorials, and mental frameworks.</p>
+      <h2 class="feed-transition-title">Tutorials and posts</h2>
+      <p class="feed-transition-subtitle">Programming tutorials and posts from puruworld. Search or pick a tag to filter them.</p>
     </div>
 
     <div class="blog-page-layout" id="blog-page-layout">

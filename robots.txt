@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dashboard/
+Disallow: /dashboard-dist/
+
+Sitemap: https://puruworld.com/sitemap.xml
