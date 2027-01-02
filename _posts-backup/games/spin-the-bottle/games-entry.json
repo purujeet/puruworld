@@ -1,0 +1,15 @@
+{
+  "id": "spin-the-bottle",
+  "title": "Spin the Bottle",
+  "description": "A party game for friends sitting in a circle. Tap the bottle or the Spin button, watch it whirl round and see who it points to. Pick from four bottles: Green Glass, Champagne, Neon Cyber and Ruby Decanter.",
+  "tag": "Party Game",
+  "icon": "cached",
+  "status": "live",
+  "bestOn": "mobile",
+  "added": "2026-12-31",
+  "game": "spin-the-bottle/game.html",
+  "trailer": "spin-the-bottle/trailer.html",
+  "controls": "Click or tap the bottle, or the Spin Bottle button. Pick a bottle style at the top. F for full screen.",
+  "ownFullscreen": true,
+  "image": "spin-the-bottle/cover.jpg"
+}

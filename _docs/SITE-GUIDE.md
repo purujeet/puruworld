@@ -1,6 +1,7 @@
 # puruworld site guide
 
-Plain steps for looking after puruworld.com from a Mac. This file lives in `_docs/`, which
+Plain steps for looking after puruworld.com from a Mac. Before changing anything on the site, check it against
+[the AdSense checklist](ADSENSE-CHECKLIST.md): everything on puruworld.com should always be AdSense friendly. This file lives in `_docs/`, which
 GitHub Pages doesn't publish (folders starting with `_` stay off the live site), so only you
 see it, here on GitHub.
 

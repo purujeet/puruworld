@@ -242,7 +242,7 @@ const allApps = [
   },
   {
     title: "Local Barter & Swap",
-    description: "Post listings and swap goods or services locally without money on this decentralized barter platform.",
+    description: "Try out a local barter board for swapping goods or services without money. Listings are saved only in your own browser for now.",
     url: "Barter-platform/index.html",
     icon: "swap_horiz",
     tag: "Web App",

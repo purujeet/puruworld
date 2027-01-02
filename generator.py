@@ -2234,7 +2234,7 @@ const allApps = [
   },
   {
     title: "Local Barter & Swap",
-    description: "Post listings and swap goods or services locally without money on this decentralized barter platform.",
+    description: "Try out a local barter board for swapping goods or services without money. Listings are saved only in your own browser for now.",
     url: "Barter-platform/index.html",
     icon: "swap_horiz",
     tag: "Web App",
@@ -3597,6 +3597,20 @@ def generate_related_posts_section(post, all_posts_metadata, rel_path):
 # to listing every post.
 HIDE_BULK_POSTS = True
 PUBLISH_UNLISTED_POSTS = False
+
+# The Videos page was taken off in January 2027: videos live on the Puru World YouTube
+# channel, and the site focuses on games and tools. videos-metadata.js is still built for
+# the site assistant. Set PUBLISH_VIDEOS_PAGE = True (and add the Videos link back to
+# templates/header.html) to bring the page back; see _posts-backup/RESTORE.md.
+PUBLISH_VIDEOS_PAGE = False
+
+# The admin dashboard page was taken off in January 2027: its login was checked in the
+# page's own code, and its numbers were made up. The last version is in
+# _posts-backup/dashboard/. Set PUBLISH_DASHBOARD = True to build it again.
+PUBLISH_DASHBOARD = False
+
+# Blogger pages that are no longer published at all (their old address shows the 404 page).
+REMOVED_PAGES = {'p/spin-bottle.html'}
 INDEXED_POSTS_FILE = 'indexed-posts.txt'
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
@@ -3742,6 +3756,76 @@ def render_home_games(games, limit=8):
         </span>
       </a>""")
   return '\n'.join(cards)
+
+# --- Videos page text (added Jan 2027 for AdSense) ---
+# Videos whose titles match these words are left off the site: they're about downloading
+# from piracy sites, running games or software in ways that may not be licensed, or getting
+# fake likes, which AdSense doesn't allow next to ads. They stay on YouTube; see
+# _posts-backup/hidden-videos.txt. Remove a word here to show that video again.
+HIDDEN_VIDEO_KEYWORDS = ['extratorrent', 'unlimited likes', 'road rash', 'roadrash', 'gta vice city',
+                         'play station games on pc', 'speed in idm', 'instagram picture', 'insta dp',
+                         'deleted whatsapp messages']
+
+# Topics for the "All videos by topic" list on the Videos page, in order. A video goes
+# under the first topic with a word that appears as a whole word in its title; the rest
+# go under the last one.
+VIDEO_TOPICS = [
+  ('Gaming', 'Gameplay clips, including Call of Duty Mobile matches and a Wukong final boss fight.',
+   ['wukong', 'cod', 'call of duty', 'clutch', 'match', 'gta', 'road rash', 'roadrash', 'play station', 'rubics', 'ace']),
+  ('Salesforce', 'Salesforce basics, step by step: creating custom objects and fields, and adding fields to a page layout.',
+   ['salesforce']),
+  ('AI series', 'A short AI series: building a language translator and doing sentiment analysis.',
+   ['ai series']),
+  ('Python', 'Python lessons for beginners, some in Hindi, and a series on making a game with pygame.',
+   ['python', 'pygame']),
+  ('Java, C and MySQL', 'Early programming tutorials: small core Java projects like a music player and a countdown timer, C basics and MySQL.',
+   ['java', 'mysql', 'c program', 'hello world', 'turboc', 'c++', 'command prompt', 'mp3player']),
+  ('Android apps', 'Android app tutorials, from Android Studio basics (some in Hindi) to dialogs, effects and small complete apps like a house expense tracker.',
+   ['android', 'app', 'splash screen', 'toast', 'web browser for mobile']),
+  ('Tech news and reviews', 'Tech news roundups, keynote summaries and phone reviews.',
+   ['keynote', 'smartphones', 'redmi', 'news', 'jio', 'google i o', 'build 2018']),
+  ('Tips and how-tos', 'Handy tips for phones, computers and Linux.', []),
+]
+
+def is_hidden_video(video):
+  title = (video.get('title') or '').lower()
+  return any(k in title for k in HIDDEN_VIDEO_KEYWORDS)
+
+def load_existing_videos(path='videos-metadata.js'):
+  try:
+    with open(path, 'r', encoding='utf-8') as f:
+      src = f.read()
+    return json.loads(src[src.index('['):src.rindex(']') + 1])
+  except Exception:
+    return []
+
+def render_videos_by_topic(videos):
+  """Plain HTML list of every video grouped by topic, so the Videos page has text of its own."""
+  groups = {name: [] for name, _, _ in VIDEO_TOPICS}
+  def has_word(title, word):
+    return re.search(r'(?<![a-z0-9])' + re.escape(word) + r'(?![a-z0-9])', title) is not None
+  for v in videos:
+    title = (v.get('title') or '').lower()
+    for name, _, words in VIDEO_TOPICS:
+      if not words or any(has_word(title, w) for w in words):
+        groups[name].append(v)
+        break
+  parts = []
+  for name, intro, _ in VIDEO_TOPICS:
+    items = groups[name]
+    if not items:
+      continue
+    lis = '\n'.join(
+      f'          <li><a href="https://www.youtube.com/watch?v={_esc(v.get("id"))}" target="_blank" rel="noopener">{_esc(v.get("title"))}</a></li>'
+      for v in items)
+    parts.append(f"""      <section class="video-topic" style="margin-bottom: 28px;">
+        <h3 style="margin-bottom: 6px;">{_esc(name)} <span style="color: var(--text-muted); font-weight: 400; font-size: 0.9rem;">({len(items)})</span></h3>
+        <p style="color: var(--text-secondary); margin: 0 0 8px;">{_esc(intro)}</p>
+        <ul style="line-height: 1.6; margin: 0; padding-left: 20px;">
+{lis}
+        </ul>
+      </section>""")
+  return '\n'.join(parts)
 
 # Games that moved from the Tools page to the Games page (old page -> games.json id)
 MOVED_TO_GAMES = {
@@ -3924,7 +4008,7 @@ def main():
   
   # Load Index HTML modularly
   index_tmpl = load_template('index.html')
-  head = get_head("puruworld - free browser games, web tools and videos by Puru", "Play free browser games made by puruworld, use handy web tools like Image to PDF and JSON formatter, and watch videos from the Puru World YouTube channel.", "./", "index.html", "")
+  head = get_head("puruworld - free browser games and web tools by Puru", "Play free browser games made by puruworld and use handy web tools like Image to PDF, a JSON formatter and a text format converter.", "./", "index.html", "")
   index_tmpl = index_tmpl.replace('{{GAMES_LIST}}', render_home_games(load_live_games()))
   header = get_header("./", has_progress=False, id_val="Index")
   footer = get_footer("./")
@@ -3937,6 +4021,11 @@ def main():
   # Fetch all YouTube videos programmatically
   print("Fetching YouTube videos...")
   videos = fetch_youtube_videos("UCFoVp5Va975oQQpevpQErQQ")
+  if not videos:
+    # Keep the last good list when YouTube can't be reached, so the Videos page isn't emptied.
+    videos = load_existing_videos(os.path.join(output_dir, 'videos-metadata.js'))
+    print("Kept the existing video list because YouTube couldn't be reached.")
+  videos = [v for v in videos if not is_hidden_video(v)]
   with open(os.path.join(output_dir, 'videos-metadata.js'), 'w', encoding='utf-8') as f:
     f.write("window.videosData = ")
     json.dump(videos, f, ensure_ascii=False, indent=2)
@@ -3944,17 +4033,18 @@ def main():
   print(f"Generated {len(videos)} videos in videos-metadata.js")
   
   # Write p/videos.html page modularly
-  videos_tmpl = load_template('videos.html')
-  head = get_head("Videos - puru world official", "Watch my latest video updates, gaming livestreams, and tutorials from Puru World.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
+  videos_tmpl = load_template('videos.html').replace('{{VIDEOS_BY_TOPIC}}', render_videos_by_topic(videos))
+  head = get_head("Videos - puru world official", "Videos from the Puru World YouTube channel: gameplay, Android, Java, Python and Salesforce tutorials, and tech news, grouped by topic.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
   header = get_header("../", has_progress=False, id_val="Videos")
   footer = get_footer("../")
   videos_html = videos_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer)
   
   videos_page_dir = os.path.join(output_dir, 'p')
   os.makedirs(videos_page_dir, exist_ok=True)
-  with open(os.path.join(videos_page_dir, 'videos.html'), 'w', encoding='utf-8') as f:
-    f.write(videos_html)
-  print("Generated p/videos.html")
+  if PUBLISH_VIDEOS_PAGE:
+    with open(os.path.join(videos_page_dir, 'videos.html'), 'w', encoding='utf-8') as f:
+      f.write(videos_html)
+    print("Generated p/videos.html")
 
   # Write p/tools-games.html page modularly
   tools_tmpl = load_template('tools-games.html')
@@ -3993,77 +4083,79 @@ def main():
   # Friendly 404 page for addresses that no longer exist (GitHub Pages serves 404.html).
   # Paths start at / because this page can show at any depth.
   not_found_tmpl = load_template('404.html')
-  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games, tools and videos instead.', '/', '404.html', NOINDEX_META)
+  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games and tools instead.', '/', '404.html', NOINDEX_META)
   not_found_html = not_found_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', get_header('/', has_progress=False, id_val="Legal")).replace('{{FOOTER}}', get_footer('/'))
   with open(os.path.join(output_dir, '404.html'), 'w', encoding='utf-8') as f:
     f.write(not_found_html)
   print("Generated 404.html")
 
-  # Generate admin dashboard
-  dashboard_dir = os.path.join(output_dir, 'dashboard')
-  os.makedirs(dashboard_dir, exist_ok=True)
+  # Admin dashboard: taken off the site in January 2027 (see PUBLISH_DASHBOARD).
+  if PUBLISH_DASHBOARD:
+    # Generate admin dashboard
+    dashboard_dir = os.path.join(output_dir, 'dashboard')
+    os.makedirs(dashboard_dir, exist_ok=True)
   
-  dashboard_tmpl = load_template('dashboard.html')
+    dashboard_tmpl = load_template('dashboard.html')
   
-  # 1. Main site version (located at puruworld.com/dashboard/index.html)
-  dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
-  dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
-  dashboard_footer = get_footer('../')
+    # 1. Main site version (located at puruworld.com/dashboard/index.html)
+    dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
+    dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
+    dashboard_footer = get_footer('../')
   
-  dashboard_html = dashboard_tmpl.replace('{{HEAD}}', dashboard_head)\
-                                 .replace('{{HEADER}}', dashboard_header)\
-                                 .replace('{{FOOTER}}', dashboard_footer)\
-                                 .replace('{{REL_PATH}}', '../')
+    dashboard_html = dashboard_tmpl.replace('{{HEAD}}', dashboard_head)\
+                                   .replace('{{HEADER}}', dashboard_header)\
+                                   .replace('{{FOOTER}}', dashboard_footer)\
+                                   .replace('{{REL_PATH}}', '../')
                                  
-  with open(os.path.join(dashboard_dir, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(dashboard_html)
-  print("Generated dashboard/index.html")
+    with open(os.path.join(dashboard_dir, 'index.html'), 'w', encoding='utf-8') as f:
+      f.write(dashboard_html)
+    print("Generated dashboard/index.html")
 
-  # 2. Standalone Subdomain version (hosted at dashboard.puruworld.com)
-  subdomain_dir = os.path.join(output_dir, 'dashboard-dist')
-  os.makedirs(subdomain_dir, exist_ok=True)
+    # 2. Standalone Subdomain version (hosted at dashboard.puruworld.com)
+    subdomain_dir = os.path.join(output_dir, 'dashboard-dist')
+    os.makedirs(subdomain_dir, exist_ok=True)
   
-  subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', NOINDEX_META)
-  subdomain_header = get_header('https://puruworld.com/', has_progress=False, id_val="Dashboard")
-  subdomain_footer = get_footer('https://puruworld.com/')
+    subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', NOINDEX_META)
+    subdomain_header = get_header('https://puruworld.com/', has_progress=False, id_val="Dashboard")
+    subdomain_footer = get_footer('https://puruworld.com/')
   
-  subdomain_html = dashboard_tmpl.replace('{{HEAD}}', subdomain_head)\
-                                 .replace('{{HEADER}}', subdomain_header)\
-                                 .replace('{{FOOTER}}', subdomain_footer)\
-                                 .replace('{{REL_PATH}}', 'https://puruworld.com/')
+    subdomain_html = dashboard_tmpl.replace('{{HEAD}}', subdomain_head)\
+                                   .replace('{{HEADER}}', subdomain_header)\
+                                   .replace('{{FOOTER}}', subdomain_footer)\
+                                   .replace('{{REL_PATH}}', 'https://puruworld.com/')
                                  
-  with open(os.path.join(subdomain_dir, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(subdomain_html)
-  print("Generated dashboard-dist/index.html")
+    with open(os.path.join(subdomain_dir, 'index.html'), 'w', encoding='utf-8') as f:
+      f.write(subdomain_html)
+    print("Generated dashboard-dist/index.html")
 
-  # CNAME for dashboard.puruworld.com
-  with open(os.path.join(subdomain_dir, 'CNAME'), 'w', encoding='utf-8') as f:
-    f.write('dashboard.puruworld.com')
-  print("Generated dashboard-dist/CNAME")
+    # CNAME for dashboard.puruworld.com
+    with open(os.path.join(subdomain_dir, 'CNAME'), 'w', encoding='utf-8') as f:
+      f.write('dashboard.puruworld.com')
+    print("Generated dashboard-dist/CNAME")
 
-  # README for subdomain deploy guide
-  readme_content = """# Standalone PuruWorld Dashboard
+    # README for subdomain deploy guide
+    readme_content = """# Standalone PuruWorld Dashboard
 
-This repository contains the built production distribution of the PuruWorld Analytics Dashboard.
-It is compiled dynamically to point all stylesheet, javascript, and assets metadata references to the main site at `https://puruworld.com/`.
+  This repository contains the built production distribution of the PuruWorld Analytics Dashboard.
+  It is compiled dynamically to point all stylesheet, javascript, and assets metadata references to the main site at `https://puruworld.com/`.
 
-## Hosting Subdomain
-This folder is configured with a `CNAME` for **`dashboard.puruworld.com`**.
-Simply initialize/push this build directory to its own GitHub repository (e.g., `github.com/purujeet/puruworld-dashboard`) and enable GitHub Pages on DNS to host the subdomain!
-"""
-  with open(os.path.join(subdomain_dir, 'README.md'), 'w', encoding='utf-8') as f:
-    f.write(readme_content)
-  print("Generated dashboard-dist/README.md")
+  ## Hosting Subdomain
+  This folder is configured with a `CNAME` for **`dashboard.puruworld.com`**.
+  Simply initialize/push this build directory to its own GitHub repository (e.g., `github.com/purujeet/puruworld-dashboard`) and enable GitHub Pages on DNS to host the subdomain!
+  """
+    with open(os.path.join(subdomain_dir, 'README.md'), 'w', encoding='utf-8') as f:
+      f.write(readme_content)
+    print("Generated dashboard-dist/README.md")
 
-  # Initialize separate git repo for dashboard-dist if not already initialized
-  git_dir = os.path.join(subdomain_dir, '.git')
-  if not os.path.exists(git_dir):
-    try:
-      import subprocess
-      subprocess.run(['git', 'init'], cwd=subdomain_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-      print("Initialized git repository inside dashboard-dist")
-    except Exception as e:
-      print(f"Warning: failed to initialize git repo in dashboard-dist: {e}")
+    # Initialize separate git repo for dashboard-dist if not already initialized
+    git_dir = os.path.join(subdomain_dir, '.git')
+    if not os.path.exists(git_dir):
+      try:
+        import subprocess
+        subprocess.run(['git', 'init'], cwd=subdomain_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("Initialized git repository inside dashboard-dist")
+      except Exception as e:
+        print(f"Warning: failed to initialize git repo in dashboard-dist: {e}")
 
   
   print("Writing post HTML files...")
@@ -4637,6 +4729,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     page_html = page_tmpl_patched.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer).replace('{{PAGE_TITLE}}', page['title']).replace('{{PAGE_CONTENT}}', content_sanitized)
     
     # These games moved to the Games page; their old addresses now forward there
+    if page['filename'].lstrip('/') in REMOVED_PAGES:
+      continue
     moved_id = MOVED_TO_GAMES.get(page['filename'].lstrip('/'))
     if moved_id:
       page_html = moved_redirect_html(moved_id, page['title'])
@@ -4652,10 +4746,12 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
   sitemap_entries = [
     '  <url><loc>https://puruworld.com/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/index.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
-    '  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/p/tools-games.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>'
   ]
   
+  if PUBLISH_VIDEOS_PAGE:
+    sitemap_entries.append('  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>')
+
   # Add standalone merged tools & games
   for clean_url in [
     'pythonVisualizer/index.html',
