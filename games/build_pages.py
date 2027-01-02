@@ -65,6 +65,14 @@ def game_page(g, prefix, suffix, others):
     head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} - free {esc(tag.lower())} to play online | puruworld</title>', head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(meta_desc)}">', head, count=1)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://puruworld.com/games/{esc(gid)}/">', head, count=1)
+    # Share card: the game's own title, summary, address and picture (see _docs/BRAND.md).
+    page_title = f'{esc(title)} - free {esc(tag.lower())} to play online | puruworld'
+    head = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{page_title}">', head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(meta_desc)}">', head, count=1)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="https://puruworld.com/games/{esc(gid)}/">', head, count=1)
+    if g.get('image'):
+        head = re.sub(r'<meta property="og:image" content="[^"]*">\n\s*<meta property="og:image:width" content="1200">\n\s*<meta property="og:image:height" content="630">',
+                      f'<meta property="og:image" content="https://puruworld.com/games/{esc(g["image"])}">', head, count=1)
     head = head.replace('<script src="games.js?v=1" defer></script>', '')
     head = head.replace('"../', '"../../')
     head = head.replace('href="games.css', 'href="../games.css')

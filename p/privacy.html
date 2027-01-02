@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Privacy Policy page for puru world official.">
-  <title>Privacy Policy - puru world official</title>
+  <meta name="description" content="How puruworld collects and uses information, including cookies, ads and analytics.">
+  <title>Privacy Policy | puruworld</title>
   
-  <!-- data-URI SVG favicon as 'P' -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%238b5cf6%22>P</text></svg>">
+  <!-- puruworld brand: icons and share card (see _docs/BRAND.md) -->
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#6366f1">
+  <meta property="og:site_name" content="puruworld">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy | puruworld">
+  <meta property="og:description" content="How puruworld collects and uses information, including cookies, ads and analytics.">
+  <meta property="og:url" content="https://puruworld.com/p/privacy.html">
+  <meta property="og:image" content="https://puruworld.com/assets/brand/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google AdSense Verification Tag -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8980910491820091" crossorigin="anonymous"></script>
@@ -136,7 +149,7 @@
 
   <footer>
   <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
-    <p style="margin: 0;">&copy; 2026 puruworld.com. All rights reserved. • Powered by <a href="../" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">puruworld.com</a></p>
+    <p style="margin: 0;">&copy; 2027 puruworld.com. All rights reserved. • Powered by <a href="../" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">puruworld.com</a></p>
     <div class="footer-links" style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; font-size: 0.85rem;">
       <a href="../p/about.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">About Us</a>
       <span style="color: var(--border-color);">|</span>
@@ -173,7 +186,7 @@
       <div style="display: flex; align-items: center; gap: 10px;">
         <span class="material-icons" style="font-size: 1.8rem; margin: 0;">smart_toy</span>
         <div style="text-align: left;">
-          <h4 style="margin: 0; font-size: 1rem; font-weight: 600;">PuruWorld Assistant</h4>
+          <h4 style="margin: 0; font-size: 1rem; font-weight: 600;">puruworld assistant</h4>
           <span style="font-size: 0.75rem; opacity: 0.85; display: flex; align-items: center; gap: 4px; margin-top: 2px;">
             <span style="width: 6px; height: 6px; background: #10b981; border-radius: 50%;"></span> Online
           </span>
@@ -188,7 +201,7 @@
     <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; text-align: left;">
       <!-- Welcome message -->
       <div class="msg bubble-bot">
-        Hi! I am the PuruWorld guide. Ask me to find a game or a tool on puruworld.
+        Hi! I am the puruworld guide. Ask me to find a game or a tool on puruworld.
       </div>
     </div>
 
@@ -451,7 +464,7 @@
 
       // Welcomes
       if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('greetings')) {
-        return "Hello! 😊 Welcome to PuruWorld. I can help you find games and developer tools. What are you looking for today?";
+        return "Hello! 😊 Welcome to puruworld. I can help you find games and developer tools. What are you looking for today?";
       }
 
       // Play Games
@@ -469,14 +482,14 @@
       if (q.includes('video') || q.includes('youtube') || q.includes('wukong') || q.includes('boss')) {
         let base = window.relPathDepth || './';
         let vlist = window.videosData || [];
-        let html = `Our videos are on the <a href="https://www.youtube.com/@PuruWorld" target="_blank" rel="noopener" style="color: #818cf8; font-weight: 500;">Puru World YouTube channel</a>. Here are some recent uploads:<ul style="margin: 8px 0; padding-left: 20px;">`;
+        let html = `Our videos are on the <a href="https://www.youtube.com/@PuruWorld" target="_blank" rel="noopener" style="color: #818cf8; font-weight: 500;">puruworld YouTube channel</a>. Here are some recent uploads:<ul style="margin: 8px 0; padding-left: 20px;">`;
         const limit = Math.min(3, vlist.length);
         if (limit > 0) {
           for (let i = 0; i < limit; i++) {
             html += `<li>🎥 <a href="https://www.youtube.com/watch?v=${vlist[i].id}" target="_blank" rel="noopener" style="color: #818cf8;">${vlist[i].title}</a></li>`;
           }
         } else {
-          html += `<li>🎥 <a href="https://www.youtube.com/@PuruWorld" target="_blank" style="color: #818cf8;">Puru World Official YouTube Channel</a></li>`;
+          html += `<li>🎥 <a href="https://www.youtube.com/@PuruWorld" target="_blank" style="color: #818cf8;">puruworld YouTube channel</a></li>`;
         }
         html += `</ul>`;
         return html;

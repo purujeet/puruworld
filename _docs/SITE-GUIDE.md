@@ -4,6 +4,7 @@ Plain steps for looking after puruworld.com from a Mac. Before changing anything
 [the AdSense checklist](ADSENSE-CHECKLIST.md): everything on puruworld.com should always be AdSense friendly. This file lives in `_docs/`, which
 GitHub Pages doesn't publish (folders starting with `_` stay off the live site), so only you
 see it, here on GitHub.
+For the name, logo, colors, fonts and page titles, follow [the brand guide](BRAND.md).
 
 ## 1. Get a copy of the site on your Mac
 

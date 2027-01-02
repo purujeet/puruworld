@@ -5,6 +5,7 @@ import re
 import glob
 import urllib.request
 from html import unescape
+import datetime as _dt
 
 def find_feed_file():
     feed_files = glob.glob('Blogs/**/feed.atom', recursive=True)
@@ -93,7 +94,7 @@ def inject_contextual_links(content, current_url, posts_metadata, rel_path):
     return content
 
 def sanitize_blogger_html(content, post_title=None):
-    alt_text = post_title.replace('"', '&quot;') if post_title else "puru world official image"
+    alt_text = post_title.replace('"', '&quot;') if post_title else "puruworld image"
     
     # 1. Convert Blogger tr-caption-container tables to modern figure/figcaption elements
     table_pattern = r'<table[^>]*class="[^"]*tr-caption-container[^"]*"[^>]*>\s*<tbody>\s*<tr>\s*<td[^>]*>(.*?)</td>\s*</tr>\s*<tr>\s*<td[^>]*class="tr-caption"[^>]*>(.*?)</td>\s*</tr>\s*</tbody>\s*</table>'
@@ -3269,11 +3270,13 @@ def get_head(title, description, rel_path, filename=None, additional_scripts="")
   canonical_tag = ''
   if filename:
     clean_fn = filename.lstrip('/')
-    canonical_tag = f'<link rel="canonical" href="https://puruworld.com/{clean_fn}">'
+    canonical_url = f'https://puruworld.com/{clean_fn}'
   else:
-    canonical_tag = '<link rel="canonical" href="https://puruworld.com/">'
+    canonical_url = 'https://puruworld.com/'
+  canonical_tag = f'<link rel="canonical" href="{canonical_url}">'
   
-  return head_tmpl.replace('{{TITLE}}', title)\
+  return head_tmpl.replace('{{CANONICAL_URL}}', canonical_url)\
+                  .replace('{{TITLE}}', title)\
                   .replace('{{DESCRIPTION}}', description)\
                   .replace('{{REL_PATH}}', rel_path)\
                   .replace('{{ADDITIONAL_SCRIPTS}}', canonical_tag + "\n" + additional_scripts)
@@ -3286,7 +3289,8 @@ def get_header(rel_path, has_progress=False, id_val="Index"):
                     .replace('{{ID}}', id_val)
 
 def get_footer(rel_path):
-  return load_template('footer.html').replace('{{REL_PATH}}', rel_path)
+  return load_template('footer.html').replace('{{REL_PATH}}', rel_path)\
+                                      .replace('{{YEAR}}', str(_dt.date.today().year))
 
 def make_post_html(post_title, post_date, post_tags, post_content, read_time, cover_image, rel_path, filename, related_posts_html):
   post_tmpl = load_template('post.html')
@@ -3497,7 +3501,7 @@ def make_post_html(post_title, post_date, post_tags, post_content, read_time, co
       post_content = post_content.replace("1. Lenovo Tab M10:", comparison_table + "1. Lenovo Tab M10:")
     post_content += faq_section
   else:
-    head = get_head(f"{post_title} - puru world official", clean_excerpt(post_content, 150), rel_path, filename)
+    head = get_head(f"{post_title} | puruworld", clean_excerpt(post_content, 150), rel_path, filename)
   header = get_header(rel_path, has_progress=True, id_val="Detail")
   footer = get_footer(rel_path)
   
@@ -4008,7 +4012,7 @@ def main():
   
   # Load Index HTML modularly
   index_tmpl = load_template('index.html')
-  head = get_head("puruworld - free browser games and web tools by Puru", "Play free browser games made by puruworld and use handy web tools like Image to PDF, a JSON formatter and a text format converter.", "./", "index.html", "")
+  head = get_head("puruworld | Free browser games and web tools by Puru", "Play free browser games made by puruworld and use handy web tools like Image to PDF, a JSON formatter and a text format converter.", "./", "index.html", "")
   index_tmpl = index_tmpl.replace('{{GAMES_LIST}}', render_home_games(load_live_games()))
   header = get_header("./", has_progress=False, id_val="Index")
   footer = get_footer("./")
@@ -4034,7 +4038,7 @@ def main():
   
   # Write p/videos.html page modularly
   videos_tmpl = load_template('videos.html').replace('{{VIDEOS_BY_TOPIC}}', render_videos_by_topic(videos))
-  head = get_head("Videos - puru world official", "Videos from the Puru World YouTube channel: gameplay, Android, Java, Python and Salesforce tutorials, and tech news, grouped by topic.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
+  head = get_head("Videos | puruworld", "Videos from the puruworld YouTube channel: gameplay, Android, Java, Python and Salesforce tutorials, and tech news, grouped by topic.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
   header = get_header("../", has_progress=False, id_val="Videos")
   footer = get_footer("../")
   videos_html = videos_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer)
@@ -4048,7 +4052,7 @@ def main():
 
   # Write p/tools-games.html page modularly
   tools_tmpl = load_template('tools-games.html')
-  head_tools = get_head("Tools - puru world official", "Free web tools from puruworld: Image to PDF converter, JSON formatter, text format converter, Python recursion visualizer and a Salesforce SFDX data dictionary.", "../", "p/tools-games.html")
+  head_tools = get_head("Tools | puruworld", "Free web tools from puruworld: Image to PDF converter, JSON formatter, text format converter, Python recursion visualizer and a Salesforce SFDX data dictionary.", "../", "p/tools-games.html")
   header_tools = get_header("../", has_progress=False, id_val="Tools")
   tools_html = tools_tmpl.replace('{{HEAD}}', head_tools).replace('{{HEADER}}', header_tools).replace('{{FOOTER}}', footer)
   with open(os.path.join(videos_page_dir, 'tools-games.html'), 'w', encoding='utf-8') as f:
@@ -4062,11 +4066,11 @@ def main():
   
   # Generate standard legal/info pages
   legal_pages = [
-    ('privacy.html', 'Privacy Policy - puru world official', 'Privacy Policy page for puru world official.'),
-    ('about.html', 'About Us - puru world official', 'Learn more about puru world official, our mission, and our content creators.'),
-    ('contact.html', 'Contact Us - puru world official', 'Get in touch with puru world official for support, feedback, or business inquiries.'),
-    ('terms.html', 'Terms of Service - puru world official', 'Read the Terms of Service for puru world official.'),
-    ('disclaimer.html', 'Disclaimer - puru world official', 'Content disclaimer and liability guidelines for puru world official.')
+    ('privacy.html', 'Privacy Policy | puruworld', 'How puruworld collects and uses information, including cookies, ads and analytics.'),
+    ('about.html', 'About Us | puruworld', 'What puruworld is: free browser games and handy web tools made by Puru.'),
+    ('contact.html', 'Contact Us | puruworld', 'How to reach puruworld for feedback, questions or to report a problem.'),
+    ('terms.html', 'Terms of Service | puruworld', 'The terms of service for using puruworld.com.'),
+    ('disclaimer.html', 'Disclaimer | puruworld', 'The disclaimer for games, tools and information on puruworld.com.')
   ]
   
   for filename, title, desc in legal_pages:
@@ -4083,7 +4087,7 @@ def main():
   # Friendly 404 page for addresses that no longer exist (GitHub Pages serves 404.html).
   # Paths start at / because this page can show at any depth.
   not_found_tmpl = load_template('404.html')
-  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games and tools instead.', '/', '404.html', NOINDEX_META)
+  head = get_head('Page not found | puruworld', 'This page is not on puruworld anymore. Try the games and tools instead.', '/', '404.html', NOINDEX_META)
   not_found_html = not_found_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', get_header('/', has_progress=False, id_val="Legal")).replace('{{FOOTER}}', get_footer('/'))
   with open(os.path.join(output_dir, '404.html'), 'w', encoding='utf-8') as f:
     f.write(not_found_html)
@@ -4098,7 +4102,7 @@ def main():
     dashboard_tmpl = load_template('dashboard.html')
   
     # 1. Main site version (located at puruworld.com/dashboard/index.html)
-    dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
+    dashboard_head = get_head('Admin Dashboard | puruworld', 'Analytics dashboard for puruworld.', '../', 'dashboard/index.html', NOINDEX_META)
     dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
     dashboard_footer = get_footer('../')
   
@@ -4718,7 +4722,7 @@ def main():
       )
     
     page_tmpl = load_template('page.html')
-    head = get_head(f"{page['title']} - puru world official", clean_excerpt(page['content'], 150), page['rel_path'], page['filename'])
+    head = get_head(f"{page['title']} | puruworld", clean_excerpt(page['content'], 150), page['rel_path'], page['filename'])
     header = get_header(page['rel_path'], has_progress=False, id_val="Page")
     footer = get_footer(page['rel_path'])
     
