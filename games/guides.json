@@ -410,5 +410,30 @@
       {"q": "How does playing a friend work?", "a": "One player creates a room and gets a code. The other joins with that code and sends meteors, while the first player defends."},
       {"q": "Do I need to sign in?", "a": "No. Just share the room code."}
     ]
+  },
+  "coin-flip": {
+    "story": "A fair coin for the moments when you can't decide: who goes first, pizza or pasta, park or cinema. Tap Flip and a shiny gold and silver coin spins through the air and lands on a big, clear Heads or Tails. When you want a challenge, switch to the streak game and see how many calls in a row you can get right.",
+    "phone": ["Tap Flip, or tap the coin, to flip it.", "Flick the phone upwards to flip it too (some phones ask for permission first).", "In the streak game, tap Heads or Tails to call it, and the coin flips."],
+    "computer": ["Click Flip or press Space to flip the coin.", "In the streak game, press H for heads or T for tails.", "The speaker button turns the sound on or off."],
+    "steps": [
+      "Tap Flip. The coin spins and lands on Heads (gold, with the puruworld P) or Tails (silver, with a kite).",
+      "The result shows in big letters under the coin, and the counters add up your heads and tails.",
+      "The row of small coins shows your last 10 results.",
+      "For the streak game, choose Streak game at the bottom.",
+      "Call Heads or Tails. Guess right and your streak grows. Guess wrong and it starts again from zero.",
+      "Get 3, 5, 8 and 12 in a row for bronze, silver, gold and diamond medals."
+    ],
+    "tips": [
+      "Every flip is a true 50/50. The coin doesn't remember the last flip, so a run of heads doesn't make tails more likely next.",
+      "To settle something fair and square, agree who is heads and who is tails before you flip.",
+      "For best of three, flip three times and see which side wins twice.",
+      "Your best streak is saved on your device, so come back and try to beat it.",
+      "Twelve in a row happens about once in every 4,000 tries, so a diamond medal is something to be proud of."
+    ],
+    "faq": [
+      {"q": "Is the coin really fair?", "a": "Yes. Each flip uses your browser's secure random numbers, so heads and tails are equally likely every time."},
+      {"q": "Where is my best streak saved?", "a": "Only on your own device, in your browser. Nothing is sent anywhere."},
+      {"q": "Is it good for young children?", "a": "Yes. It's simple, there's nothing to read to play, and it's a fun way to learn about chance."}
+    ]
   }
 }
