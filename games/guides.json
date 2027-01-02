@@ -382,28 +382,29 @@
     ]
   },
   "orbit-drop": {
-    "story": "Your little planet floats in space while meteors fall toward it from every side. A laser on the planet fires on its own, and all you need to do is aim it. You can play alone, or challenge a friend online: one of you defends the planet while the other sends the meteors.",
-    "phone": ["Drag your finger to aim the laser. It fires by itself."],
-    "computer": ["Move the mouse to aim the laser. It fires by itself.", "F goes full screen."],
+    "story": "Earth floats in space while meteorites fall toward it from every side. A little spaceship parked on Earth's edge fires on its own, and all you need to do is aim it. The waves never end, and each one is faster than the last, so there is always a higher score to chase. You can play alone, or challenge a friend online: one of you defends Earth while the other sends the meteorites.",
+    "phone": ["Drag your finger to aim the spaceship. It fires by itself."],
+    "computer": ["Move the mouse to aim the spaceship. It fires by itself.", "M turns the sound on or off.", "F goes full screen."],
     "steps": [
-      "Aim at the meteors as they fall toward your planet. Each one the laser destroys scores points.",
-      "Destroyed meteors sometimes drop power-ups. Catch them to get stronger for a while.",
-      "Survive the wave, then get ready for the next, which is faster.",
-      "If a meteor reaches your planet while it has no shield, the run ends.",
-      "To play a friend, create a room and share the code. The friend who joins sends the meteors."
+      "Aim at the meteorites as they fall toward Earth. Each one the spaceship destroys scores points.",
+      "Destroyed meteorites sometimes drop power-ups. Catch them to get stronger for a while.",
+      "Clear the wave, then get ready for the next. Every wave is faster, and from wave 3 quicker icy meteorites join in, from wave 5 big rocky ones, and from wave 7 glowing ones.",
+      "If a meteorite reaches Earth while it has no shield, the run ends. Your best score is saved on your device.",
+      "To play a friend, create a room and share the code. The friend who joins sends the meteorites."
     ],
-    "itemsTitle": "Meteors and power-ups",
+    "itemsTitle": "Meteorites and power-ups",
     "items": [
-      {"name": "Meteors", "text": "Standard meteors, small fast ones, big slow tank meteors that take three hits, and explosive ones that do extra damage to a shield."},
-      {"name": "Extra shots", "text": "Dual shot, spread shot and the plasma beam let you hit more meteors at once."},
-      {"name": "Shield", "text": "A ring around the planet that takes hits for you."},
-      {"name": "Slow motion", "text": "Slows the meteors down for a while."},
-      {"name": "Other power-ups", "text": "Singularity, explosive shots, overdrive, EMP and the repulsor each help clear the sky in their own way."}
+      {"name": "Meteorites", "text": "Rocky meteorites, small fast icy ones, big slow ones that take three hits, and glowing ones that do extra damage to a shield."},
+      {"name": "Double and triple spaceship", "text": "Extra spaceships join yours on the other sides of Earth and fire with it, so you can cover two or three directions at once."},
+      {"name": "Extra shots", "text": "Double shot, spread shot and the plasma beam let you hit more meteorites at once."},
+      {"name": "Shield", "text": "A glowing ring around Earth that takes hits for you."},
+      {"name": "Slow motion", "text": "Slows the meteorites down for a while."},
+      {"name": "Other power-ups", "text": "The black hole, blast shots, overdrive, shockwave and push back each help clear the sky in their own way."}
     ],
     "tips": [
-      "Aim at the closest meteor first, not the biggest.",
-      "Fast meteors are the most dangerous, so deal with them as soon as they appear.",
-      "Keep a shield for the later waves if you can.",
+      "Aim at the closest meteorite first, not the biggest.",
+      "Fast icy meteorites are the most dangerous, so deal with them as soon as they appear.",
+      "With a triple spaceship, keep turning slowly so all three ships sweep the sky.",
       "Sweep your aim in small movements rather than big jumps."
     ],
     "faq": [
