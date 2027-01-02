@@ -3604,10 +3604,9 @@ PUBLISH_UNLISTED_POSTS = False
 # templates/header.html) to bring the page back; see _posts-backup/RESTORE.md.
 PUBLISH_VIDEOS_PAGE = False
 
-# The admin dashboard page was taken off in January 2027: its login was checked in the
-# page's own code, and its numbers were made up. The last version is in
-# _posts-backup/dashboard/. Set PUBLISH_DASHBOARD = True to build it again.
-PUBLISH_DASHBOARD = False
+# The admin dashboard page (dashboard/index.html). It is kept out of search (noindex and
+# robots.txt). Set PUBLISH_DASHBOARD = False to stop building it.
+PUBLISH_DASHBOARD = True
 
 # Blogger pages that are no longer published at all (their old address shows the 404 page).
 REMOVED_PAGES = {'p/spin-bottle.html'}
