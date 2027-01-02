@@ -15,6 +15,19 @@
     "image": "gehri-dubki/cover.jpg"
   },
   {
+    "id": "coin-flip",
+    "title": "Coin Flip",
+    "description": "A fair coin for quick decisions: tap Flip and a shiny 3D coin lands on a big, clear Heads or Tails. Want a challenge? Switch to the streak game, call it before the flip and win bronze, silver, gold and diamond medals. Your best streak is saved on your device.",
+    "tag": "Luck Game",
+    "icon": "monetization_on",
+    "status": "live",
+    "bestOn": "both",
+    "added": "2027-01-02",
+    "game": "coin-flip/game.html",
+    "image": "coin-flip/cover.jpg",
+    "controls": "Tap Flip or the coin. On a computer, press Space. In the streak game, tap Heads or Tails (or press H or T) to call it. On a phone, you can also flick the phone upwards to flip."
+  },
+  {
     "id": "anaar-aasmaan",
     "title": "Anaar Aasmaan",
     "description": "Paper lanterns float over the rooftops on a festival night. Launch rockets into the sky and pop lanterns of the same colour: every lantern you pop bursts too and can pop the next one, in long sparkling chains. Golden lanterns pop with any colour, later levels bring more colours and gusts of wind, and the people on the rooftops cheer your biggest chains. Tilt your phone to blow the wind. Endless levels with three diyas. Beat your own best score.",

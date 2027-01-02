@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img">
+<defs><linearGradient id="g-json-formatter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>
+<rect width="96" height="96" rx="22" fill="url(#g-json-formatter)"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 22C26 22 26 28 26 34V41C26 45 23 48 19 48C23 48 26 51 26 55V62C26 68 26 74 34 74"/>
+<path d="M62 22C70 22 70 28 70 34V41C70 45 73 48 77 48C73 48 70 51 70 55V62C70 68 70 74 62 74"/>
+<path d="M39 38H56M43 48H58M39 58H52"/></g>
+</svg>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fair coin for quick decisions: tap Flip and a shiny 3D coin lands on a big, clear Heads or Tails.">
+  <title>Coin Flip - free luck game to play online | puruworld</title>
+  
+  <!-- puruworld brand: icons and share card (see _docs/BRAND.md) -->
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#6366f1">
+  <meta property="og:site_name" content="puruworld">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coin Flip - free luck game to play online | puruworld">
+  <meta property="og:description" content="A fair coin for quick decisions: tap Flip and a shiny 3D coin lands on a big, clear Heads or Tails.">
+  <meta property="og:url" content="https://puruworld.com/games/coin-flip/">
+  <meta property="og:image" content="https://puruworld.com/games/coin-flip/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google AdSense Verification Tag -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8980910491820091" crossorigin="anonymous"></script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1XCVYK5GQF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1XCVYK5GQF');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=1.3">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <script src="../../posts-metadata.js"></script>
+  <script src="../../videos-metadata.js"></script>
+  <link rel="canonical" href="https://puruworld.com/games/coin-flip/">
+<link rel="stylesheet" href="../games.css?v=1">
+  
+  <script src="../../main.js?v=1.3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Coin Flip", "description": "A fair coin for quick decisions: tap Flip and a shiny 3D coin lands on a big, clear Heads or Tails. Want a challenge? Switch to the streak game, call it before the flip and win bronze, silver, gold and diamond medals. Your best streak is saved on your device.", "genre": "Luck Game", "url": "https://puruworld.com/games/coin-flip/", "playMode": "SinglePlayer", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "puruworld.com", "url": "https://puruworld.com/"}, "image": "https://puruworld.com/games/coin-flip/cover.jpg"}</script>
+</head>
+
+<body>
+  <header class="header-Games">
+  <script>
+    window.relPathDepth = "../../";
+  </script>
+  <div class="container header-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 20px;">
+    <div class="logo-search-wrapper" style="display: flex; align-items: center; gap: 20px; flex-grow: 1; max-width: 600px;">
+      <div class="logo">
+        <a href="../../index.html" style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; font-weight: 800; text-decoration: none; font-family: 'Outfit', sans-serif; font-size: 1.4rem; letter-spacing: -0.5px;">
+          puruworld
+        </a>
+      </div>
+      
+    </div>
+    
+    <nav class="nav-links" style="display: flex; align-items: center; gap: 20px; flex-shrink: 0;">
+      <a href="../../index.html" class="nav-link">Home</a>
+      <a href="../../p/tools-games.html" class="nav-link">Tools</a>
+      <a href="../../games/" class="nav-link">Games</a>
+      <button class="theme-toggle-btn" aria-label="Toggle dark mode" id="theme-toggle">
+        <svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        <svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+      </button>
+    </nav>
+    
+  </div>
+</header>
+
+
+  <main class="container page-layout" style="padding-top: 30px; padding-bottom: 60px; max-width: 900px;">
+    <div class="back-btn-wrapper"><a href="../" class="back-btn"><span class="material-icons" style="font-size: 1rem; margin: 0;">arrow_back</span> All games</a></div>
+    <article class="page-content">
+      <p style="margin: 0 0 6px; color: var(--accent-color); font-weight: 600;">Luck Game</p>
+      <h1 class="page-title" style="margin-top: 0;">Coin Flip</h1>
+      <a href="../play.html?id=coin-flip" class="games-cover" style="display:block;border-radius:14px;overflow:hidden;margin:0 0 24px;"><img src="../coin-flip/cover.jpg" alt="Coin Flip game picture" width="800" height="450" style="width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;"></a>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 28px;">
+        <a href="../play.html?id=coin-flip" class="games-btn games-btn-primary"><span class="material-icons" style="font-size: 1rem; margin: 0;">play_arrow</span> Play Coin Flip now</a>
+        
+      </div>
+      <h2>About the game</h2>
+      <p>A fair coin for quick decisions: tap Flip and a shiny 3D coin lands on a big, clear Heads or Tails. Want a challenge? Switch to the streak game, call it before the flip and win bronze, silver, gold and diamond medals. Your best streak is saved on your device.</p>
+      <h2>The story</h2>
+      <p>A fair coin for the moments when you can&#x27;t decide: who goes first, pizza or pasta, park or cinema. Tap Flip and a shiny gold and silver coin spins through the air and lands on a big, clear Heads or Tails. When you want a challenge, switch to the streak game and see how many calls in a row you can get right.</p>
+      <h2>Controls</h2>
+      <h3>On a phone or tablet</h3>
+      <ul><li>Tap Flip, or tap the coin, to flip it.</li><li>Flick the phone upwards to flip it too (some phones ask for permission first).</li><li>In the streak game, tap Heads or Tails to call it, and the coin flips.</li></ul>
+      <h3>On a computer</h3>
+      <ul><li>Click Flip or press Space to flip the coin.</li><li>In the streak game, press H for heads or T for tails.</li><li>The speaker button turns the sound on or off.</li></ul>
+      <h2>How to play Coin Flip</h2>
+      <ol><li>Tap Flip. The coin spins and lands on Heads (gold, with the puruworld P) or Tails (silver, with a kite).</li><li>The result shows in big letters under the coin, and the counters add up your heads and tails.</li><li>The row of small coins shows your last 10 results.</li><li>For the streak game, choose Streak game at the bottom.</li><li>Call Heads or Tails. Guess right and your streak grows. Guess wrong and it starts again from zero.</li><li>Get 3, 5, 8 and 12 in a row for bronze, silver, gold and diamond medals.</li></ol>
+      <h2>Tips to score higher</h2>
+      <ul><li>Every flip is a true 50/50. The coin doesn&#x27;t remember the last flip, so a run of heads doesn&#x27;t make tails more likely next.</li><li>To settle something fair and square, agree who is heads and who is tails before you flip.</li><li>For best of three, flip three times and see which side wins twice.</li><li>Your best streak is saved on your device, so come back and try to beat it.</li><li>Twelve in a row happens about once in every 4,000 tries, so a diamond medal is something to be proud of.</li></ul>
+      <h2>Questions and answers</h2>
+      <h3>Is the coin really fair?</h3>
+      <p>Yes. Each flip uses your browser&#x27;s secure random numbers, so heads and tails are equally likely every time.</p><h3>Where is my best streak saved?</h3>
+      <p>Only on your own device, in your browser. Nothing is sent anywhere.</p><h3>Is it good for young children?</h3>
+      <p>Yes. It&#x27;s simple, there&#x27;s nothing to read to play, and it&#x27;s a fun way to learn about chance.</p>
+      
+      <h2>Where it plays best</h2>
+      <p><span class="material-icons" aria-hidden="true" style="vertical-align:middle;font-size:1.2rem;margin:0 6px 0 0;">devices</span>Plays well on a phone, a tablet or a computer.</p>
+      <h2>Free, with no download</h2>
+      <p>Coin Flip runs right in your web browser, so there is nothing to install. It is made for puruworld and is free to play.</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Added to puruworld on 2027-01-02. Built by puruworld.com.</p>
+      <h2>More games to try</h2>
+      <ul><li><a href="../anaar-aasmaan/" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Anaar Aasmaan</a>: Paper lanterns float over the rooftops on a festival night. Launch rockets into the sky and pop lanterns of...</li><li><a href="../jhanda-jeet/" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Jhanda Jeet</a>: Lead the saffron army of Gendagarh against cheeky rival kingdoms in a 3D battle.</li><li><a href="../qila-kavach/" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Qila Kavach</a>: An old hill fort stands on a hilltop, ringed by a moat with one gate.</li></ul>
+    </article>
+  </main>
+
+  <footer>
+  <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+    <p style="margin: 0;">&copy; 2027 puruworld.com. All rights reserved. • Powered by <a href="../../" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">puruworld.com</a></p>
+    <div class="footer-links" style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; font-size: 0.85rem;">
+      <a href="../../p/about.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">About Us</a>
+      <span style="color: var(--border-color);">|</span>
+      <a href="../../p/contact.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Contact Us</a>
+      <span style="color: var(--border-color);">|</span>
+      <a href="../../p/privacy.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Privacy Policy</a>
+      <span style="color: var(--border-color);">|</span>
+      <a href="../../p/terms.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Terms of Service</a>
+      <span style="color: var(--border-color);">|</span>
+      <a href="../../p/disclaimer.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Conversational Agent Chat Widget -->
+<div id="ai-chat-widget" style="position: fixed; bottom: 30px; right: 30px; z-index: 10000; font-family: 'Outfit', sans-serif;">
+  <!-- Floating Tooltip -->
+  <div id="chat-tooltip" style="position: absolute; bottom: 75px; right: 0; background: var(--accent-gradient); color: white; padding: 8px 16px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 16px rgba(99,102,241,0.35); pointer-events: none; transition: opacity 0.5s, transform 0.5s; transform: translateY(10px); opacity: 0; z-index: 10001;">
+    Need help? Ask our AI guide! 👋
+    <div style="position: absolute; bottom: -6px; right: 24px; width: 12px; height: 12px; background: #8b5cf6; transform: rotate(45deg);"></div>
+  </div>
+
+  <!-- Floating Button -->
+  <button id="chat-toggle-btn" class="glowing-btn" style="width: 60px; height: 60px; border-radius: 50%; background: var(--accent-gradient); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(99, 102, 241, 0.4); transition: transform 0.3s, box-shadow 0.3s; position: relative; outline: none;">
+    <span class="material-icons" style="font-size: 1.8rem; margin: 0;">smart_toy</span>
+    <!-- Pulse badge -->
+    <span style="position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: #10b981; border: 2.5px solid var(--bg-primary); border-radius: 50%; animation: pulse-badge 2s infinite;"></span>
+  </button>
+
+  <!-- Chat Window -->
+  <div id="chat-window" class="glassmorphism chat-window-panel" style="display: none; width: 360px; height: 500px; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); flex-direction: column; overflow: hidden; transition: all 0.3s ease; transform: translateY(20px); opacity: 0; position: absolute; bottom: 80px; right: 0;">
+    <!-- Chat Header -->
+    <div style="background: var(--accent-gradient); padding: 15px; color: white; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="material-icons" style="font-size: 1.8rem; margin: 0;">smart_toy</span>
+        <div style="text-align: left;">
+          <h4 style="margin: 0; font-size: 1rem; font-weight: 600;">puruworld assistant</h4>
+          <span style="font-size: 0.75rem; opacity: 0.85; display: flex; align-items: center; gap: 4px; margin-top: 2px;">
+            <span style="width: 6px; height: 6px; background: #10b981; border-radius: 50%;"></span> Online
+          </span>
+        </div>
+      </div>
+      <button id="chat-close-btn" style="background: none; border: none; color: white; cursor: pointer; display: flex; align-items: center;">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <!-- Chat Messages Container -->
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; text-align: left;">
+      <!-- Welcome message -->
+      <div class="msg bubble-bot">
+        Hi! I am the puruworld guide. Ask me to find a game or a tool on puruworld.
+      </div>
+    </div>
+
+    <!-- Suggestions Container -->
+    <div id="chat-suggestions" class="chat-suggestions-panel" style="padding: 10px 15px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start;">
+      <button class="suggest-chip" onclick="handleSuggestion('What tools do you have?')">Web Tools</button>
+      <button class="suggest-chip" onclick="handleSuggestion('What games can I play?')">Play Games</button>
+    </div>
+
+    <!-- Chat Input Form -->
+    <form id="chat-form" class="chat-input-form" style="display: flex; padding: 10px; margin: 0;">
+      <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off" style="flex: 1; border-radius: 10px; padding: 10px 15px; font-size: 0.9rem; outline: none; transition: border-color 0.2s, background 0.2s;">
+      <button type="submit" style="background: var(--accent-gradient); border: none; color: white; border-radius: 10px; width: 40px; margin-left: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s;">
+        <span class="material-icons" style="font-size: 1.2rem; margin: 0;">send</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Chat CSS Variables - Light Theme Default */
+  :root {
+    --chat-bg: rgba(255, 255, 255, 0.98);
+    --chat-border: #e2e8f0;
+    --chat-header-text: #ffffff;
+    --chat-bot-bubble-bg: #f1f5f9;
+    --chat-bot-bubble-text: #0f172a;
+    --chat-bot-bubble-border: #e2e8f0;
+    --chat-input-bg: #f8fafc;
+    --chat-input-border: #cbd5e1;
+    --chat-input-text: #0f172a;
+    --chat-suggest-bg: #e0e7ff;
+    --chat-suggest-border: #c7d2fe;
+    --chat-suggest-text: #4f46e5;
+    --chat-suggests-bg: #f8fafc;
+    --chat-form-bg: #ffffff;
+  }
+
+  /* Dark Theme Overrides */
+  [data-theme="dark"] {
+    --chat-bg: rgba(15, 23, 42, 0.96);
+    --chat-border: rgba(255, 255, 255, 0.1);
+    --chat-bot-bubble-bg: rgba(255, 255, 255, 0.08);
+    --chat-bot-bubble-text: #f8fafc;
+    --chat-bot-bubble-border: rgba(255, 255, 255, 0.05);
+    --chat-input-bg: rgba(255, 255, 255, 0.05);
+    --chat-input-border: rgba(255, 255, 255, 0.1);
+    --chat-input-text: #ffffff;
+    --chat-suggest-bg: rgba(99, 102, 241, 0.15);
+    --chat-suggest-border: rgba(99, 102, 241, 0.3);
+    --chat-suggest-text: #a5b4fc;
+    --chat-suggests-bg: rgba(0, 0, 0, 0.2);
+    --chat-form-bg: rgba(15, 23, 42, 0.98);
+  }
+
+  .chat-window-panel {
+    background: var(--chat-bg) !important;
+    border: 1px solid var(--chat-border) !important;
+  }
+  .chat-suggestions-panel {
+    background: var(--chat-suggests-bg) !important;
+    border-top: 1px solid var(--chat-border) !important;
+  }
+  .chat-input-form {
+    background: var(--chat-form-bg) !important;
+    border-top: 1px solid var(--chat-border) !important;
+  }
+  #chat-input {
+    background: var(--chat-input-bg) !important;
+    border: 1px solid var(--chat-input-border) !important;
+    color: var(--chat-input-text) !important;
+  }
+  #chat-input:focus {
+    border-color: #6366f1 !important;
+  }
+
+  @keyframes pulse-badge {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  #chat-toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 36px rgba(99, 102, 241, 0.6);
+  }
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    font-family: 'Outfit', sans-serif;
+  }
+  .bubble-bot {
+    background: var(--chat-bot-bubble-bg) !important;
+    color: var(--chat-bot-bubble-text) !important;
+    border: 1px solid var(--chat-bot-bubble-border) !important;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble-user {
+    background: var(--accent-gradient);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .suggest-chip {
+    background: var(--chat-suggest-bg) !important;
+    border: 1px solid var(--chat-suggest-border) !important;
+    color: var(--chat-suggest-text) !important;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .suggest-chip:hover {
+    background: var(--accent-gradient) !important;
+    color: white !important;
+    border-color: transparent !important;
+    transform: translateY(-1px);
+  }
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--text-muted, #94a3b8);
+    border-radius: 50%;
+    display: inline-block;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('chat-toggle-btn');
+    const closeBtn = document.getElementById('chat-close-btn');
+    const chatWindow = document.getElementById('chat-window');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    const tooltip = document.getElementById('chat-tooltip');
+
+    if (!toggleBtn || !chatWindow) return;
+
+    // Welcoming tooltip flow
+    if (tooltip) {
+      setTimeout(() => {
+        if (chatWindow.style.display !== 'flex') {
+          tooltip.style.opacity = '1';
+          tooltip.style.transform = 'translateY(0)';
+        }
+      }, 1500);
+      setTimeout(() => {
+        tooltip.style.opacity = '0';
+        tooltip.style.transform = 'translateY(10px)';
+      }, 8000);
+    }
+
+    // Toggle Chat Window
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = chatWindow.style.display === 'none';
+      if (isHidden) {
+        chatWindow.style.display = 'flex';
+        // Force reflow
+        chatWindow.offsetHeight;
+        chatWindow.style.transform = 'translateY(0)';
+        chatWindow.style.opacity = '1';
+        chatInput.focus();
+        if (tooltip) tooltip.style.opacity = '0';
+      } else {
+        closeChat();
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
+
+    // Click outside to close helper
+    document.addEventListener('click', (e) => {
+      const widgetContainer = document.getElementById('ai-chat-widget');
+      if (widgetContainer && !widgetContainer.contains(e.target) && chatWindow.style.display === 'flex') {
+        closeChat();
+      }
+    });
+
+    function closeChat() {
+      chatWindow.style.transform = 'translateY(20px)';
+      chatWindow.style.opacity = '0';
+      setTimeout(() => {
+        chatWindow.style.display = 'none';
+      }, 300);
+    }
+
+    // Submit Msg
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      sendMessage(text);
+    });
+
+    window.handleSuggestion = function(text) {
+      sendMessage(text);
+    };
+
+    function sendMessage(text) {
+      // User message bubble
+      appendMessage(text, 'user');
+      chatInput.value = '';
+
+      // Auto scroll
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Show typing indicator
+      const typingEl = appendTypingIndicator();
+      
+      // Simulate bot answer
+      setTimeout(() => {
+        typingEl.remove();
+        const response = getAIResponse(text);
+        appendMessage(response, 'bot');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 600 + Math.random() * 600);
+    }
+
+    function appendMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = `msg bubble-${sender}`;
+      div.innerHTML = text;
+      chatMessages.appendChild(div);
+      return div;
+    }
+
+    function appendTypingIndicator() {
+      const div = document.createElement('div');
+      div.className = 'msg bubble-bot';
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.gap = '4px';
+      div.style.padding = '8px 12px';
+      div.innerHTML = `
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      `;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function getAIResponse(query) {
+      const q = query.toLowerCase();
+
+      // Welcomes
+      if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('greetings')) {
+        return "Hello! 😊 Welcome to puruworld. I can help you find games and developer tools. What are you looking for today?";
+      }
+
+      // Play Games
+      if (q.includes('game') || q.includes('play') || q.includes('spin') || q.includes('tic') || q.includes('coin') || q.includes('bottle')) {
+        let base = window.relPathDepth || './';
+        return `We have awesome mini-games you can play directly in your browser:
+        <ul style="margin: 8px 0; padding-left: 20px;">
+          <li>🎮 <a href="${base}p/tic-tac-toe.html" style="color: #818cf8; font-weight: 500;">Tic Tac Toe</a></li>
+          <li>🎮 <a href="${base}games/coin-flip/" style="color: #818cf8; font-weight: 500;">Coin Flip</a></li>
+          <li>🎮 <a href="${base}orbit-drop/index.html" style="color: #818cf8; font-weight: 500;">Orbit Drop (Arcade)</a></li>
+        </ul>`;
+      }
+
+      // Videos request
+      if (q.includes('video') || q.includes('youtube') || q.includes('wukong') || q.includes('boss')) {
+        let base = window.relPathDepth || './';
+        let vlist = window.videosData || [];
+        let html = `Our videos are on the <a href="https://www.youtube.com/@PuruWorld" target="_blank" rel="noopener" style="color: #818cf8; font-weight: 500;">puruworld YouTube channel</a>. Here are some recent uploads:<ul style="margin: 8px 0; padding-left: 20px;">`;
+        const limit = Math.min(3, vlist.length);
+        if (limit > 0) {
+          for (let i = 0; i < limit; i++) {
+            html += `<li>🎥 <a href="https://www.youtube.com/watch?v=${vlist[i].id}" target="_blank" rel="noopener" style="color: #818cf8;">${vlist[i].title}</a></li>`;
+          }
+        } else {
+          html += `<li>🎥 <a href="https://www.youtube.com/@PuruWorld" target="_blank" style="color: #818cf8;">puruworld YouTube channel</a></li>`;
+        }
+        html += `</ul>`;
+        return html;
+      }
+
+      // Tool request
+      if (q.includes('tool') || q.includes('converter') || q.includes('pdf') || q.includes('visualizer')) {
+        let base = window.relPathDepth || './';
+        return `Here are our developer tools and productivity utilities:
+        <ul style="margin: 8px 0; padding-left: 20px;">
+          <li>🛠️ <a href="${base}pythonVisualizer/index.html" style="color: #818cf8; font-weight: 500;">Python Visualizer</a></li>
+          <li>🛠️ <a href="${base}universaltextconverter/index.html" style="color: #818cf8; font-weight: 500;">Universal Text Converter</a></li>
+          <li>🛠️ <a href="${base}Image2Pdf/index.html" style="color: #818cf8; font-weight: 500;">Image to PDF Converter</a></li>
+          <li>🛠️ <a href="${base}p/json-formatter.html" style="color: #818cf8; font-weight: 500;">JSON Formatter</a></li>
+        </ul>`;
+      }
+
+      // Default keyword search inside articles
+      let posts = window.postsData || [];
+      let matches = [];
+      posts.forEach(p => {
+        if (p.title.toLowerCase().includes(q) || (p.excerpt && p.excerpt.toLowerCase().includes(q))) {
+          matches.push(p);
+        }
+      });
+
+      if (matches.length > 0) {
+        let html = `I found ${matches.length} articles matching your query:<ul style="margin: 8px 0; padding-left: 20px;">`;
+        const limit = Math.min(4, matches.length);
+        for (let i = 0; i < limit; i++) {
+          let base = window.relPathDepth || './';
+          let url = matches[i].url || matches[i].filename;
+          html += `<li>📰 <a href="${base}${url}" style="color: #818cf8; font-weight: 500;">${matches[i].title}</a></li>`;
+        }
+        html += `</ul>`;
+        return html;
+      }
+
+      return "I couldn't find anything for that. Try words like 'games', 'tools', 'pdf' or 'json'!";
+    }
+  });
+</script>
+
+
+</body>
+</html>

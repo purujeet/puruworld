@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img">
+<defs><linearGradient id="g-json-to-apex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<rect width="96" height="96" rx="22" fill="url(#g-json-to-apex)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 30C17 30 17 34 17 38V43C17 46 15 48 12 48C15 48 17 50 17 53V58C17 62 17 66 22 66"/>
+<path d="M30 30C35 30 35 34 35 38V43C35 46 37 48 40 48C37 48 35 50 35 53V58C35 62 35 66 30 66"/>
+<path d="M45 48H58M53 42L59 48L53 54"/>
+<rect x="63" y="28" width="22" height="40" rx="4"/><path d="M63 39H85M68 48H80M68 57H76"/></g>
+</svg>

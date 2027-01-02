@@ -16,24 +16,23 @@
 
     <!-- Category Filters -->
     <div class="category-filters" style="display: flex; gap: 12px; justify-content: center; margin-bottom: 35px; flex-wrap: wrap;">
-      <button class="app-filter-btn active" data-category="all" style="padding: 10px 24px; border-radius: 30px; border: 1px solid transparent; background: var(--accent-gradient); color: white; cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 600; transition: all 0.2s; outline: none;">All Releases</button>
-      <button class="app-filter-btn" data-category="game" style="padding: 10px 24px; border-radius: 30px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: var(--text-primary); cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.2s; outline: none;">Games</button>
-      <button class="app-filter-btn" data-category="tool" style="padding: 10px 24px; border-radius: 30px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: var(--text-primary); cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.2s; outline: none;">Developer Tools</button>
+      <button class="app-filter-btn active" data-category="all" style="padding: 10px 24px; border-radius: 30px; border: 1px solid transparent; background: var(--accent-gradient); color: white; cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 600; transition: all 0.2s; outline: none;">All tools</button>
+      <button class="app-filter-btn" data-category="everyday" style="padding: 10px 24px; border-radius: 30px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: var(--text-primary); cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.2s; outline: none;">Everyday tools</button>
+      <button class="app-filter-btn" data-category="developer" style="padding: 10px 24px; border-radius: 30px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: var(--text-primary); cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.2s; outline: none;">Developer tools</button>
     </div>
 
     <div class="apps-page-layout" id="apps-page-layout">
       <div class="posts-grid" id="apps-grid" style="margin-bottom: 0;">
         <!-- Apps render dynamically; this plain list is for visitors and search engines without JavaScript -->
-        <ul style="max-width: 820px; margin: 0 auto; line-height: 1.6;">
-          <li><a href="../Image2Pdf/index.html">Image to PDF Converter</a>: turn JPG and PNG images into one PDF in your browser, with the pages in the order you choose.</li>
-          <li><a href="json-formatter.html">JSON Formatter</a>: beautify, compact, validate or fix JSON, and browse it as a tree.</li>
-          <li><a href="../universaltextconverter/index.html">Universal Text Converter</a>: convert between XML, CSV, JSON, YAML and TOML.</li>
-          <li><a href="../pythonVisualizer/index.html">Python Recursion Visualizer</a>: watch the call stack of a recursive Python function step by step.</li>
-          <li><a href="../SFMetaToExcel/index.html">SFDX Data Dictionary</a>: turn Salesforce SFDX object metadata into an Excel sheet per object.</li>
-          <li><a href="../Barter-platform/index.html">Local Barter &amp; Swap</a>: try out a barter board for swapping goods or services. Listings are saved only in your own browser for now.</li>
-          <li><a href="flip-coin.html">Coin Flipper</a>: flip a virtual coin for quick decisions.</li>
-          <li><a href="https://json2apex.com" target="_blank" rel="noopener">JSON to Apex Converter</a>: turn JSON into Salesforce Apex classes (on json2apex.com).</li>
-          <li>Looking for games? They are on the <a href="../games/">Games page</a>.</li>
+        <ul style="max-width: 820px; margin: 0 auto; line-height: 1.6; list-style: none; padding: 0;">
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/image-to-pdf.svg" alt="" width="28" height="28"><span><a href="../Image2Pdf/index.html">Image to PDF Converter</a>: turn JPG and PNG images into one PDF in your browser, with the pages in the order you choose.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/json-formatter.svg" alt="" width="28" height="28"><span><a href="json-formatter.html">JSON Formatter</a>: beautify, compact, validate or fix JSON, and browse it as a tree.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/text-converter.svg" alt="" width="28" height="28"><span><a href="../universaltextconverter/index.html">Universal Text Converter</a>: convert between XML, CSV, JSON, YAML and TOML.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/python-visualizer.svg" alt="" width="28" height="28"><span><a href="../pythonVisualizer/index.html">Python Recursion Visualizer</a>: watch the call stack of a recursive Python function step by step.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/sfdx-dictionary.svg" alt="" width="28" height="28"><span><a href="../SFMetaToExcel/index.html">SFDX Data Dictionary</a>: turn Salesforce SFDX object metadata into an Excel sheet per object.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/barter.svg" alt="" width="28" height="28"><span><a href="../Barter-platform/index.html">Local Barter &amp; Swap</a>: try out a barter board for swapping goods or services. Listings are saved only in your own browser for now.</span></li>
+          <li style="display: flex; align-items: center; gap: 10px; margin: 6px 0;"><img src="../assets/tools/json-to-apex.svg" alt="" width="28" height="28"><span><a href="https://json2apex.com" target="_blank" rel="noopener">JSON to Apex Converter</a>: turn JSON into Salesforce Apex classes (on json2apex.com).</span></li>
+          <li style="margin: 12px 0 0;">Looking for games, like Coin Flip? They are on the <a href="../games/">Games page</a>.</li>
         </ul>
       </div>
     </div>
