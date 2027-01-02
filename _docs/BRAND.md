@@ -34,6 +34,15 @@ icon and the game badge.
 To redraw these files, run `python3 _docs/brand-tools/make_brand.py assets/brand`
 (instructions at the top of that file).
 
+## Tool icons
+
+Every tool has its own icon in `assets/tools/` (for example `json-formatter.svg`): a rounded
+square like the P icon, with its own color pair and a simple white picture of what the tool
+does. They show on the Tools page and the home page. A new tool gets a new icon in the same
+style: add it to `_docs/brand-tools/make_tool_icons.py`, run it, and add `image:` to the
+tool's entry in `allApps` (in both `generator.py` and `main.js`). Never use another
+company's logo, such as Salesforce's cloud or Python's snakes.
+
 ## Colors
 
 | Name | Hex | Use |

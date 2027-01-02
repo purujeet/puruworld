@@ -2189,21 +2189,13 @@ function initHomePage() {
 
 const allApps = [
   {
-    title: "Coin Flipper",
-    description: "Flip a virtual coin with realistic 3D jump physics. Perfect for quick decision-making and random draws.",
-    url: "p/flip-coin.html",
-    icon: "monetization_on",
-    tag: "Casual Game",
-    category: "game",
-    isExternal: false
-  },
-  {
     title: "JSON Formatter",
     description: "A developer tool to format, validate, and beautify raw JSON strings easily.",
     url: "p/json-formatter.html",
     icon: "code",
+    image: "assets/tools/json-formatter.svg",
     tag: "Utility Tool",
-    category: "tool",
+    category: "developer",
     isExternal: false
   },
   {
@@ -2211,8 +2203,9 @@ const allApps = [
     description: "Convert raw JSON payloads directly into Salesforce Apex class structures.",
     url: "https://json2apex.com",
     icon: "cloud_queue",
+    image: "assets/tools/json-to-apex.svg",
     tag: "External Tool",
-    category: "tool",
+    category: "developer",
     isExternal: true
   },
   {
@@ -2220,8 +2213,9 @@ const allApps = [
     description: "Visualize python execution flows and trace memory stack frames in real-time.",
     url: "pythonVisualizer/index.html",
     icon: "visibility",
+    image: "assets/tools/python-visualizer.svg",
     tag: "Interactive Tool",
-    category: "tool",
+    category: "developer",
     isExternal: false
   },
   {
@@ -2229,8 +2223,9 @@ const allApps = [
     description: "Convert Salesforce SFDX metadata/object definitions directly into formatted Excel sheets.",
     url: "SFMetaToExcel/index.html",
     icon: "table_chart",
+    image: "assets/tools/sfdx-dictionary.svg",
     tag: "Salesforce Tool",
-    category: "tool",
+    category: "developer",
     isExternal: false
   },
   {
@@ -2238,8 +2233,9 @@ const allApps = [
     description: "Try out a local barter board for swapping goods or services without money. Listings are saved only in your own browser for now.",
     url: "Barter-platform/index.html",
     icon: "swap_horiz",
+    image: "assets/tools/barter.svg",
     tag: "Web App",
-    category: "tool",
+    category: "everyday",
     isExternal: false
   },
   {
@@ -2247,8 +2243,9 @@ const allApps = [
     description: "Convert multiple image files (JPG, PNG) into a single optimized PDF document in your browser.",
     url: "Image2Pdf/index.html",
     icon: "picture_as_pdf",
+    image: "assets/tools/image-to-pdf.svg",
     tag: "Utility Tool",
-    category: "tool",
+    category: "everyday",
     isExternal: false
   },
   {
@@ -2256,8 +2253,9 @@ const allApps = [
     description: "Convert text formats (XML, CSV, JSON, XLSX, YAML) seamlessly in your browser with automated structure parsing.",
     url: "universaltextconverter/index.html",
     icon: "transform",
+    image: "assets/tools/text-converter.svg",
     tag: "Developer Tool",
-    category: "tool",
+    category: "developer",
     isExternal: false
   }
 ];
@@ -2280,7 +2278,13 @@ function renderAppsGrid() {
       resolvedUrl = window.relPathDepth + app.url.replace(/^\.\//, '');
     }
 
-    const iconHtml = `
+    // Each tool has its own icon in assets/tools/ (see _docs/BRAND.md); the Material icon is only a fallback.
+    const iconHtml = app.image ? `
+      <div class="card-image-fallback" style="background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(99,102,241,0.04)); border-bottom: 1px solid var(--border-color); min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; border-radius: 12px 12px 0 0; position: relative;">
+        <img src="${window.relPathDepth}${app.image}" alt="" width="88" height="88" loading="lazy" style="width: 88px; height: 88px; display: block; filter: drop-shadow(0 8px 16px rgba(15,23,42,0.18));">
+        <span class="card-tag" style="font-family: 'Outfit', sans-serif;">${app.tag}</span>
+      </div>
+    ` : `
       <div class="card-image-fallback" style="background: var(--accent-gradient); min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; border-radius: 12px 12px 0 0; position: relative;">
         <span class="material-icons" style="font-size: 3rem; margin-bottom: 8px;">${app.icon}</span>
         <span class="card-tag" style="background: rgba(255,255,255,0.25); color: white; border-color: transparent; font-family: 'Outfit', sans-serif;">${app.tag}</span>
@@ -3833,6 +3837,7 @@ def render_videos_by_topic(videos):
 
 # Games that moved from the Tools page to the Games page (old page -> games.json id)
 MOVED_TO_GAMES = {
+  'p/flip-coin.html': 'coin-flip',
   'p/tic-tac-toe.html': 'tic-tac-toe',
   'p/spin-bottle.html': 'spin-the-bottle',
 }
@@ -3844,7 +3849,7 @@ def moved_redirect_html(game_id, title):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} has moved - puruworld.com</title>
+<title>{title} has moved | puruworld</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://puruworld.com/games/play.html?id={game_id}">
 <meta http-equiv="refresh" content="0; url={url}">
@@ -4052,7 +4057,7 @@ def main():
 
   # Write p/tools-games.html page modularly
   tools_tmpl = load_template('tools-games.html')
-  head_tools = get_head("Tools | puruworld", "Free web tools from puruworld: Image to PDF converter, JSON formatter, text format converter, Python recursion visualizer and a Salesforce SFDX data dictionary.", "../", "p/tools-games.html")
+  head_tools = get_head("Tools | puruworld", "Free web tools from puruworld: Image to PDF converter, JSON formatter, JSON to Apex converter, text format converter, Python recursion visualizer and a Salesforce SFDX data dictionary.", "../", "p/tools-games.html")
   header_tools = get_header("../", has_progress=False, id_val="Tools")
   tools_html = tools_tmpl.replace('{{HEAD}}', head_tools).replace('{{HEADER}}', header_tools).replace('{{FOOTER}}', footer)
   with open(os.path.join(videos_page_dir, 'tools-games.html'), 'w', encoding='utf-8') as f:
