@@ -157,7 +157,7 @@ const SKYVS='varying vec3 vP;void main(){vP=position;gl_Position=projectionMatri
 const SKYFS=`uniform vec3 top;uniform vec3 mid;uniform vec3 bot;uniform vec3 sunCol;uniform vec3 sunDir;uniform float aur;uniform float time;varying vec3 vP;
 void main(){vec3 d=normalize(vP);float h=d.y;vec3 c=h>0.?mix(mid,top,pow(clamp(h,0.,1.),.55)):mix(mid,bot,clamp(-h*3.,0.,1.));
  float s=max(dot(d,normalize(sunDir)),0.);c+=sunCol*(pow(s,420.)*3.+pow(s,14.)*.35+pow(s,3.)*.12);
- if(aur>0.){float a=sin(d.x*5.+time*.2)*.5+sin(d.z*7.-time*.13)*.5;float band=smoothstep(.18,.32,h)*smoothstep(.62,.36,h+a*.08);c+=vec3(.15,.9,.55)*band*aur*(.5+.5*sin(d.x*12.+a*3.+time*.5));}
+ if(aur>0.){float a=sin(d.x*5.+time*.2)*.5+sin(d.z*7.-time*.13)*.5;float band=smoothstep(.18,.32,h)*(1.-smoothstep(.36,.62,h+a*.08));c+=vec3(.15,.9,.55)*band*aur*(.5+.5*sin(d.x*12.+a*3.+time*.5));}
  gl_FragColor=vec4(c,1.);}`;
 const skyMat=new T.ShaderMaterial({uniforms:{top:{value:new T.Color()},mid:{value:new T.Color()},bot:{value:new T.Color()},sunCol:{value:new T.Color()},sunDir:{value:new T.Vector3(0,.2,-1)},aur:{value:0},time:{value:0}},vertexShader:SKYVS,fragmentShader:SKYFS,side:T.BackSide,depthWrite:false,fog:false});
 const sky=new T.Mesh(new T.SphereGeometry(600,32,16),skyMat);scene.add(sky);
@@ -503,6 +503,7 @@ function setArena(id){ARENA=ARENAS[id]||ARENAS.mela;const a=ARENA;
  rings.forEach(r=>{r.sm.material.color.set(a.floor==='ice'?0x8ab8d8:a.floor==='sand'?0xa8643a:0x5a3a22)});
  voidMat.color.set(a.voidCol);voidMat.roughness=a.floor==='sand'?.95:.42;voidMat.envMapIntensity=.35;voidMat.map=a.floor==='sand'?null:waterTex;voidMesh.position.y=a.floor==='sand'?-30:-7;
  standMat.color.set(a.standCol);rimMat.color.set(a.floor==='ice'?0x8ae0ff:0xffd25a);
+ if(MOBILE)freeOtherArenas(id);
  for(const k in DECO){if(!decoRoot[k]&&k===id){decoRoot[k]=DECO[k]();scene.add(decoRoot[k])}if(decoRoot[k])decoRoot[k].visible=k===id}
  bulbs.forEach(b=>{b.core.material.color.set(0xffe0a8);b.halo.material.color.set(a.floor==='ice'?0xffa040:0xff9a3c);b.halo.material.opacity=a.floor==='sand'?.12:.32});
  {const ca=strings.geometry.attributes.color,c=new T.Color();for(let i=0;i<ca.count;i++){if(a.floor==='ice')c.setHSL(.07+(i%3)*.025,.95,.6);else c.setHSL((i%5)/5,.9,.62);ca.setXYZ(i,c.r,c.g,c.b)}ca.needsUpdate=true;strings.material.size=a.floor==='ice'?.42:.55}
@@ -617,6 +618,14 @@ function initBloom(){if(MOBILE||!T.EffectComposer||!T.UnrealBloomPass)return;try
 function renderFrame(){if(bloom){bloom.comp.render()}else renderer.render(scene,camera)}
 function bloomResize(){if(!bloom)return;const sz=renderer.getDrawingBufferSize(new T.Vector2());bloom.comp.setSize(sz.x/renderer.getPixelRatio(),sz.y/renderer.getPixelRatio());bloom.comp.setPixelRatio(renderer.getPixelRatio())}
 
+// phones: free the big textures, reflections and scenery of arenas not in use; they are rebuilt when needed
+function freeOtherArenas(id){const keep=ARENAS[id].floor;
+ for(const k in floorTex){if(k!==keep&&floorTex[k]){floorTex[k].dispose();delete floorTex[k]}}
+ for(const k in surfMaps){if(k!==keep&&surfMaps[k]){surfMaps[k].n.dispose();surfMaps[k].r.dispose();delete surfMaps[k]}}
+ for(const k in boards.tex){if(k!==id&&boards.tex[k]){boards.tex[k].dispose();delete boards.tex[k]}}
+ for(const k of ARENA_ORDER){if(k!==id&&ENVC[k]){ENVC[k].dispose();delete ENVC[k]}
+  if(k!==id&&decoRoot[k]){const g=decoRoot[k];scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){o.material.dispose();if(o.material.map)o.material.map.dispose()}});delete decoRoot[k]}}}
+
 /* ---------- the garage: 12 cars, one free, the rest bought with coins earned in the arena ---------- */
 // spd: top speed and pull, mass: how hard it is to shove, grip: tyre grip, push: how hard its boost hits
 const ROSTER=[
@@ -690,8 +699,10 @@ function makeCarVisual(spec,label,me){const B=bodyBase(spec.body);const root=new
  const spill=new T.Mesh(new T.PlaneGeometry(2.6,B.wid*1.3).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:glowTex(),color:0xff2a14,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));spill.position.set(-B.len/2-1,.04,0);root.add(spill);
  // the shield bubble
  const bub=new T.Mesh(new T.SphereGeometry(B.len*.7,20,14),new T.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));bub.position.y=.8;root.add(bub);
- carRoot.add(root);return{root,tilt,inner,body,geo,e,wheels,sh,lab,lamps,beams,bmat,tails,spill,bumpers,bub,B}}
-function disposeCar(c){carRoot.remove(c.v.root);c.v.geo.dispose();c.v.lab.material.map.dispose();c.v.lab.material.dispose();const i=VEHM.indexOf(c.v.e);if(i>=0)VEHM.splice(i,1)}
+ // things made for this car alone, freed when the car is removed so memory doesn't build up round after round
+ const own=[bmat,spill.geometry,spill.material,sh.geometry,sh.material];for(const l of[...lamps,...tails])own.push(l.material);inner.traverse(o=>{if(o.isMesh&&o!==body&&(o.material.map&&o.material.map!==GRAIN)){own.push(o.material,o.geometry,o.material.map)}});for(const b of bumpers)own.push(b.geometry);own.push(bumpers[0].material);
+ carRoot.add(root);return{root,tilt,inner,body,geo,e,wheels,sh,lab,lamps,beams,bmat,tails,spill,bumpers,bub,B,own}}
+function disposeCar(c){carRoot.remove(c.v.root);c.v.geo.dispose();for(const x of new Set(c.v.own||[]))if(x&&x.dispose)x.dispose();c.v.lab.material.map.dispose();c.v.lab.material.dispose();const i=VEHM.indexOf(c.v.e);if(i>=0)VEHM.splice(i,1)}
 
 /* dents: push the body in around the point that was hit (car-local, metres) */
 function dent(c,lx,lz,amt){const g=c.v.geo,p=g.attributes.position,s=c.v.B.s;const px=lx/s,pz=lz/s,R=.75/s,R2=R*R;let moved=0;
@@ -919,10 +930,10 @@ function audioInit(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=
  // player's engine: two detuned oscillators through a low-pass filter
  const o1=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o1.type='sawtooth';o2.type='square';o2.detune.value=-1200;f.type='lowpass';f.frequency.value=600;f.Q.value=4;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(master);o1.start();o2.start();eng={o1,o2,f,g,gear:1};
  const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;const bf=AC.createBiquadFilter();bf.type='bandpass';bf.frequency.value=2200;bf.Q.value=6;const sg=AC.createGain();sg.gain.value=0;s.connect(bf);bf.connect(sg);sg.connect(master);s.start();squeal={g:sg,f:bf}}catch(e){AC=null}}
-function env(g,v,a,d,at){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+a);g.gain.exponentialRampToValueAtTime(.0004,at+a+d)}
+function env(g,v,a,d,at){if(!isFinite(v))v=.3;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+a);g.gain.exponentialRampToValueAtTime(.0004,at+a+d)}
 function tone(f,d,type,v,slide,at){if(!AC)return;const n=at||AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),n+d);env(g,v,.005,d,n);o.connect(g);g.connect(master);o.start(n);o.stop(n+d+.05)}
 function noise(d,v,f,type,q,at,f2){if(!AC)return;const n=at||AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.setValueAtTime(f,n);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+d);fl.Q.value=q||1;const g=AC.createGain();env(g,v,.01,d,n);s.connect(fl);fl.connect(g);g.connect(master);s.start(n,rnd()*1.5);s.stop(n+d+.05)}
-function near(x,z){const d=Math.hypot(camera.position.x-x,camera.position.z-z);return clamp(1.3-d/45,.25,1)}
+function near(x,z){const d=Math.hypot(camera.position.x-x,camera.position.z-z);const v=clamp(1.3-d/45,.25,1);return isFinite(v)?v:.5}
 function sfxBonk(s,x,z){if(!AC)return;const k=near(x,z);tone(110+rnd()*40,.22+s*.2,'sine',.5*s*k,.45);noise(.12+s*.2,.35*s*k,1400+rnd()*800,'bandpass',2);if(s>.5)tone(620+rnd()*200,.25,'square',.05*k,.6)}
 function sfxBoost(c){if(!AC||(!c.me&&near(c.x,c.z)<.5))return;const k=c.me?1:near(c.x,c.z)*.6;noise(.5,.28*k,300,'bandpass',1.2,0,3500)}
 function sfxWhoosh(v){noise(.6,.3*v,500,'bandpass',1,0,3000)}
@@ -950,7 +961,7 @@ let shake=0;
 function arenaForRound(n){const start=ARENA_ORDER.indexOf(save.arena);return ARENA_ORDER[(Math.max(0,start)+n-1)%ARENA_ORDER.length]}
 function clearCars(){for(const c of cars){disposeCar(c);if(c.chatEl)c.chatEl.remove()}cars=[];player=null}
 function startRun(){G.round=0;G.score=0;G.hearts=3;G.streak=0;G.runKos=0;G.runCoins=0;nextRound()}
-function nextRound(opt){opt=opt||{};G.round++;hideOv();G.replay=null;G.ffwd=1;G.roundPts=0;G.roundCoins=0;G.lastKO=null;G.finalKO=null;impacts=[];replayBuf.length=0;
+function nextRound(opt){opt=opt||{};if(G.replay){const R=G.replay;R.done=()=>{};endReplay()}G.round++;hideOv();G.replay=null;G.ffwd=1;G.roundPts=0;G.roundCoins=0;G.lastKO=null;G.finalKO=null;impacts=[];replayBuf.length=0;
  setArena(opt.arena||arenaForRound(G.round));clearCars();
  for(const b of bits){scene.remove(b.m);b.m.geometry.dispose()}bits.length=0;{const h=new T.Matrix4().makeTranslation(0,-999,0);for(let i=0;i<SKN;i++)skid.setMatrixAt(i,h);skid.instanceMatrix.needsUpdate=true}
  // rings rise back into place
@@ -1001,10 +1012,10 @@ function record(dt){recT-=dt;if(recT>0)return;recT=1/30;const snap={t:G.t,c:cars
 function startReplay(fk,done){const vi=cars.indexOf(fk.victim),bi=cars.indexOf(fk.by);const b0=replayBuf[0].t,b1=replayBuf[replayBuf.length-1].t;
  let hit=null;for(const im of impacts){if(im.t>fk.t+.05||im.t<b0)continue;const pair=(im.a===vi&&im.b===bi)||(im.a===bi&&im.b===vi);if(pair&&(!hit||im.t>hit.t||(im.t>hit.t-.3&&im.s>hit.s*1.6)))hit=im}
  const hT=hit?hit.t:fk.t-.6;const t0=Math.max(b0,hT-2.1),t1=Math.min(b1,Math.max(hT+1.7,fk.t+.9));
- const real=cars.map(c=>({alive:c.alive,falling:c.falling,vis:c.v.root.visible,x:c.x,y:c.y,z:c.z,a:c.a,roll:c.roll,pitch:c.pitch,fallT:c.fallT,spin:c.spin,fwd:c.fwd,steerVis:c.steerVis}));
- G.replay={t:t0,t0,t1,hT,fk,done,vi,bi,real,cut:true,yaw:null,orb:0};document.body.classList.add('replay');banner('REPLAY','',99);$('acts').hidden=true;$('skipR').hidden=false;
+ const real=cars.map(c=>({car:c,alive:c.alive,falling:c.falling,vis:c.v.root.visible,x:c.x,y:c.y,z:c.z,a:c.a,roll:c.roll,pitch:c.pitch,fallT:c.fallT,spin:c.spin,fwd:c.fwd,steerVis:c.steerVis}));
+ G.replay={t:t0,t0,t1,hT,fk,done,vi,bi,real,cut:true,yaw:null,orb:0,sp:1};document.body.classList.add('replay');banner('REPLAY','',99);$('acts').hidden=true;$('skipR').hidden=false;
  G.replay.imp=impacts.filter(i=>i.t>t0&&i.t<t1).map(i=>Object.assign({},i,{done:false}));camBlend=1}
-function endReplay(){const R=G.replay;if(!R)return;G.replay=null;cars.forEach((c,j)=>{Object.assign(c,{alive:R.real[j].alive,falling:R.real[j].falling,x:R.real[j].x,y:R.real[j].y,z:R.real[j].z,a:R.real[j].a,roll:R.real[j].roll,pitch:R.real[j].pitch,fallT:R.real[j].fallT,spin:R.real[j].spin,fwd:R.real[j].fwd,steerVis:R.real[j].steerVis});c.v.root.visible=R.real[j].vis;c._vis=undefined});
+function endReplay(){const R=G.replay;if(!R)return;G.replay=null;cars.forEach((c,j)=>{if(!R.real[j]||R.real[j].car!==c)return;Object.assign(c,{alive:R.real[j].alive,falling:R.real[j].falling,x:R.real[j].x,y:R.real[j].y,z:R.real[j].z,a:R.real[j].a,roll:R.real[j].roll,pitch:R.real[j].pitch,fallT:R.real[j].fallT,spin:R.real[j].spin,fwd:R.real[j].fwd,steerVis:R.real[j].steerVis});c.v.root.visible=R.real[j].vis;c._vis=undefined});
  document.body.classList.remove('replay');banner('','',0);$('skipR').hidden=true;R.done()}
 const smoothstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 function replaySpeed(R){const d=R.t-R.hT;return d<0?lerp(.2,1,smoothstep(.1,1.1,-d)):lerp(.2,1,smoothstep(.45,1.7,d))}
@@ -1046,9 +1057,10 @@ function camTick(dt){let id=CAMS[camIdx].id;const c=player;const asp=camera.aspe
   else if(id==='bonnet'){const k=c.len*.2;_cp.set(c.x+fx*k,c.y+1.28+c.pitch*.5,c.z+fz*k);_cl.set(c.x+fx*30,c.y+.6,c.z+fz*30)}
   else{const k=-c.len*.03,sx=-fz*c.wid*.18,sz=fx*c.wid*.18;_cp.set(c.x+fx*k+sx,c.y+1.12,c.z+fz*k+sz);_cl.set(c.x+fx*30+sx,c.y+.9,c.z+fz*30+sz)}}
  // smooth: quick in the car views, a soft glide when switching
+ if(!isFinite(_cp.x+_cp.y+_cp.z)||!isFinite(_cl.x+_cl.y+_cl.z)){_cp.set(0,40,30);_cl.set(0,0,0);if(G.replay)G.replay.orb=0}
  camBlend=Math.min(1,camBlend+dt*1.6);const inCar=id==='bonnet'||id==='driver';let k=camBlend<1?1-Math.exp(-dt*(3+camBlend*8)):(inCar?1:1-Math.exp(-dt*(id==='chase'?6:3.2)));
  if(G.replay){k=rk==='car'?1:1-Math.exp(-dt*4.5);if(G.replay.cut){k=1;G.replay.cut=false}}
- camState.pos.lerp(_cp,k);camState.look.lerp(_cl,k);camera.position.copy(camState.pos);
+ camState.pos.lerp(_cp,k);camState.look.lerp(_cl,k);if(!isFinite(camState.pos.x+camState.pos.y+camState.pos.z+camState.look.x+camState.look.y+camState.look.z)){camState.pos.copy(_cp);camState.look.copy(_cl)}camera.position.copy(camState.pos);
  if(shake>0){camera.position.x+=(rnd()-.5)*shake;camera.position.y+=(rnd()-.5)*shake*.7;camera.position.z+=(rnd()-.5)*shake;shake=Math.max(0,shake-dt*2.2)}
  camera.lookAt(camState.look);const rc=G.replay&&rk==='car'?cars[G.replay.bi]:c;if(inCar&&rc&&(rc.alive||G.replay)&&camBlend>=1){camera.rotateZ(-rc.roll*.6)}
  const fov=inCar?70:(id==='chase'||id==='replay:chase')?62:id==='replay:tv'?44:52;if(Math.abs(camera.fov-fov)>.1){camera.fov=lerp(camera.fov,fov,Math.min(1,dt*4));camera.updateProjectionMatrix()}
@@ -1136,11 +1148,11 @@ function showOver(){G.state='over';const nb=G.newBest;G.newBest=false;
   <button data-act="again" data-go>Play again</button><br><button class="alt" data-act="garage">Garage (<span class="coins">${save.coins}</span> coins)</button><button class="alt" data-act="menu">Main menu</button><br>${CREDIT}`,()=>act('again'))}
 function act(a,v){
  if(a==='start'||a==='again'){if(save.ctrl==='tilt'&&MOBILE)startTilt();startRun()}
- else if(a==='garage')showGarage();else if(a==='title'||a==='menu'){G.paused=false;clearCars();showTitle()}
+ else if(a==='garage')showGarage();else if(a==='title'||a==='menu'){G.paused=false;if(G.replay){G.replay.done=()=>{};endReplay()}clearCars();showTitle()}
  else if(a==='arena'){save.arena=v;persist();setArena(v);showTitle()}else if(a==='ctrl'){save.ctrl=v;persist();showTitle()}else if(a==='replays'){save.noReplay=!save.noReplay;persist();if(G.paused){const b=document.querySelector('[data-act="replays"]');if(b)b.textContent='Slow-motion replay: '+(save.noReplay?'Off':'On')}else showTitle()}
  else if(a==='pick'){save.car=v;persist();showGarage()}
  else if(a==='buy'){const s=RBYID[v];if(s&&save.coins>=s.cost&&!save.owned.includes(v)){save.coins-=s.cost;save.owned.push(v);save.car=v;persist();sfxWin();toast(`${s.name} is yours!`)}showGarage()}
- else if(a==='next')nextRound();else if(a==='over')showOver();else if(a==='resume'){G.paused=false;hideOv()}}
+ else if(a==='next')nextRound();else if(a==='reload')location.reload();else if(a==='over')showOver();else if(a==='resume'){G.paused=false;hideOv()}}
 // little pictures of each car for the garage, rendered once
 const PREV={};let prevRT=null;
 function carPreview(s){if(PREV[s.id])return PREV[s.id];try{const W=320,H=200;if(!prevRT)prevRT=new T.WebGLRenderTarget(W,H,{encoding:T.sRGBEncoding});
@@ -1220,7 +1232,16 @@ if(DEBUG)window.DD={G,get cars(){return cars},get player(){return player},rings,
 /* ---------- start ---------- */
 resize();setArena(save.arena);setMute(save.muted);$('camLbl').textContent=CAMS[camIdx].name;
 initBloom();
-if(DEMO){G.hearts=99;startRun()}else showTitle();
+// phones can drop the 3D graphics (memory pressure, switching apps); when that happens, keep the run and reload cleanly
+let glLost=false;
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();console.warn('dd: graphics context lost');if(glLost)return;glLost=true;
+ try{const act=G.round>0&&!['title','over','garage'].includes(G.state);const inRound=G.state==='play'||G.state==='count';sessionStorage.setItem('dd_resume',JSON.stringify({act,round:inRound?G.round-1:G.round,score:G.score,hearts:G.hearts,streak:G.streak,runKos:G.runKos,runCoins:G.runCoins}))}catch(_){}
+ persist();G.paused=true;show(`<h2>Graphics paused</h2><p>Your phone paused the 3D graphics. Tap below to carry on where you were.</p><button data-act="reload" data-go>Carry on</button><br>${CREDIT}`,()=>location.reload())},false);
+cv.addEventListener('webglcontextrestored',()=>{console.warn('dd: graphics context restored');location.reload()},false);
+function resumeRun(){let r=null;try{r=JSON.parse(sessionStorage.getItem('dd_resume')||'null');sessionStorage.removeItem('dd_resume')}catch(_){}if(!r||!r.act)return false;
+ G.score=r.score;G.hearts=r.hearts;G.streak=r.streak;G.runKos=r.runKos;G.runCoins=r.runCoins;G.round=r.round;hud();
+ show(`<h2>Welcome back</h2><p>Your run is saved: round ${r.round+1}, score ${r.score}.</p><button data-act="next" data-go>Carry on: round ${r.round+1}</button><br><button class="alt" data-act="menu">Main menu</button><br>${CREDIT}`,()=>act('next'));return true}
+if(DEMO){G.hearts=99;startRun()}else{showTitle();resumeRun()}
 requestAnimationFrame(frame);
 })();
 
