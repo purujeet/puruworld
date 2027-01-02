@@ -2,14 +2,15 @@
 #
 # Added in January 2027 after Google AdSense turned the site down for "low value content".
 # Most posts from 2024 to 2026 were published in bulk (992 in May 2024 alone), and many
-# titles appear several times. Those posts stay online at their addresses, but they are
-# marked noindex and left out of the lists until they are reviewed.
+# titles appear several times. Posts not listed here are not published at all. A copy of
+# each one is kept in _posts-backup/ (see _posts-backup/RESTORE.md), and they are still in
+# the Blogger export.
 #
-# To list a post again, rewrite it in your own words, add its address below (one per line,
+# To bring a post back, rewrite it in your own words, add its address below (one per line,
 # starting with /), then run deploy.py. A line ending in / lists every post in that folder.
 # Lines starting with # are notes and are ignored.
 #
-# See HIDE_BULK_POSTS in generator.py to turn this off.
+# See HIDE_BULK_POSTS and PUBLISH_UNLISTED_POSTS in generator.py.
 
 # Original tutorials from 2018 and 2020
 /2018/02/part-2-making-game-in-python-pygame.html

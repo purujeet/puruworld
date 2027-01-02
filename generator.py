@@ -3586,13 +3586,17 @@ def generate_related_posts_section(post, all_posts_metadata, rel_path):
 # Most 2024-2026 posts were published in bulk, and many titles appear several times.
 # Google AdSense turned the site down for "low value content", so by default only the
 # posts listed in indexed-posts.txt are shown in the post lists, the search, the
-# assistant and the sitemap. Every other post stays online at its address, with
-# <meta name="robots" content="noindex, follow"> so search engines skip it.
-# When the same title was published more than once, the extra copies become
-# redirect pages that point to one copy.
-# To list a post again, add its address to indexed-posts.txt (best after rewriting it
-# in your own words). Set HIDE_BULK_POSTS = False to go back to listing every post.
+# assistant and the sitemap.
+# Every other post is left off the live site: generator.py doesn't write it, and its old
+# address shows the friendly 404 page. A copy of each one is kept in _posts-backup/
+# (folders starting with _ are not published by GitHub Pages); see
+# _posts-backup/RESTORE.md. The posts also stay in the Blogger export, so a post comes
+# back on the next rebuild as soon as its address is added to indexed-posts.txt.
+# Set PUBLISH_UNLISTED_POSTS = True to publish the unlisted posts again with noindex
+# (repeated titles then redirect to one copy). Set HIDE_BULK_POSTS = False to go back
+# to listing every post.
 HIDE_BULK_POSTS = True
+PUBLISH_UNLISTED_POSTS = False
 INDEXED_POSTS_FILE = 'indexed-posts.txt'
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
@@ -3685,6 +3689,17 @@ def duplicate_redirect_html(from_filename, to_filename, title):
 </body>
 </html>
 """
+
+def unlink_removed_posts(page_html, removed_filenames):
+  """Turns links to posts that aren't published into plain text, so no page points to a missing post."""
+  if not removed_filenames:
+    return page_html
+  def fix(m):
+    href = m.group(1)
+    target = re.sub(r'^(\.\./|\./)+', '', href.split('#')[0].split('?')[0])
+    target = '/' + re.sub(r'^https?://(www\.)?puruworld\.com/', '', target).lstrip('/')
+    return m.group(2) if target in removed_filenames else m.group(0)
+  return re.sub(r'<a\s[^>]*?href="([^"]+)"[^>]*>(.*?)</a>', fix, page_html, flags=re.S)
 
 def load_live_games(path=os.path.join('games', 'games.json')):
   try:
@@ -3975,6 +3990,15 @@ def main():
       f.write(html)
     print(f"Generated p/{filename}")
   
+  # Friendly 404 page for addresses that no longer exist (GitHub Pages serves 404.html).
+  # Paths start at / because this page can show at any depth.
+  not_found_tmpl = load_template('404.html')
+  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games, tools and videos instead.', '/', '404.html', NOINDEX_META)
+  not_found_html = not_found_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', get_header('/', has_progress=False, id_val="Legal")).replace('{{FOOTER}}', get_footer('/'))
+  with open(os.path.join(output_dir, '404.html'), 'w', encoding='utf-8') as f:
+    f.write(not_found_html)
+  print("Generated 404.html")
+
   # Generate admin dashboard
   dashboard_dir = os.path.join(output_dir, 'dashboard')
   os.makedirs(dashboard_dir, exist_ok=True)
@@ -4043,7 +4067,10 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
 
   
   print("Writing post HTML files...")
+  removed_post_files = set() if PUBLISH_UNLISTED_POSTS else {p['filename'] for p in raw_posts if not p.get('listed', True)}
   for i, post in enumerate(raw_posts):
+    if not post.get('listed', True) and not PUBLISH_UNLISTED_POSTS:
+      continue
     if post.get('redirect_to'):
       dest_path = os.path.join(output_dir, post['filename'].lstrip('/'))
       os.makedirs(os.path.dirname(dest_path), exist_ok=True)
@@ -4068,6 +4095,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     )
     if not post.get('listed', True):
       post_html = add_noindex(post_html)
+    if not PUBLISH_UNLISTED_POSTS:
+      post_html = unlink_removed_posts(post_html, removed_post_files)
     
     dest_path = os.path.join(output_dir, post['filename'].lstrip('/'))
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)

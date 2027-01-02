@@ -1,0 +1,47 @@
+# Backup of the posts taken off puruworld.com
+
+On 2 January 2027, 1,570 posts were taken off the live site to help with Google AdSense approval
+("low value content"). Nothing was thrown away. This folder keeps every one of them, exactly as
+it was published before any AdSense changes.
+
+GitHub Pages doesn't publish folders whose names start with `_`, so nothing in here is on the live site.
+
+## What's in this folder
+
+- `2018/` to `2026/`: the 1,570 removed post pages, in the same folders and with the same file
+  names they had on the site.
+- `removed-posts.txt`: one line per removed post, with its date, address and title. Posts that
+  had the same title as another post are marked.
+- `posts-metadata-full.js`: the full post list from before the change (1,578 posts), which the
+  homepage, search and assistant used.
+
+## Bring a post back (recommended way)
+
+This way the post is rebuilt with the site's current look, header and footer.
+
+1. Open `indexed-posts.txt` in the repository root.
+2. Add the post's address on a new line, for example `/2024/05/5g-impact.html`. A line ending in
+   `/` brings back a whole folder, for example `/2025/03/`.
+3. Run `python3 deploy.py` on your computer as usual. The post is rebuilt from your Blogger export
+   (the `Blogs/` folder), listed on the homepage and in search, and added to the sitemap.
+
+It's best to rewrite a post in your own words before bringing it back, because AdSense judges
+the whole site.
+
+## Bring a post back without a rebuild
+
+Copy its file from this folder back to the same place in the repository root, for example:
+
+```
+cp _posts-backup/2024/05/5g-impact.html 2024/05/5g-impact.html
+```
+
+That puts the old page back at its old address, as it looked before January 2027. It won't show
+up in the post lists or the sitemap until its address is also added to `indexed-posts.txt`.
+
+## Bring everything back
+
+Set `HIDE_BULK_POSTS = False` in `generator.py` and run `python3 deploy.py`. Every post in the
+Blogger export is published and listed again.
+
+The git history also has every file: the commit before this change is a full copy of the site.
