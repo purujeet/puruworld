@@ -54,6 +54,7 @@ button.alt{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;bor
 #hSub{font-size:13px;font-weight:700;color:#9ff6ff;letter-spacing:.3px}
 #hHearts{font-size:17px;letter-spacing:2px;margin-top:2px}
 #hProg{position:relative;height:7px;border-radius:9px;background:rgba(0,0,0,.4);margin-top:6px;overflow:hidden}
+#hPw{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#hPw:empty{display:none}#hPw span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px;background:rgba(0,0,0,.45);border:1px solid currentColor}
 #hProgFill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3ff3ff,#ff4fd8);box-shadow:0 0 10px #ff4fd8}
 #combo{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%) scale(.6);opacity:0;z-index:5;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 14px #ff4fd8,0 0 4px #fff;pointer-events:none;transition:transform .2s,opacity .2s;white-space:nowrap}
 #combo.on{opacity:1;transform:translateX(-50%) scale(1)}
@@ -102,6 +103,7 @@ body.demo #banner,body.demo #ov,body.demo #hud,body.demo .tbtn,body.demo #hint,b
   <div id="hSub">Skyway 1 · Best 0</div>
   <div id="hHearts">💖💖💖</div>
   <div id="hProg"><div id="hProgFill"></div></div>
+  <div id="hPw"></div>
 </div>
 <div id="combo"></div>
 <div id="banner"><div class="l1" id="bn1"></div><div class="l2" id="bn2"></div><div class="l3" id="bn3" hidden></div></div>
@@ -152,30 +154,31 @@ const SKINS=[
  {id:'aakash',name:'Aakash',need:800,a:0xff7ad9,b:0x7ffcff,pat:'galaxy'}];
 const SKEY='chamki-gola-skin',TKEY='chamki-gola-stars';
 let STARS=0,SKIN=SKINS[0];try{STARS=Math.max(0,parseInt(localStorage.getItem(TKEY)||'0',10)||0);const id=localStorage.getItem(SKEY);const k=SKINS.find(x=>x.id===id&&STARS>=x.need);if(k)SKIN=k}catch(e){}
-const FEATURES={2:'New: jumps over the gaps',3:'New: sliding blocks',4:'New: split lanes',5:'New: spinning bars',6:'Fewer rails now. Steady!'};
+const FEATURES={1:isTouch?'Swipe up to jump the low walls':'Press ↑, W or Space to jump the low walls',2:isTouch?'New: swipe down to duck under bars':'New: press ↓ or S to duck under bars',3:'New: sliding blocks',4:'New: split lanes',5:'New: spinning bars',6:'Fewer rails now. Steady!'};
+const PW={magnet:{name:'Magnet',c:0xff5a6e,dur:9,tip:'Pulls in nearby stars'},shield:{name:'Shield',c:0x4ad8ff,dur:0,tip:'Saves you from one fall'},slow:{name:'Slow motion',c:0xb98cff,dur:6,tip:'Everything slows down'},x2:{name:'Double score',c:0xffd54a,dur:10,tip:'Points count twice'},ghost:{name:'Invisible ball',c:0xeaf6ff,dur:6,tip:'Pass through walls and bars'},fly:{name:'Flying ball',c:0x7dffb0,dur:6,tip:'Float over gaps and walls'},life:{name:'Extra life',c:0xff6fb5,dur:0,tip:'One more heart'}};
 
 /* ---------- skyway (track) generation ----------
  The skyway is a ribbon following a centre line. Heading th turns at curvature k (rad per unit).
  Forward F=(sin th,0,-cos th), right R=(cos th,0,sin th). Samples every DS units hold the centre,
  heading, curvature, height, slope, width, bank and flags. Items live in (s,u) space: s along, u across. */
 const DS=.5,BALL_R=.45;
-function genLevel(L){
- const vBase=Math.min(13+L*1.3,27);
- const w0=Math.max(5.4-L*.28,3.1);
- const total=Math.min(360+L*85,1150);
+function genLevel(L,start){
+ const vBase=Math.min(11.5+L*1.15,25);
+ const w0=Math.max(5.8-L*.22,3.4);
+ const total=Math.min(400+L*45,820);
  const pieces=[],items=[];let s=0,lastW=w0+1.2,curY=0;
  const railP=L<=1?.85:L===2?.65:L===3?.45:L<=5?.25:.12;
  const has=f=>L>=f;
  function piece(o){const p=Object.assign({type:curT,s0:s,len:20,k:0,dy:0,w:w0,railL:false,railR:false,gap:false,ramp:0,split:0,y0:curY},o);p.y1=p.y0+p.dy+(p.ramp||0);pieces.push(p);s+=p.len;curY=p.gap?p.y0:p.y1-(p.ramp?p.ramp:0);if(p.ramp)curY=p.y0;lastW=p.w;return p}
  const rails=(p)=>{if(RND()<railP){p.railL=p.railR=true}else if(RND()<railP*.6){if(RND()<.5)p.railL=true;else p.railR=true}return p};
  const blockU=(w,hw)=>{const lo=Math.max(0,1.7+hw-w/2),hi=Math.max(lo,w/2-hw-.05);return (RND()<.5?-1:1)*rnd(lo,hi)};
- const gemLine=(sa,sb,uf,yo)=>{for(let q=sa;q<sb;q+=2.4)items.push({t:'gem',s:q,u:uf(q),yo:yo?yo(q):0})};
- // start pad
- piece({len:26,w:w0+1.2,railL:true,railR:true});
- gemLine(14,26,()=>0);
+ const gemLine=(sa,sb,uf,yo)=>{let last=null;for(let q=sa;q<sb;q+=2.4){last={t:'gem',s:q,u:uf(q),yo:yo?yo(q):0};items.push(last)}if(last&&RND()<.08)last.big=true};
+ // start pad: a fresh run gets a pad with stars; a chained skyway starts on the last one's end, exactly
+ if(start)piece({len:30,w:start.w,railL:true,railR:true});else{piece({len:26,w:w0+1.2,railL:true,railR:true});gemLine(14,26,()=>0)}
+ const POW=['magnet','shield','slow','x2','ghost','fly','life'];let lastPow=start?-60:60;
  let n=0,lastType='';var curT='start';
  while(s<total-40){n++;
-  const opts=[['straight',3],['curve',3],['scurve',has(2)?1.5:0],['hill',has(2)?1.5:0],['jump',has(2)?2.2:0],['slider',has(3)?2:0],['narrow',has(3)?1.4:0],['split',has(4)?1.6:0],['spin',has(5)?1.4:0],['gate',has(2)?1.4:0]];
+  const opts=[['straight',3],['curve',3],['scurve',has(2)?1.5:0],['hill',has(2)?1.5:0],['jump',has(2)?2.2:0],['slider',has(3)?2:0],['narrow',has(3)?1.4:0],['split',has(4)?1.6:0],['spin',has(5)?1.4:0],['gate',has(2)?1.4:0],['hurdle',L<=1?.9:1.2],['bar',has(2)?1.1:0]];
   let tot=0;opts.forEach(o=>{if(o[0]===lastType&&o[0]!=='straight')o[1]*=.25;tot+=o[1]});let r=RND()*tot,type='straight';for(const o of opts){r-=o[1];if(r<=0){type=o[0];break}}
   lastType=type;curT=type;const w=w0;
   if(type==='straight'){const len=rnd(18,32),p=rails(piece({len,w}));const s0=p.s0;
@@ -206,24 +209,33 @@ function genLevel(L){
   else if(type==='spin'){const sw=Math.max(5,w+1.2),len=24,p=piece({len,w:sw,railL:RND()<railP+.2,railR:RND()<railP+.2});
    items.push({t:'spin',s:p.s0+len/2,u:0,len:sw/2-1.15,sp:(RND()<.5?-1:1)*rnd(1.6,2.4),a:rnd(6.28)});
    const side=RND()<.5?-1:1;gemLine(p.s0+3,p.s0+len-3,q=>side*(sw/2-.6)*Math.min(1,Math.abs(q-(p.s0+len/2))<6?1:.4))}
+  else if(type==='hurdle'){const len=rnd(22,28),p=rails(piece({len,w}));const hs=p.s0+len*.55;
+   // a low wall right across the skyway: jump it
+   items.push({t:'hurdle',s:hs,u:0,hl:.3,h:.6});for(let q=hs-1.6;q<=hs+1.61;q+=1.6)items.push({t:'gem',s:q,u:0,yo:1.5+.5*Math.cos((q-hs)/1.6*1.2)})}
+  else if(type==='bar'){const len=rnd(22,28),p=rails(piece({len,w}));const bs=p.s0+len*.55;
+   // a glowing bar across the skyway, just above the deck: duck under it
+   items.push({t:'bar',s:bs,u:0,hl:.22,y0:.62,y1:1.02});gemLine(bs-4,bs+5,()=>0,()=>-.45)}
   else if(type==='gate'){const len=rnd(18,24),p=rails(piece({len,w}));const open=rnd(-w*.3,w*.3),gw=Math.max(1.5,2.4-L*.08);
    // a wall of blocks with one doorway
    for(let u=-w/2+.5;u<=w/2-.4;u+=1.05)if(Math.abs(u-open)>gw/2+.45)items.push({t:'block',s:p.s0+len*.55,u,hw:.5,hl:.5,h:1.1});
    items.push({t:'gem',s:p.s0+len*.55,u:open,yo:0});items.push({t:'gem',s:p.s0+len*.55-2.4,u:open,yo:0})}
+  // now and then a power-up floats over solid ground
+  {const lp0=pieces[pieces.length-1];if(!lp0.gap&&s-lastPow>(L<=1?150:120)&&RND()<.5&&['straight','curve','scurve','hill'].includes(type)){lastPow=s;const k=POW[Math.floor(RND()*POW.length)];items.push({t:'power',k,s:lp0.s0+lp0.len*.5,u:rnd(-lp0.w*.18,lp0.w*.18)})}}
   // checkpoint every ~130 units, on solid ground
   const lastCheck=items.filter(i=>i.t==='check').pop();const lp=pieces[pieces.length-1];
   if(!lp.gap&&s-(lastCheck?lastCheck.s:0)>130){curT='check';const cp=piece({len:10,w:Math.max(lp.w,w0),railL:true,railR:true});items.push({t:'check',s:cp.s0+5,u:0})}
  }
- const fin=piece({len:34,w:w0+1.4,railL:true,railR:true});items.push({t:'finish',s:fin.s0+14,u:0});
+ // the end: a straight, railed stretch with a glowing ring. The next skyway is joined on right here, so the path never ends
+ const wEnd=w0+1.4,fin=piece({len:30,w:wEnd,railL:true,railR:true});items.push({t:'skygate',s:fin.s0+2,u:0});
  const len=s;
  // sample the ribbon
  const N=Math.ceil(len/DS)+2;
  const S={N,x:new Float32Array(N),z:new Float32Array(N),y:new Float32Array(N),th:new Float32Array(N),k:new Float32Array(N),sl:new Float32Array(N),w:new Float32Array(N),bank:new Float32Array(N),hw:new Float32Array(N),fl:new Uint8Array(N)};
- let x=0,z=0,th=0,pi=0,prevW=pieces[0].w;
+ let x=start?start.x:0,z=start?start.z:0,th=start?start.th:0,pi=0,prevW=pieces[0].w;const y0=start?start.y:0;
  for(let i=0;i<N;i++){const si=i*DS;while(pi<pieces.length-1&&si>=pieces[pi].s0+pieces[pi].len)pi++;const p=pieces[pi];const t=clamp((si-p.s0)/p.len,0,1);
   let y,sl=0;if(p.ramp){y=p.y0+p.ramp*t*t;sl=2*p.ramp*t/p.len}else if(p.dy){y=p.y0+p.dy*ease(t);sl=p.dy*6*t*(1-t)/p.len}else y=p.y0;if(p.gap)sl=0;
   let wv=p.w;const pw=pi>0?pieces[pi-1].w:p.w;const tw=clamp((si-p.s0)/3,0,1);wv=lerp(pw,p.w,ease(tw));
-  S.x[i]=x;S.z[i]=z;S.y[i]=y;S.sl[i]=sl;S.th[i]=th;S.k[i]=p.k;S.w[i]=wv;S.hw[i]=p.split?p.split*ease(clamp((si-p.s0)/4,0,1))*ease(clamp((p.s0+p.len-si)/3,0,1)):0;
+  S.x[i]=x;S.z[i]=z;S.y[i]=y+y0;S.sl[i]=sl;S.th[i]=th;S.k[i]=p.k;S.w[i]=wv;S.hw[i]=p.split?p.split*ease(clamp((si-p.s0)/4,0,1))*ease(clamp((p.s0+p.len-si)/3,0,1)):0;
   // flags: 1 gap, 2 rail left, 4 rail right, 8 ramp
   S.fl[i]=(p.gap?1:0)|(p.railL?2:0)|(p.railR?4:0)|(p.ramp?8:0);
   x+=Math.sin(th)*DS;z-=Math.cos(th)*DS;th+=p.k*DS}
@@ -231,7 +243,7 @@ function genLevel(L){
   // bank smoothed over neighbours so edges stay continuous
   let kk=0,c=0;for(let j=-6;j<=6;j++){const q=clamp(i+j,0,N-1);kk+=S.k[q];c++}S.bank[i]=clamp(kk/c*7,-.26,.26)}
  items.sort((a,b)=>a.s-b.s);items.forEach((it,i)=>{it.id=i;it.got=false});
- return {L,len,pieces,items,S,vBase,w0};
+ return {L,len,pieces,items,S,vBase,w0,wEnd,chained:!!start};
 }
 // read the ribbon at distance s (linear between samples)
 function trackAt(lv,s,o){const S=lv.S;const f=clamp(s/DS,0,S.N-1.001),i=Math.floor(f),t=f-i;
@@ -245,7 +257,7 @@ function worldAt(lv,s,u,h,out){const t=trackAt(lv,s,TA);const c=Math.cos(t.th),s
 /* ---------- state ---------- */
 const GRAV=26,STEER=27,CF=.55;
 let W=1,H=1,DPR=1,QUAL=2;// QUAL 2 high, 1 medium (no bloom extras), 0 low (no bloom)
-const G={state:'title',L:1,lv:null,theme:THEMES[0],themeIdx:0,score:0,hearts:3,combo:0,comboT:0,gems:0,falls:0,levelFalls:0,jumps:0,newBest:false,demo:DEMO,auto:false,idle:false,t:0,levelT:0,clearT:0,reason:'',
+const G={pw:{},jumpBuf:0,duckT:0,next:null,nextWorld:null,prevWorld:null,oldM:null,bestToast:false,state:'title',L:1,lv:null,theme:THEMES[0],themeIdx:0,score:0,hearts:3,combo:0,comboT:0,gems:0,falls:0,levelFalls:0,jumps:0,newBest:false,demo:DEMO,auto:false,idle:false,t:0,levelT:0,clearT:0,reason:'',
  b:{s:4,u:0,Y:0,v:0,vu:0,vy:0,ground:true,air:0,fall:0,roll:0,sq:0,inv:0,boostT:0,lastS:4,hitT:0},check:4,shake:0,kick:0,fovKick:0};
 function loadBest(){try{const j=JSON.parse(localStorage.getItem(BKEY)||'null');if(j&&typeof j.score==='number')return{score:Math.max(0,j.score|0),level:Math.max(0,j.level|0)}}catch(e){}return{score:0,level:0}}
 function saveBest(b){try{localStorage.setItem(BKEY,JSON.stringify(b))}catch(e){}}
@@ -310,10 +322,11 @@ function musicTick(){if(!AC||!musOn)return;const r=ROOTS[G.themeIdx%4],beat=60/1
 
 /* ---------- input: keys, tilt (motion sensor), drag ---------- */
 const keys={};
-const KMAP={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
+const KMAP={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='A')return;const k=KMAP[e.code];
  if(k){keys[k]=true;e.preventDefault();if(G.state==='play')audioInit()}
  if(e.repeat)return;
+ if(G.state==='play'&&(k==='j'||e.code==='Space')){e.preventDefault();G.jumpBuf=.18;return}
  if(e.code==='KeyP'||(e.code==='Escape'&&G.state==='play'&&!fsActive())){if(G.state==='play')pause();else if(G.state==='pause')resume()}
  else if(e.code==='KeyM'){audioInit();setMute(!muted);toast(muted?'Sound off':'Sound on')}
  else if(e.code==='KeyF'){toggleFS()}
@@ -340,30 +353,37 @@ function startTilt(){
   setTimeout(()=>{if(TILT.on&&TILT.n===n0)tiltFallback('none')},1200)};
  const RP=window.DeviceOrientationEvent.requestPermission;
  if(typeof RP==='function'){try{RP.call(window.DeviceOrientationEvent).then(s=>s==='denied'?tiltFallback('denied'):go()).catch(go)}catch(e){go()}}else go()}
-function tiltInput(){if(!TILT.on||TILT.zx===null)return[0,0];const f=(v,dz,full)=>{const a=Math.abs(v);if(a<dz)return 0;return Math.sign(v)*clamp((a-dz)/full,0,1)};
- return[f(TILT.rx-TILT.zx,1.5,16),f(TILT.ry-TILT.zy,4,14)]}
+// tilt: a bigger dead zone and a softer curve, so small wobbles don't steer and big tilts still do
+function tiltInput(){if(!TILT.on||TILT.zx===null)return[0,0];const f=(v,dz,full)=>{const a=Math.abs(v);if(a<dz)return 0;const r=clamp((a-dz)/full,0,1);return Math.sign(v)*(r*.55+r*r*.45)};
+ return[f(TILT.rx-TILT.zx,2.6,19),f(TILT.ry-TILT.zy,4,14)]}
 // touch: drag anywhere to steer in drag mode; in tilt mode, hold anywhere to slow down
 const STICK={on:false,id:null,ox:0,oy:0,x:0,y:0};let holdBrake=false;
+// swipes: a quick flick up jumps, a quick flick down ducks
+const SW={id:null,x:0,y:0,t:0,mv:false};let brakeT=0;
 addEventListener('pointerdown',e=>{if(G.state!=='play'||e.pointerType==='mouse'||e.target.closest('button,a,.ov'))return;audioInit();
- if(ctrlEff==='touch'){STICK.on=true;STICK.id=e.pointerId;STICK.ox=STICK.x=e.clientX;STICK.oy=STICK.y=e.clientY}else holdBrake=true});
+ SW.id=e.pointerId;SW.x=e.clientX;SW.y=e.clientY;SW.t=performance.now();SW.mv=false;
+ if(ctrlEff==='touch'){STICK.on=true;STICK.id=e.pointerId;STICK.ox=STICK.x=e.clientX;STICK.oy=STICK.y=e.clientY}else{clearTimeout(brakeT);brakeT=setTimeout(()=>{if(SW.id!==null&&!SW.mv)holdBrake=true},260)}});
+addEventListener('pointermove',e=>{if(e.pointerId===SW.id&&Math.hypot(e.clientX-SW.x,e.clientY-SW.y)>18)SW.mv=true});
+addEventListener('pointerup',e=>{if(e.pointerId!==SW.id)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y,ms=performance.now()-SW.t;SW.id=null;if(DEBUG)window._sw=[dx,dy,ms];clearTimeout(brakeT);
+ if(G.state==='play'&&ms<650&&Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx)*1.2){if(dy<0)G.jumpBuf=.18;else G.duckT=.85}});
 addEventListener('pointermove',e=>{if(STICK.on&&e.pointerId===STICK.id){STICK.x=e.clientX;STICK.y=e.clientY;
  // let the anchor follow far drags so a swipe back always steers back
  const dx=STICK.x-STICK.ox;if(Math.abs(dx)>70)STICK.ox=STICK.x-Math.sign(dx)*70;const dy=STICK.y-STICK.oy;if(Math.abs(dy)>70)STICK.oy=STICK.y-Math.sign(dy)*70}});
 const endP=e=>{if(STICK.on&&e.pointerId===STICK.id)STICK.on=false;holdBrake=false};
 addEventListener('pointerup',endP);addEventListener('pointercancel',endP);
-function stickInput(){if(!STICK.on)return[0,0];const dx=STICK.x-STICK.ox,dy=STICK.y-STICK.oy;return[Math.abs(dx)<4?0:clamp(dx/55,-1,1),Math.abs(dy)<12?0:clamp(dy/70,-1,1)]}
+function stickInput(){if(!STICK.on)return[0,0];const dx=STICK.x-STICK.ox;return[Math.abs(dx)<4?0:clamp(dx/55,-1,1),0]}
 function applyCtrlUI(){const play=G.state==='play'||G.state==='pause';
  $('ctrlBtn').hidden=!(play&&isTouch);$('ctrlBtn').textContent=ctrlEff==='tilt'?'Tilt: on':'Use tilt';
  $('recBtn').hidden=!(play&&isTouch&&ctrlEff==='tilt');
- $('hint').hidden=!play;$('hint').textContent=isTouch?(ctrlEff==='tilt'?'Tilt to steer · tip forward to speed up · hold to slow':'Drag left or right to steer · up to speed up'):'← → or A D to steer · ↑ speed up · ↓ slow down'}
+ $('hint').hidden=!play;$('hint').textContent=isTouch?(ctrlEff==='tilt'?'Tilt to steer · swipe up to jump · swipe down to duck':'Drag to steer · swipe up to jump · swipe down to duck'):'← → or A D steer · ↑ W Space jump · ↓ S duck'}
 $('ctrlBtn').addEventListener('click',e=>{e.stopPropagation();audioInit();if(ctrlEff==='tilt'){TILT.on=false;ctrlEff='touch';ctrlPref='touch';applyCtrlUI();toast('Drag on. Drag left or right to steer')}else{ctrlPref='tilt';startTilt();toast('Tilt on. Hold your phone comfy')}try{localStorage.setItem(CKEY,ctrlPref)}catch(e){}});
 $('recBtn').addEventListener('click',e=>{e.stopPropagation();tiltRecenter();toast('Tilt recentered')});
 const KI={x:0,y:0};
 function readInput(dt){
  if(G.auto)return autoInput();
- const kx=(keys.r?1:0)-(keys.l?1:0),ky=(keys.d?1:0)-(keys.u?1:0);const kr=1-Math.exp(-dt*(kx?10:14));
+ const kx=(keys.r?1:0)-(keys.l?1:0),ky=0;const kr=1-Math.exp(-dt*(kx?10:14));
  KI.x+=(kx-KI.x)*kr;KI.y+=(ky-KI.y)*(1-Math.exp(-dt*8));let ix=KI.x,iy=KI.y;
- if(ctrlEff==='tilt'){const [tx,ty]=tiltInput();ix+=tx;iy+=ty;if(holdBrake)iy=1}else if(ctrlEff==='touch'){const [sx,sy]=stickInput();ix+=sx;iy+=sy}
+ if(ctrlEff==='tilt'){const [tx,ty]=tiltInput();const k=1-Math.exp(-dt*9);TILT.sx=(TILT.sx||0)+(tx-(TILT.sx||0))*k;ix+=TILT.sx;iy+=ty;if(holdBrake)iy=1}else if(ctrlEff==='touch'){const [sx,sy]=stickInput();ix+=sx;iy+=sy}
  return[clamp(ix,-1,1),clamp(iy,-1,1)]}
 
 /* ---------- autopilot: drives the title screen, the trailer and the tests ---------- */
@@ -389,6 +409,7 @@ function autoInput(){const b=G.b,lv=G.lv;if(!lv)return[0,0];
    if(bestU!==null)tgt=bestU;else iy=.6;break}}
  for(const it of lv.items){if(it.t==='spin'&&it.s>b.s-2&&it.s<b.s+look){const sw=trackAt(lv,it.s,TX).w;tgt=(b.u>=0?1:-1)*(sw/2-BALL_R-.18);break}}
  if(jump){tgt=0;iy=-1}
+ for(const it of lv.items){if(it.s<b.s)continue;if(it.s>b.s+6)break;const d=it.s-b.s;if(it.t==='hurdle'&&d<Math.max(2.2,b.v*.2)&&d>.6)G.jumpBuf=.1;if(it.t==='bar'&&d<4)G.duckT=.35}
  tgt=clamp(tgt,-lim,lim);
  const comp=(b.v*b.v*t0.k*CF-GRAV*Math.sin(t0.bank)*.6)/STEER;
  const ix=clamp((tgt-b.u)*1.5-b.vu*.42+(b.ground?comp:0),-1,1);
@@ -397,13 +418,13 @@ function autoInput(){const b=G.b,lv=G.lv;if(!lv)return[0,0];
 /* ---------- run, levels, physics ---------- */
 function addStar(){STARS++;const k=SKINS.find(x=>x.need===STARS);if(k){(G.unlocked=G.unlocked||[]).push(k.name);toast(`New ball unlocked: ${k.name}!`);sfx.check();saveStars()}else if(STARS%10===0)saveStars()}
 function saveStars(){try{const old=parseInt(localStorage.getItem(TKEY)||'0',10)||0;if(STARS>old)localStorage.setItem(TKEY,String(STARS));else STARS=Math.max(STARS,old)}catch(e){}}
-function newRun(){G.unlocked=[];RND=mulberry((Date.now()^(Math.random()*1e9))&0x7fffffff);G.score=0;G.hearts=3;G.gems=0;G.combo=0;G.falls=0;G.jumps=0;G.newBest=false;G.seedBase=Math.floor(RND()*1e9);loadLevel(1)}
+function newRun(){G.unlocked=[];RND=mulberry((Date.now()^(Math.random()*1e9))&0x7fffffff);G.score=0;G.hearts=3;G.gems=0;G.combo=0;G.falls=0;G.jumps=0;G.newBest=false;G.pw={};G.jumpBuf=0;G.duckT=0;G.bestToast=false;G.seedBase=Math.floor(RND()*1e9);loadLevel(1)}
 function loadLevel(L,forceTheme,seed){G.L=L;G.themeIdx=forceTheme!=null?forceTheme:(L-1)%4;G.theme=THEMES[G.themeIdx];
  RND=mulberry(seed!=null?seed:((G.seedBase||1234)+L*7919));G.lv=genLevel(L);G.levelT=0;G.levelFalls=0;G.check=4;
  const b=G.b;Object.assign(b,{s:4,u:0,v:G.lv.vBase*.55,vu:0,vy:0,ground:true,air:0,fall:0,sq:0,inv:0,boostT:0,lastS:4,hitT:0});b.Y=surfaceY(G.lv,4,0);
- itemPtr=0;buildWorld();hudPaint()}
+ itemPtr=0;G.next=null;if(renderer){disposeAll();makeTextures(G.theme);makeMaterials(G.theme);themeEnvironment(G.theme);world=buildWorld(G.lv,{});placeDeco(G.lv);makeBall();makeParticles()}hudPaint()}
 function levelBanner(){const f=FEATURES[G.L];banner(`Skyway ${G.L}`,G.theme.name,f||'',2.6)}
-function loseHeart(){if(G.demo)return false;G.hearts--;hudPaint();if(G.hearts<=0){setTimeout(()=>{if(G.state==='play')gameOver()},250);return true}return false}
+function loseHeart(){if(G.demo)return false;if(G.pw.shield){G.pw.shield=0;pwPaint();toast('The shield saved you!');return false}G.hearts--;hudPaint();if(G.hearts<=0){setTimeout(()=>{if(G.state==='play')gameOver()},250);return true}return false}
 function startFall(){const b=G.b;if(b.fall>0)return;if(DEBUG){const pc=G.lv.pieces.find(q=>b.s>=q.s0-2&&b.s<q.s0+q.len+2)||{};const t=trackAt(G.lv,b.s,{});(G.fallLog=G.fallLog||[]).push([G.L,b.s|0,pc.type,+b.u.toFixed(2),+t.w.toFixed(1),+t.hw.toFixed(2),t.fl,+b.v.toFixed(1)])}b.fall=.001;b.ground=false;G.combo=0;comboPaint();sfx.fall();G.falls++;G.levelFalls++}
 // pick a sideways spot that stays on solid ground for the next stretch (split lanes!)
 function safeU(lv,s){const t=trackAt(lv,s+8,TX);const cands=[0,1,-1,.5,-.5,1.5,-1.5];for(const c of cands){const u=c*Math.max(t.hw+.9,(t.w/2)*.45);let ok=true;for(let q=s;q<s+16;q+=1)if(!solidAt(lv,q,u)){ok=false;break}if(ok)return u}return 0}
@@ -413,13 +434,41 @@ function respawn(){const b=G.b;const over=loseHeart();if(over){b.fall=0;b.v=0;re
 function completeLevel(){if(G.state!=='play')return;G.state='clear';G.clearT=0;const bonus=300+G.L*100+(G.levelFalls===0?250:0);G.score+=bonus;G.lastBonus=bonus;sfx.clear();
  burstAt(G.b,70,[THEMES[G.themeIdx].edge,THEMES[G.themeIdx].edge2,0xffffff,THEMES[G.themeIdx].gem],9,'star');
  banner(`Skyway ${G.L} done!`,`+${fmt(bonus)} points`,G.levelFalls===0?'No falls bonus!':'',2.2);hudPaint()}
+// ---------- the endless skyway: build the next one ahead, then join it on with no stop ----------
+function prepareNext(){const lv=G.lv;const L=G.L+1;const e=trackAt(lv,lv.len-30,{});const keep=RND;
+ RND=mulberry((G.seedBase||1234)+L*7919);const nx=genLevel(L,{x:e.x,z:e.z,th:e.th,y:e.y,w:lv.wEnd});RND=keep;G.next=nx;
+ if(renderer)G.nextWorld=buildWorld(nx,{skip:30})}
+function remat(group,oldM){const inv=new Map();for(const k in oldM)inv.set(oldM[k],k);group.traverse(o=>{if(o.material&&inv.has(o.material))o.material=M[inv.get(o.material)]})}
+function switchNext(){const lv=G.lv,b=G.b,nx=G.next;if(!nx)return;const off=lv.len-30;
+ const bonus=Math.round((300+G.L*100+(G.levelFalls===0?250:0))*(G.pw.x2>0?2:1));G.score+=bonus;if(!G.idle&&!G.demo){sfx.clear();burstAt(b,50,[G.theme.edge,G.theme.edge2,0xffffff,G.theme.gem],8,'star')}
+ const done=G.L,clean=G.levelFalls===0;
+ G.L=nx.L;G.themeIdx=(G.L-1)%4;G.theme=THEMES[G.themeIdx];
+ if(renderer){disposePrev();const oldM=M;makeTextures(G.theme);makeMaterials(G.theme);themeEnvironment(G.theme);
+  if(G.nextWorld){remat(G.nextWorld.group,oldM);G.nextWorld.gates.forEach(o=>{o.mat.color.copy(M.gateOff.color)})}
+  G.prevWorld=world;G.oldM=oldM;world=G.nextWorld;placeDeco(nx);const tp=trailPts;makeBall();trailPts=tp}
+ G.nextWorld=null;G.lv=nx;G.next=null;b.s-=off;b.lastS-=off;G.check=b.s;itemPtr=0;G.levelT=0;G.levelFalls=0;
+ if(!G.idle&&!G.demo){flash(.25);const f=FEATURES[G.L];banner(`Skyway ${G.L}`,`Skyway ${done} done! +${fmt(bonus)}${clean?' · no falls!':''}`,f||G.theme.name,2.6)}
+ hudPaint()}
+function disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose()});scene.remove(g)}
+function disposePrev(){if(G.prevWorld){disposeGroup(G.prevWorld.group);G.prevWorld=null}if(G.oldM){Object.values(G.oldM).forEach(m=>{if(m&&m.dispose&&!Object.values(M).includes(m))m.dispose()});G.oldM=null}}
+function disposeAll(){disposePrev();if(G.nextWorld){disposeGroup(G.nextWorld.group);G.nextWorld=null}disposeWorld()}
+function givePower(k){const d=PW[k];if(!d)return;if(k==='life'){if(G.hearts<5){G.hearts++;toast('Extra life! +1 heart')}else{G.score+=500;toast('Hearts full: +500 points')}hudPaint()}
+ else if(k==='shield'){G.pw.shield=1;toast('Shield on: one fall is saved')}else{G.pw[k]=d.dur;toast(`${d.name}! ${d.tip}`)}
+ sfx.boost();pwPaint()}
 function shake(a){if(reduceMotion||G.demo)return;G.shake=Math.min(1,G.shake+a)}
 const TB={},TC={};
 function step(dt){
  if(G.state==='clear'){G.clearT+=dt;const b=G.b;b.v*=Math.exp(-dt*1.4);b.s=Math.min(G.lv.len-3,b.s+b.v*dt);b.u*=Math.exp(-dt*2);b.Y=surfaceY(G.lv,b.s,b.u);b.roll+=b.v*dt/BALL_R;
   if(G.clearT>2.2&&!G.veilOn){veil(true);setTimeout(()=>{loadLevel(G.L+1);G.state='play';levelBanner();veil(false);CAM.snap=true;if(AC)musStep=0},480)}return}
  if(G.state!=='play')return;
- const lv=G.lv,b=G.b;G.t+=dt;G.levelT+=dt;
+ const lv=G.lv,b=G.b;
+ // power-up timers run on real time; slow motion slows everything else
+ let pch=false;for(const k of ['magnet','slow','x2','ghost','fly']){if(G.pw[k]>0){G.pw[k]-=dt;if(G.pw[k]<=0){G.pw[k]=0;pch=true}}}if(pch)pwPaint();
+ if(G.pw.slow>0)dt*=.6;
+ G.t+=dt;G.levelT+=dt;if(G.jumpBuf>0)G.jumpBuf-=dt;if(G.duckT>0)G.duckT-=dt;
+ b.duck=(G.duckT>0||(keys.d&&!G.auto))&&b.fall<=0;
+ if(!G.idle){if(!G.next&&b.s>lv.len-170)prepareNext();if(G.next&&b.s>=lv.len-27){switchNext();return}}
+ if(G.prevWorld&&b.s>55)disposePrev();
  if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0){G.combo=0;comboPaint()}}
  if(b.inv>0)b.inv-=dt;if(b.hitT>0)b.hitT-=dt;
  if(b.fall>0){b.fall+=dt;b.vy-=GRAV*dt;b.Y+=b.vy*dt;b.s+=b.v*dt;b.u+=b.vu*dt;b.v*=Math.exp(-dt*.6);b.roll+=b.v*dt/BALL_R;if(b.fall>1.15)respawn();return}
@@ -428,15 +477,22 @@ function step(dt){
  // forward speed: tip forward to speed up, back to slow down; ramps keep you fast enough to clear the gap
  let target=lv.vBase*(1-.38*Math.max(0,iy)+.24*Math.max(0,-iy));
  if(b.boostT>0){b.boostT-=dt;target=Math.max(target,lv.vBase*1.6)}
+ if(b.duck)target*=.86;
  if(t.fl&8||(t.fl&1))target=Math.max(target,lv.vBase*1.02);
  if(b.ground)target-=t.sl*5;
  const rate=b.v<target?(b.v<0?5:1.7):2.6;b.v+=(target-b.v)*(1-Math.exp(-dt*rate));
  if(b.ground&&(t.fl&8))b.v=Math.max(b.v,lv.vBase);
  // sideways: your steering, the outward pull of curves, and the banking that helps you round them
  const ctl=b.ground?1:.5;
- let au=ix*STEER*ctl-b.v*Math.abs(b.v)*t.k*CF*(b.ground?1:.25);
+ // gentler steering on narrow paths for tilt and drag, so small tilts don't throw you off
+ const nar=clamp((t.w-2.3)/2.4,0,1),steerK=ctrlEff==='keys'||G.auto?1:lerp(.62,1,nar);
+ let au=ix*steerK*STEER*ctl-b.v*Math.abs(b.v)*t.k*CF*(b.ground?1:.25);
  if(b.ground)au+=GRAV*Math.sin(t.bank)*.6;
+ // soft edges: near an open edge the ball is eased back toward the middle
+ if(b.ground&&!G.auto){const half=t.w/2,open=b.u<0?!(t.fl&2):!(t.fl&4);if(open&&Math.abs(b.u)>half-1&&Math.sign(b.vu)===Math.sign(b.u)){au-=Math.sign(b.u)*7;b.vu*=Math.exp(-dt*3)}}
  b.vu+=au*dt;b.vu*=Math.exp(-dt*(b.ground?2.4:.5));
+ // jump (swipe up, or up, W or Space)
+ if(G.jumpBuf>0&&b.ground){G.jumpBuf=0;b.ground=false;b.vy=b.v*t.sl+9.6;b.air=0;b.sq=-.3;G.jumps++;if(!G.idle)sfx.jump()}
  const s0=b.s;b.u+=b.vu*dt;b.s+=b.v*dt;
  b.roll+=b.v*dt/BALL_R;
  const t2=trackAt(lv,b.s,TC);
@@ -446,16 +502,20 @@ function step(dt){
   if((t2.fl&2)&&b.u<-half){const imp=-b.vu;b.u=-half;b.vu=Math.abs(b.vu)*.4+.4;if(imp>1.2){sfx.rail(imp/10,-.6);sparks(-1,imp)}}
   if((t2.fl&4)&&b.u>half){const imp=b.vu;b.u=half;b.vu=-Math.abs(b.vu)*.4-.4;if(imp>1.2){sfx.rail(imp/10,.6);sparks(1,imp)}}}
  // height: roll on the surface, fly off lips and crests, land with weight
+ if(G.pw.fly>0){if(b.ground){b.ground=false;b.vy=5}b.air=0}
  const solid=solidAt(lv,b.s,b.u),gy=solid?surfaceY(lv,b.s,b.u):-1e9;
  if(b.ground){
   if(!solid){b.ground=false;b.vy=b.v*t.sl;b.air=0;if(t.fl&8||(trackAt(lv,s0,TB).fl&8)){sfx.jump();G.jumps++;b.sq=-.25}}
   else{const vyNew=b.v*t2.sl,acc=(vyNew-b.vy)/dt;
    if(acc<-GRAV*1.1&&b.v>8){b.ground=false;b.air=0}else{b.Y=gy;b.vy=vyNew}}}
  if(!b.ground){b.vy-=GRAV*dt;b.Y+=b.vy*dt;b.air+=dt;
-  if(solid&&b.Y<=gy){if(b.Y>gy-.7)land(gy,t2);else startFall()}
+  // the flying ball floats over gaps and walls
+  if(G.pw.fly>0){const hov=t2.y-b.u*Math.sin(t2.bank)+1.5;if(b.Y<hov){b.Y=hov;b.vy=Math.max(b.vy,0)+(hov-b.Y)}b.vy=Math.min(b.vy,3);if(Math.abs(b.u)>t2.w/2){b.u=Math.sign(b.u)*t2.w/2;b.vu*=-.3}}
+  else if(solid&&b.Y<=gy){if(b.Y>gy-.7)land(gy,t2);else startFall()}
   else if(b.Y<t2.y-2.6)startFall()}
  // score for distance travelled
- if(b.s>b.lastS){G.score+=(b.s-b.lastS)*(1+G.L*.1);b.lastS=b.s}
+ if(b.s>b.lastS){G.score+=(b.s-b.lastS)*(1+G.L*.1)*(G.pw.x2>0?2:1);b.lastS=b.s}
+ if(!G.bestToast&&!G.demo&&!G.idle&&BEST.score>0&&G.score>BEST.score){G.bestToast=true;toast('New best score! Keep rolling');sfx.check()}
  if(b.sq)b.sq*=Math.exp(-dt*9);
  stepItems(dt);
  if(b.s>=lv.len-2)completeLevel();
@@ -472,10 +532,15 @@ function stepItems(dt){const lv=G.lv,b=G.b;const its=lv.items;if(itemPtr>its.len
  for(let i=itemPtr;i<its.length;i++){const it=its[i];if(it.s>b.s+4)break;
   if(it.t==='spin'){it.ang=it.a+it.sp*G.t}
   const ds=b.s-it.s;
-  if(it.t==='gem'){if(it.got)continue;const gy=surfaceY(lv,it.s,it.u)+.75+it.yo;if(Math.abs(ds)<.95&&Math.abs(b.u-it.u)<.95&&Math.abs(gy-(b.Y+BALL_R))<1.25){it.got=true;G.combo++;G.comboT=2.4;G.gems++;if(!G.idle&&!G.demo)addStar();
-    const m=Math.min(5,1+Math.floor(G.combo/6));G.score+=25*m;sfx.gem(G.combo,clamp(it.u/3,-1,1));burstAt({s:it.s,u:it.u,Y:gy-BALL_R},12,[G.theme.gem,0xffffff],5,'star');comboPaint();hudPaint()}continue}
+  if(it.t==='gem'){if(it.got)continue;const gy=surfaceY(lv,it.s,it.u)+.75+it.yo;const mr=G.pw.magnet>0?3.2:.95;if(Math.abs(ds)<mr&&Math.abs(b.u-it.u)<mr&&Math.abs(gy-(b.Y+BALL_R))<(G.pw.magnet>0?3:1.25)){it.got=true;G.combo++;G.comboT=2.4;G.gems++;if(!G.idle&&!G.demo){addStar();if(it.big){for(let q=0;q<4;q++)addStar();floatTxt('Big star +100')}}
+    const m=Math.min(5,1+Math.floor(G.combo/6));G.score+=(25*m+(it.big?100:0))*(G.pw.x2>0?2:1);sfx.gem(G.combo,clamp(it.u/3,-1,1));burstAt({s:it.s,u:it.u,Y:gy-BALL_R},12,[G.theme.gem,0xffffff],5,'star');comboPaint();hudPaint()}continue}
   if(it.t==='check'){if(!it.got&&ds>0){it.got=true;G.check=Math.max(G.check,it.s);if(!G.demo){sfx.check();toast('Checkpoint saved')}}continue}
   if(it.t==='boost'){if(b.ground&&Math.abs(ds)<it.hl&&Math.abs(b.u-it.u)<it.hw+.2&&b.boostT<.9){b.boostT=1.5;sfx.boost();G.fovKick=1;burstAt(b,14,[G.theme.edge2,0xffffff],6,'dot')}continue}
+  if(it.t==='power'){if(it.got)continue;const py=surfaceY(lv,it.s,it.u)+1;if(Math.abs(ds)<1.2&&Math.abs(b.u-it.u)<1.2&&Math.abs(py-(b.Y+BALL_R))<1.6){it.got=true;burstAt({s:it.s,u:it.u,Y:py-BALL_R},20,[PW[it.k].c,0xffffff],6,'star');if(!G.idle&&!G.demo)givePower(it.k)}continue}
+  if(it.t==='hurdle'||it.t==='bar'){if(G.pw.ghost>0||G.pw.fly>0)continue;const base=surfaceY(lv,it.s,b.u),hb=b.Y-base,top=hb+(b.duck?BALL_R*1.1:BALL_R*2);
+   const hit=it.t==='hurdle'?hb<it.h-.08:(top>it.y0&&hb<it.y1);
+   if(hit&&ds>-(it.hl+BALL_R)&&ds<it.hl){b.s=it.s-it.hl-BALL_R;b.v=-Math.abs(b.v)*.25-1;if(b.hitT<=0){sfx.bonk(.8,clamp(b.u/3,-1,1));shake(.35);b.sq=.25;burstAt(b,10,[0xffffff,G.theme.edge],4,'dot');if(G.combo>0){G.combo=0;comboPaint()}b.hitT=.3;if(!G.demo)toast(it.t==='hurdle'?(isTouch?'Swipe up to jump!':'Jump with ↑, W or Space!'):(isTouch?'Swipe down to duck!':'Duck with ↓ or S!'))}}continue}
+  if((it.t==='block'||it.t==='slider'||it.t==='spin')&&(G.pw.ghost>0||G.pw.fly>0))continue;
   if(it.t==='block'||it.t==='slider'){const ou=obsU(it,G.t);const base=surfaceY(lv,it.s,ou);if(b.Y-base>it.h-.15)continue;
    const du=b.u-ou;const cs=clamp(ds,-it.hl,it.hl),cu=clamp(du,-it.hw,it.hw);let ns=ds-cs,nu=du-cu;let d=Math.hypot(ns,nu);
    if(d<BALL_R){if(d<1e-4){ns=-1;nu=0;d=0}else{ns/=d;nu/=d}const pen=BALL_R-d;b.s+=ns*pen;b.u+=nu*pen;
@@ -608,15 +673,15 @@ function themeEnvironment(th){const u=sky.material.uniforms;u.cTop.value.set(th.
 /* ---------- skyway meshes, built in chunks so the camera only draws what it can see ---------- */
 let world=null;const DUM=new T3.Object3D();
 function disposeWorld(){if(!world)return;world.group.traverse(o=>{if(o.geometry)o.geometry.dispose()});scene.remove(world.group);world=null}
-function buildWorld(){if(!renderer)return;disposeWorld();const lv=G.lv,th=G.theme,S=lv.S;makeTextures(th);makeMaterials(th);themeEnvironment(th);
- const group=new T3.Group();scene.add(group);world={group,gems:null,blocks:null,sliders:null,spins:[],gates:[],pads:[],finish:null};
+function buildWorld(lv,opt){const S=lv.S,skipI=Math.round((opt.skip||0)/DS);
+ const group=new T3.Group();scene.add(group);const world={group,gems:null,blocks:null,sliders:null,spins:[],gates:[],pads:[],finish:null,powers:[],bars:[]};
  const CH=120;
  const lat=(i,u)=>{const c=Math.cos(S.th[i]),sn=Math.sin(S.th[i]),b=Math.sin(S.bank[i]);return[S.x[i]+c*u,S.y[i]-u*b,S.z[i]+sn*u]};
  const nrm=(i)=>{const c=Math.cos(S.th[i]),sn=Math.sin(S.th[i]),b=S.bank[i];return[c*Math.sin(b),Math.cos(b),sn*Math.sin(b)]};
  for(let c0=0;c0<S.N-1;c0+=CH){const c1=Math.min(S.N-1,c0+CH);
   const D={p:[],n:[],uv:[],i:[]},K={p:[],n:[],i:[]},E={p:[],i:[]},E2={p:[],i:[]},Rl={p:[],i:[]};
   const quad=(B,a,b,c,d,na,nb,uva)=>{const o=B.p.length/3;B.p.push(...a,...b,...c,...d);if(B.n)B.n.push(...(na||[0,1,0]),...(na||[0,1,0]),...(nb||na||[0,1,0]),...(nb||na||[0,1,0]));if(uva)B.uv.push(...uva);B.i.push(o,o+1,o+2,o+1,o+3,o+2)};
-  for(let i=c0;i<c1;i++){const j=i+1;if((S.fl[i]|S.fl[j])&1)continue;
+  for(let i=c0;i<c1;i++){const j=i+1;if((S.fl[i]|S.fl[j])&1)continue;if(i<skipI)continue;
    const wi=S.w[i]/2,wj=S.w[j]/2,hi=S.hw[i],hj=S.hw[j],split=hi>.05||hj>.05;const ni=nrm(i),nj=nrm(j);const vi=i*DS/2,vj=j*DS/2;
    const L=[[-wi,-hi,0,0],[hi,wi,0,0]];if(!split)L[0][1]=0,L[1][0]=0;
    // top deck, two halves so a split lane can open a hole in the middle
@@ -637,7 +702,7 @@ function buildWorld(){if(!renderer)return;disposeWorld();const lv=G.lv,th=G.them
   const mesh=(B,mat,hasN,hasUV)=>{if(!B.i.length)return;const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(B.p,3));if(hasN)g.setAttribute('normal',new T3.Float32BufferAttribute(B.n,3));if(hasUV)g.setAttribute('uv',new T3.Float32BufferAttribute(B.uv,2));g.setIndex(B.i);g.computeBoundingSphere();const m=new T3.Mesh(g,mat);group.add(m);return m};
   mesh(D,M.deck,true,true);mesh(K,M.skirt,true);mesh(E,M.edge);mesh(E2,M.edge2);mesh(Rl,M.rail)}
  // rail posts
- const posts=[];for(let i=0;i<S.N;i+=6){if(S.fl[i]&1)continue;if(S.fl[i]&2)posts.push([i,-S.w[i]/2+.06]);if(S.fl[i]&4)posts.push([i,S.w[i]/2-.06])}
+ const posts=[];for(let i=skipI;i<S.N;i+=6){if(S.fl[i]&1)continue;if(S.fl[i]&2)posts.push([i,-S.w[i]/2+.06]);if(S.fl[i]&4)posts.push([i,S.w[i]/2-.06])}
  if(posts.length){const pm=new T3.InstancedMesh(new T3.CylinderGeometry(.045,.06,.5,6),M.post,posts.length);posts.forEach(([i,u],k)=>{const p=lat(i,u);DUM.position.set(p[0],p[1]+.25,p[2]);DUM.rotation.set(0,0,0);DUM.scale.set(1,1,1);DUM.updateMatrix();pm.setMatrixAt(k,DUM.matrix)});group.add(pm)}
  // items
  const its=lv.items,gems=its.filter(i=>i.t==='gem'),blocks=its.filter(i=>i.t==='block'),sl=its.filter(i=>i.t==='slider');
@@ -655,14 +720,35 @@ function buildWorld(){if(!renderer)return;disposeWorld();const lv=G.lv,th=G.them
    const bar=new T3.Mesh(new T3.BoxGeometry(it.len*2,.32,.32),M.block);bar.position.y=.5;const piv=new T3.Group();piv.add(bar);g.add(piv);group.add(g);world.spins.push({it,piv})}
   if(it.t==='boost'||it.t==='arrow'){const m=new T3.Mesh(new T3.PlaneGeometry(it.t==='boost'?it.hw*2:2.2,it.t==='boost'?it.hl*2:2.6),it.t==='boost'?M.boost:M.arrow);m.matrixAutoUpdate=false;
    const mt=place(it,it.u,.03,1,1,1);m.matrix.copy(mt);m.matrix.multiply(new T3.Matrix4().makeRotationX(-Math.PI/2));group.add(m)}
-  if(it.t==='check'||it.t==='finish'){const t=trackAt(lv,it.s,TA);const g=new T3.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=-t.th;const w=t.w/2+.25;
+  if(it.t==='hurdle'){const t=trackAt(lv,it.s,TA);const g=new T3.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=-t.th;g.rotation.z=-t.bank;
+   const wall=new T3.Mesh(new T3.BoxGeometry(t.w,it.h,it.hl*2),M.block);wall.position.y=it.h/2;g.add(wall);const top=new T3.Mesh(new T3.BoxGeometry(t.w+.1,.07,it.hl*2+.06),M.edge2);top.position.y=it.h;g.add(top);group.add(g)}
+  if(it.t==='bar'){const t=trackAt(lv,it.s,TA);const g=new T3.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=-t.th;g.rotation.z=-t.bank;const w=t.w/2+.2;
+   const beam=new T3.Mesh(new T3.BoxGeometry(w*2,it.y1-it.y0,it.hl*2),M.slider);beam.position.y=(it.y0+it.y1)/2;g.add(beam);const glow=new T3.Mesh(new T3.BoxGeometry(w*2,.06,it.hl*2+.05),M.edge);glow.position.y=it.y0;g.add(glow);
+   [-w,w].forEach(x=>{const p=new T3.Mesh(new T3.BoxGeometry(.18,it.y1+.1,.18),M.post);p.position.set(x,(it.y1+.1)/2,0);g.add(p)});group.add(g);world.bars.push(g)}
+  if(it.t==='power'){const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);const sp=new T3.Sprite(powerMat(it.k));sp.scale.set(1.5,1.5,1);sp.position.set(t.x+c*it.u,t.y-it.u*Math.sin(t.bank)+1,t.z+sn*it.u);group.add(sp);world.powers.push({it,sp,y:sp.position.y})}
+  if(it.t==='check'||it.t==='finish'||it.t==='skygate'){const t=trackAt(lv,it.s,TA);const g=new T3.Group();g.position.set(t.x,t.y,t.z);g.rotation.y=-t.th;const w=t.w/2+.25;
    if(it.t==='check'){const mat=M.gateOff.clone();[-w,w].forEach(x=>{const p=new T3.Mesh(new T3.BoxGeometry(.16,3,.16),mat);p.position.set(x,1.5,0);g.add(p)});const top=new T3.Mesh(new T3.BoxGeometry(w*2+.16,.16,.16),mat);top.position.y=3;g.add(top);world.gates.push({it,mat})}
+   else if(it.t==='skygate'){const ring=new T3.Mesh(new T3.TorusGeometry(w+.3,.18,10,48),M.finish);ring.position.y=w*.55;g.add(ring);const ring2=new T3.Mesh(new T3.TorusGeometry(w+.75,.07,8,48),M.edge2);ring2.position.y=w*.55;g.add(ring2);world.finish={g,ring,disc:ring2}}
    else{const ring=new T3.Mesh(new T3.TorusGeometry(w+.3,.18,10,48),M.finish);ring.position.y=w*.55;g.add(ring);const disc=new T3.Mesh(new T3.CircleGeometry(w+.2,40),M.portal);disc.position.y=w*.55;g.add(disc);world.finish={g,ring,disc}}
    group.add(g)}});
- // floating shapes placed along the route
+ if(!opt.skip){}
+ return world}
+// floating shapes placed along the route
+function placeDeco(lv){
  deco.forEach((m,k)=>{for(let i=0;i<m.count;i++){const s=vr(0,lv.len),t=trackAt(lv,s,TA);const side=VR()<.5?-1:1,off=side*vr(12,42);const c=Math.cos(t.th),sn=Math.sin(t.th);
-   m.userData['p'+i]=[t.x+c*off,t.y+vr(-14,16),t.z+sn*off,vr(.6,1.8),vr(-1,1),vr(0,6.28)]}});
- makeBall();makeParticles()}
+   m.userData['p'+i]=[t.x+c*off,t.y+vr(-14,16),t.z+sn*off,vr(.6,1.8),vr(-1,1),vr(0,6.28)]}})}
+// power-up icons: a glowing disc with a simple symbol, drawn in code
+const PWMAT={};function powerMat(k){if(PWMAT[k])return PWMAT[k];const c=mkCanvas(128,128),x=c.getContext('2d');const col=hex(PW[k].c);
+ const g=x.createRadialGradient(64,64,8,64,64,62);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,col);g.addColorStop(.7,hex(PW[k].c,.35));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+ x.strokeStyle='#1a0f33';x.fillStyle='#1a0f33';x.lineWidth=9;x.lineCap='round';x.lineJoin='round';x.beginPath();
+ if(k==='magnet'){x.arc(64,60,18,Math.PI,0,true);x.moveTo(46,60);x.lineTo(46,80);x.moveTo(82,60);x.lineTo(82,80);x.stroke()}
+ else if(k==='shield'){x.moveTo(64,38);x.lineTo(86,46);x.quadraticCurveTo(86,78,64,90);x.quadraticCurveTo(42,78,42,46);x.closePath();x.stroke()}
+ else if(k==='slow'){x.moveTo(48,40);x.lineTo(80,40);x.lineTo(48,88);x.lineTo(80,88);x.closePath();x.stroke()}
+ else if(k==='x2'){x.font='900 40px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('x2',64,66)}
+ else if(k==='ghost'){x.setLineDash([8,9]);x.arc(64,64,22,0,Math.PI*2);x.stroke();x.setLineDash([])}
+ else if(k==='fly'){x.moveTo(40,64);x.quadraticCurveTo(50,44,64,62);x.quadraticCurveTo(78,44,88,64);x.stroke();x.beginPath();x.arc(64,74,8,0,Math.PI*2);x.fill()}
+ else if(k==='life'){x.moveTo(64,88);x.bezierCurveTo(30,64,40,36,64,52);x.bezierCurveTo(88,36,98,64,64,88);x.fill()}
+ PWMAT[k]=new T3.SpriteMaterial({map:tex(c),transparent:true,depthWrite:false});return PWMAT[k]}
 
 /* ---------- Chamki the ball, its glow, shadow and trail ---------- */
 let ball=null,shell,halo,shadowM,poolM,trail,trailPts=[];const BQ=new T3.Quaternion();
@@ -728,8 +814,9 @@ function render(dt){if(!renderer)return;const lv=G.lv,b=G.b,th=G.theme;const tt=
  const tb=trackAt(lv,b.s,TA);const Fx=Math.sin(tb.th),Fz=-Math.cos(tb.th),Rx=Math.cos(tb.th),Rz=Math.sin(tb.th);
  const vx=Fx*b.v+Rx*b.vu,vz=Fz*b.v+Rz*b.vu,vl=Math.hypot(vx,vz);
  if(vl>.01&&dt>0){AX.set(-vz,0,vx).normalize();QA.setFromAxisAngle(AX,vl*dt/BALL_R);ball.quaternion.premultiply(QA)}
- const sxz=1+Math.max(0,sq)*.35-Math.min(0,sq)*.1,syy=1-Math.max(0,sq)*.45+Math.max(0,-sq)*.3;ball.scale.set(sxz,syy,sxz);
- const blink=b.inv>0&&Math.floor(b.inv*10)%2===0;ball.visible=shell.visible=!blink||G.state!=='play';
+ let sxz=1+Math.max(0,sq)*.35-Math.min(0,sq)*.1,syy=1-Math.max(0,sq)*.45+Math.max(0,-sq)*.3;if(b.duck){syy*=.55;sxz*=1.22;ball.position.y=b.Y+BALL_R*.58}ball.scale.set(sxz,syy,sxz);
+ {const gh=G.pw.ghost>0;if(M.ball.userData.gh!==gh){M.ball.userData.gh=gh;if(M.ball.userData.op0==null)M.ball.userData.op0=M.ball.opacity;M.ball.transparent=gh||M.ball.userData.tr0===true;if(M.ball.userData.tr0==null)M.ball.userData.tr0=false;M.ball.opacity=gh?.35:M.ball.userData.op0;M.ball.needsUpdate=true;shell.visible=shell.visible&&!gh}}
+ const blink=b.inv>0&&Math.floor(b.inv*10)%2===0;ball.visible=shell.visible=!blink||G.state!=='play';if(G.pw.ghost>0)shell.visible=false;
  shell.position.copy(ball.position);shell.scale.copy(ball.scale);halo.position.copy(ball.position);
  const glow=1+(b.boostT>0?.6:0)+(G.comboT>0?Math.min(.5,G.combo*.04):0);halo.scale.setScalar(1.9*glow);M.halo.opacity=.2+.05*Math.sin(tt*6);
  ballLight.position.set(WP.x,by+.6,WP.z);ballLight.intensity=1.15*glow;
@@ -747,10 +834,11 @@ function render(dt){if(!renderer)return;const lv=G.lv,b=G.b,th=G.theme;const tt=
  // items near the ball: spinning stars, sliding blocks, turning bars, gates
  const gl=world.gemList;let gch=false;for(let k=0;k<gl.length;k++){const it=gl[k];if(it.s<b.s-6||it.s>b.s+140){if(it.got&&!it.hid){it.hid=1;DUM.scale.setScalar(0);DUM.updateMatrix();world.gems.setMatrixAt(k,DUM.matrix);gch=true}continue}
   const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);let sc=1;if(it.got){it.gt=(it.gt||0)+dt;sc=Math.max(0,1-it.gt*5)}
-  DUM.position.set(t.x+c*it.u,t.y-it.u*Math.sin(t.bank)+.75+it.yo+Math.sin(tt*3+it.s)*.12+(it.got?it.gt*3:0),t.z+sn*it.u);DUM.rotation.set(0,tt*2.4+it.s,0);DUM.scale.setScalar(sc*(1+.08*Math.sin(tt*5+it.s)));DUM.updateMatrix();world.gems.setMatrixAt(k,DUM.matrix);gch=true}
+  DUM.position.set(t.x+c*it.u,t.y-it.u*Math.sin(t.bank)+.75+it.yo+Math.sin(tt*3+it.s)*.12+(it.got?it.gt*3:0),t.z+sn*it.u);DUM.rotation.set(0,tt*2.4+it.s,0);DUM.scale.setScalar(sc*(it.big?1.9:1)*(1+.08*Math.sin(tt*5+it.s)));DUM.updateMatrix();world.gems.setMatrixAt(k,DUM.matrix);gch=true}
  if(gch)world.gems.instanceMatrix.needsUpdate=true;
  if(world.sliders){world.sliderList.forEach((it,k)=>{const ou=obsU(it,G.t);const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);DUM.position.set(t.x+c*ou,t.y-ou*Math.sin(t.bank)+it.h/2,t.z+sn*ou);DUM.rotation.set(0,-t.th,0);DUM.rotateZ(-t.bank);DUM.scale.set(it.hw*2,it.h,it.hl*2);DUM.updateMatrix();world.sliders.setMatrixAt(k,DUM.matrix)});world.sliders.instanceMatrix.needsUpdate=true}
  world.spins.forEach(o=>{const a=o.it.a+o.it.sp*G.t;o.piv.rotation.y=Math.PI/2-a});
+ world.powers.forEach(o=>{if(o.it.got){o.sp.visible=false;return}o.sp.position.y=o.y+Math.sin(tt*3+o.it.s)*.18;const k=1.4+.12*Math.sin(tt*5);o.sp.scale.set(k,k,1)});
  world.gates.forEach(o=>{if(o.it.got&&!o.on){o.on=true;o.mat.color.copy(M.gateOn.color)}});
  if(world.finish){world.finish.disc.rotation.z=tt;M.portal.opacity=.4+.2*Math.sin(tt*3);world.finish.ring.scale.setScalar(1+.03*Math.sin(tt*4))}
  TEX.chev.offset.y=-(tt*1.6%1);
@@ -776,7 +864,8 @@ let bannerT=0;function banner(a,b,c,dur){if(G.idle||G.demo)return;$('bn1').textC
 function floatTxt(s){if(G.idle||G.demo)return;const e=document.createElement('div');e.textContent=s;e.style.cssText='position:fixed;left:50%;top:40%;transform:translate(-50%,0);z-index:6;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 12px #3ff3ff,0 0 3px #fff;pointer-events:none;transition:transform .9s ease-out,opacity .9s;white-space:nowrap';document.body.appendChild(e);requestAnimationFrame(()=>{e.style.transform='translate(-50%,-60px)';e.style.opacity='0'});setTimeout(()=>e.remove(),1000)}
 function veil(on){G.veilOn=on;$('veil').classList.toggle('on',on)}
 function flash(a){const e=$('flash');e.style.transition='none';e.style.opacity=a;requestAnimationFrame(()=>{e.style.transition='opacity .6s';e.style.opacity=0})}
-function hudPaint(){$('hScore').textContent=fmt(G.score);$('hSub').textContent=`Skyway ${G.L} · Best ${fmt(Math.max(BEST.score,G.score))}`;$('hHearts').textContent='💖'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(Math.max(0,3-G.hearts))}
+function hudPaint(){$('hScore').textContent=fmt(G.score);$('hSub').textContent=`Skyway ${G.L} · Best ${fmt(Math.max(BEST.score,G.score))}`;$('hHearts').textContent='💖'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(Math.max(0,3-G.hearts));pwPaint()}
+function pwPaint(){const e=$('hPw');if(!e)return;let h='';for(const k of ['shield','magnet','slow','x2','ghost','fly']){const v=G.pw[k];if(!v)continue;h+=`<span style="color:${hex(PW[k].c)}">${PW[k].name}${k==='shield'?'':' '+Math.ceil(v)}</span>`}e.innerHTML=h}
 function comboPaint(){const m=Math.min(5,1+Math.floor(G.combo/6));const e=$('combo');if(m>=2&&G.comboT>0){e.textContent=`Sparkle chain x${m}`;e.classList.add('on')}else e.classList.remove('on')}
 const FS_ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
 function fsDocs(){const ds=[document];try{if(window.parent!==window&&window.parent.document)ds.push(window.parent.document)}catch(e){}return ds}
@@ -795,11 +884,11 @@ function bestHTML(){return BEST.score?`<div class="bestline" id="bestLine">Best:
 function skinsHTML(){const next=SKINS.find(x=>x.need>STARS);return `<div class="skins">${SKINS.map(k=>{const ok=STARS>=k.need;return `<button class="sk${k===SKIN?' on':''}" data-skin="${k.id}" ${ok?'':'disabled'} aria-label="${ok?'Use the '+k.name+' ball':k.name+' ball, unlocks at '+k.need+' stars'}"><i style="background:radial-gradient(circle at 35% 30%,#fff 0,${hex(k.a)} 30%,${hex(k.b)} 75%,#0a0720 100%)"></i>${ok?k.name:'🔒 '+k.need}</button>`}).join('')}</div>
  <div class="skl">✨ ${fmt(STARS)} stars collected${next?` · next ball at ${next.need}`:' · every ball unlocked!'}</div>`}
 function showTitle(){G.state='title';hudShow(false);if(!G.lv){loadLevel(1,0,4242)}G.auto=true;
- const ctl=isTouch?`<div class="keys"><span>Tilt your phone to steer</span><span>Tip it forward to speed up</span><span>Or switch to drag controls</span></div>`:
- `<div class="keys"><span><kbd>← →</kbd><kbd>A D</kbd> steer</span><span><kbd>↑</kbd> faster</span><span><kbd>↓</kbd> slower</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> sound</span><span><kbd>F</kbd> full screen</span></div>`;
+ const ctl=isTouch?`<div class="keys"><span>Tilt your phone to steer</span><span>Swipe up to jump</span><span>Swipe down to duck</span></div>`:
+ `<div class="keys"><span><kbd>← →</kbd><kbd>A D</kbd> steer</span><span><kbd>↑</kbd><kbd>W</kbd><kbd>Space</kbd> jump</span><span><kbd>↓</kbd><kbd>S</kbd> duck</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> sound</span><span><kbd>F</kbd> full screen</span></div>`;
  show(`<span class="tag">An endless neon tilt-and-roll skyway</span><h1>Chamki Gola</h1>
  <p>Roll Chamki, a glowing glass ball, along skyways floating among the stars. Tilt to steer, leap the gaps, slip past the blocks and reach the glowing ring. Every skyway is longer and faster. How far can you go?</p>
- <div class="how"><div><b>✨</b>Chain sparkle stars for big points</div><div><b>🚀</b>Ramps fling you over gaps</div><div><b>💖</b>Three hearts. Don't fall off!</div></div>
+ <div class="how"><div><b>✨</b>Chain sparkle stars for big points</div><div><b>🧲</b>Grab power-ups: magnet, shield, slow motion, double score, invisible ball, flying ball and extra lives</div><div><b>♾️</b>The skyway never ends. Every run can beat your best</div></div>
  ${ctl}${skinsHTML()}<button class="big" data-act="start" data-go>Let's roll!</button><br>${bestHTML()}<br>${CREDIT}`,()=>act('start'))}
 function startGame(){hide();G.auto=false;newRun();G.state='play';hudShow(true);hudPaint();levelBanner();CAM.snap=true;
  if(isTouch&&ctrlPref==='tilt')startTilt();else if(isTouch){ctrlEff='touch';applyCtrlUI()}
@@ -809,7 +898,7 @@ function gameOver(){saveStars();G.state='over';G.auto=true;hudShow(false);musicS
  if(G.newBest){sfx.best();burstAt(G.b,60,[0xffe14a,0xff4fd8,0x3ff3ff,0xffffff],9,'star')}else sfx.over();
  const gap=prev-sc;const nudge=!G.newBest&&gap>0&&gap<prev*.35?`<p class="mut">Only <b style="color:#bdfcff">${fmt(gap)}</b> points short of your best. One more go?</p>`:'<p class="mut">Tip: glowing pads give a speed boost, and ramps need speed to clear the gap.</p>';
  const b=G.b;b.fall=0;b.s=G.check+1;b.u=0;b.v=G.lv.vBase*.6;b.vu=0;b.ground=true;b.Y=surfaceY(G.lv,b.s,0);CAM.snap=true;
- show(`<h2>Chamki needs a rest</h2><p class="mut" style="margin-top:0">Three tumbles off the skyway. Shake it off and roll again!</p>${G.newBest?'<div class="newbest" id="newBest">New best!</div>':''}
+ show(`<h2>Chamki needs a rest</h2><p class="mut" style="margin-top:0">Out of hearts on Skyway ${G.L}. Shake it off and roll again!</p>${G.newBest?'<div class="newbest" id="newBest">New best!</div>':''}
  <div class="stats"><div class="wide"><b id="finalScore">${fmt(sc)}</b><span>points</span></div><div><b id="finalLevel">${G.L}</b><span>skyway</span></div><div><b>${G.gems}</b><span>stars</span></div><div><b>${G.jumps}</b><span>jumps</span></div></div>
  ${(G.unlocked&&G.unlocked.length)?`<p style="color:#bdfcff;font-weight:700">New ball unlocked: ${G.unlocked.join(', ')}! Pick it on the main menu.</p>`:''}${bestHTML()}${nudge}<div class="skl">✨ ${fmt(STARS)} stars collected${(()=>{const n=SKINS.find(x=>x.need>STARS);return n?` · ${n.need-STARS} more for the ${n.name} ball`:''})()}</div><button class="big" data-act="start" data-go>Play again</button><br><button class="alt" data-act="menu">Main menu</button><br>${CREDIT}`,()=>act('start'))}
 function pause(){if(G.state!=='play')return;saveStars();G.state='pause';for(const k in keys)keys[k]=false;STICK.on=false;holdBrake=false;applyCtrlUI();
@@ -833,7 +922,7 @@ function stepIdle(dt){if(!G.auto||!G.lv)return;const b=G.b;if(b.s>G.lv.len-40){l
  const s=G.state;G.state='play';G.idle=true;const d=G.demo;G.demo=true;const sc=G.score,hr=G.hearts,gm=G.gems,cb=G.combo;step(dt);if(G.state==='clear')G.state='play';G.score=sc;G.hearts=hr;G.gems=gm;G.combo=cb;G.demo=d;G.idle=false;G.state=s}
 
 /* ---------- test hooks (?debug) and trailer mode (?demo) ---------- */
-if(DEBUG)window.CG={G,get best(){return BEST},keys,TILT,auto:v=>{G.auto=!!v},
+if(DEBUG)window.CG={G,get best(){return BEST},keys,TILT,givePower,renderer:()=>renderer,get world(){return world},auto:v=>{G.auto=!!v},
  skip:L=>{loadLevel(L);G.state='play';hudShow(true);hudPaint();CAM.snap=true},toS:s=>{const b=G.b;b.s=s;b.lastS=s;b.Y=surfaceY(G.lv,s,b.u);b.ground=true;CAM.snap=true},
  kill:()=>{G.hearts=1;startFall()},quality:()=>QUAL,setQ:q=>{QUAL=q;resize()},ctrl:()=>ctrlEff,tilt:()=>tiltInput(),frameCost:()=>{const t0=performance.now();render(1/60);return performance.now()-t0},solidAt:(s,u)=>solidAt(G.lv,s,u),sim:sec=>{const n=Math.round(sec*120);for(let i=0;i<n;i++){step(1/120);if(G.state!=='play')break}return{s:G.b.s,len:G.lv.len,falls:G.falls,state:G.state,L:G.L,hearts:G.hearts}}};
 if(DEMO){addEventListener('message',e=>{const d=e.data;if(d&&d.cg==='pause'){G.demoPause=!!d.on;return}if(!d||d.cg!=='scene')return;loadLevel(d.level||1,d.theme,d.seed||7);
