@@ -75,6 +75,10 @@ html.games-no-scroll, html.games-no-scroll body { overflow: hidden; }
 .games-cover-failed .games-cover-icon { display: block; }
 .games-cover-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(11, 15, 25, 0.72) !important; color: #fff !important; border-color: transparent !important; font-family: 'Outfit', sans-serif; backdrop-filter: blur(4px); }
 .games-card-soon .games-cover img { filter: grayscale(0.4); }
+/* "New" badge on the newest games (games.js decides which) */
+.games-new-badge { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 4px 12px; border-radius: 999px; background: var(--accent-gradient); color: #fff; font: 700 0.78rem/1.2 'Outfit', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85); animation: games-new-pop 2.4s ease-in-out infinite; }
+@keyframes games-new-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .games-new-badge { animation: none; } }
 
 /* Device icon beside Play now: shows whether a game is best on mobile, computer or both. */
 .games-play-wrap { display: inline-flex; align-items: center; gap: 8px; }
