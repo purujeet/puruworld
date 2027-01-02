@@ -12,12 +12,13 @@
 #
 # See HIDE_BULK_POSTS and PUBLISH_UNLISTED_POSTS in generator.py.
 
-# Original tutorials from 2018 and 2020
-/2018/02/part-2-making-game-in-python-pygame.html
-/2018/03/installing-module-in-python-pygame.html
-/2018/03/part-3-gaming-in-python-pygame.html
-/2018/03/make-your-own-tictactoe-game-in-android.html
-/2018/03/house-expense.html
-/2018/03/using-cardview-in-your-app-for-list.html
-/2018/03/using-custom-font-for-your-app-in.html
-/2020/06/how-to-solve-error-microsoft-visual-c.html
+# Original tutorials from 2018 and 2020. Taken off on 2 January 2027 so the site focuses on
+# games and tools; remove the # in front of a line to bring that post back.
+# /2018/02/part-2-making-game-in-python-pygame.html
+# /2018/03/installing-module-in-python-pygame.html
+# /2018/03/part-3-gaming-in-python-pygame.html
+# /2018/03/make-your-own-tictactoe-game-in-android.html
+# /2018/03/house-expense.html
+# /2018/03/using-cardview-in-your-app-for-list.html
+# /2018/03/using-custom-font-for-your-app-in.html
+# /2020/06/how-to-solve-error-microsoft-visual-c.html

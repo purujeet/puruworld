@@ -52,13 +52,12 @@
     <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; text-align: left;">
       <!-- Welcome message -->
       <div class="msg bubble-bot">
-        Hi! I am the PuruWorld guide. Ask me to find a game, a tool or a tutorial on puruworld.
+        Hi! I am the PuruWorld guide. Ask me to find a game or a tool on puruworld.
       </div>
     </div>
 
     <!-- Suggestions Container -->
     <div id="chat-suggestions" class="chat-suggestions-panel" style="padding: 10px 15px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start;">
-      <button class="suggest-chip" onclick="handleSuggestion('Hi, what are the latest blog articles?')">Latest Blogs</button>
       <button class="suggest-chip" onclick="handleSuggestion('What tools do you have?')">Web Tools</button>
       <button class="suggest-chip" onclick="handleSuggestion('What games can I play?')">Play Games</button>
     </div>
@@ -316,7 +315,7 @@
 
       // Welcomes
       if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('greetings')) {
-        return "Hello! 😊 Welcome to PuruWorld. I can help you find games, developer tools and tutorials. What are you looking for today?";
+        return "Hello! 😊 Welcome to PuruWorld. I can help you find games and developer tools. What are you looking for today?";
       }
 
       // Play Games
@@ -381,7 +380,7 @@
         return html;
       }
 
-      return "I couldn't find any specific articles matching that query. Try typing keywords like 'boundaries', 'income', 'workout', 'games', 'videos', or 'pdf'!";
+      return "I couldn't find anything for that. Try words like 'games', 'tools', 'pdf' or 'json'!";
     }
   });
 </script>

@@ -1569,3 +1569,11 @@
 2026-04-07	/2026/04/how-to-establish-healthy-boundaries-in.html	How to Establish Healthy Boundaries in Relationships
 2026-04-04	/2026/04/how-to-start-successful-online-course.html	How to Start a Successful Online Course Business for Families
 2026-04-06	/2026/04/how-to-start-successful-video.html	How to Start a Successful Video Production Agency
+2018-02-28	/2018/02/part-2-making-game-in-python-pygame.html	Part 2 : Making a game in python || pygame  (own tutorial, removed later on 2027-01-02)
+2018-03-07	/2018/03/installing-module-in-python-pygame.html	Part 1: Make your own game in Python  (own tutorial, removed later on 2027-01-02)
+2018-03-07	/2018/03/part-3-gaming-in-python-pygame.html	Part 3 || Gaming in python || pygame  (own tutorial, removed later on 2027-01-02)
+2018-03-07	/2018/03/make-your-own-tictactoe-game-in-android.html	Make your own tic-tac-toe game on Android  (own tutorial, removed later on 2027-01-02)
+2018-03-09	/2018/03/house-expense.html	House expense app   (own tutorial, removed later on 2027-01-02)
+2018-03-21	/2018/03/using-cardview-in-your-app-for-list.html	Using cardview in your app for list  (own tutorial, removed later on 2027-01-02)
+2018-03-16	/2018/03/using-custom-font-for-your-app-in.html	Using custom font for your app in android studio  (own tutorial, removed later on 2027-01-02)
+2020-06-26	/2020/06/how-to-solve-error-microsoft-visual-c.html	How to Solve error: Microsoft Visual C++ 14.0 is required. while installing modules in python.  (own tutorial, removed later on 2027-01-02)

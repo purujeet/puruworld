@@ -43,14 +43,6 @@
         </a>
       </div>
       
-      <!-- Top Line Search Box -->
-      <div class="header-search-box-wrapper" id="header-search-container" style="position: relative; flex-grow: 1;">
-        <span class="search-icon" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; align-items: center;">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        </span>
-        <input type="text" id="search-box" class="search-box" placeholder="Search..." style="width: 100%; padding: 8px 36px 8px 36px; border: 1px solid var(--border-color); border-radius: 20px; background-color: var(--bg-secondary); color: var(--text-primary); font-size: 0.88rem; outline: none; transition: all 0.2s;">
-        <span class="clear-icon" id="clear-search-icon" onclick="resetFilters()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); cursor: pointer; display: none; font-size: 16px; font-weight: bold;">&times;</span>
-      </div>
     </div>
     
     <nav class="nav-links" style="display: flex; align-items: center; gap: 20px; flex-shrink: 0;">
@@ -902,13 +894,12 @@
     <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; text-align: left;">
       <!-- Welcome message -->
       <div class="msg bubble-bot">
-        Hi! I am the PuruWorld guide. Ask me to find a game, a tool or a tutorial on puruworld.
+        Hi! I am the PuruWorld guide. Ask me to find a game or a tool on puruworld.
       </div>
     </div>
 
     <!-- Suggestions Container -->
     <div id="chat-suggestions" class="chat-suggestions-panel" style="padding: 10px 15px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start;">
-      <button class="suggest-chip" onclick="handleSuggestion('Hi, what are the latest blog articles?')">Latest Blogs</button>
       <button class="suggest-chip" onclick="handleSuggestion('What tools do you have?')">Web Tools</button>
       <button class="suggest-chip" onclick="handleSuggestion('What games can I play?')">Play Games</button>
     </div>
@@ -1166,7 +1157,7 @@
 
       // Welcomes
       if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('greetings')) {
-        return "Hello! 😊 Welcome to PuruWorld. I can help you find games, developer tools and tutorials. What are you looking for today?";
+        return "Hello! 😊 Welcome to PuruWorld. I can help you find games and developer tools. What are you looking for today?";
       }
 
       // Play Games
@@ -1231,7 +1222,7 @@
         return html;
       }
 
-      return "I couldn't find any specific articles matching that query. Try typing keywords like 'boundaries', 'income', 'workout', 'games', 'videos', or 'pdf'!";
+      return "I couldn't find anything for that. Try words like 'games', 'tools', 'pdf' or 'json'!";
     }
   });
 </script>

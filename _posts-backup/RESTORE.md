@@ -1,17 +1,18 @@
 # Backup of the posts taken off puruworld.com
 
 On 2 January 2027, 1,570 posts were taken off the live site to help with Google AdSense approval
-("low value content"). Nothing was thrown away. This folder keeps every one of them, exactly as
+("low value content"). Later that day the last 8 posts (your own 2018 and 2020 tutorials) came off
+too, so the site focuses on games and tools. Nothing was thrown away. This folder keeps every one of them, exactly as
 it was published before any AdSense changes.
 
 GitHub Pages doesn't publish folders whose names start with `_`, so nothing in here is on the live site.
 
 ## What's in this folder
 
-- `2018/` to `2026/`: the 1,570 removed post pages, in the same folders and with the same file
+- `2018/` to `2026/`: all 1,578 removed post pages, in the same folders and with the same file
   names they had on the site.
 - `removed-posts.txt`: one line per removed post, with its date, address and title. Posts that
-  had the same title as another post are marked.
+  had the same title as another post are marked, and so are the 8 tutorials.
 - `posts-metadata-full.js`: the full post list from before the change (1,578 posts), which the
   homepage, search and assistant used.
 
@@ -19,8 +20,9 @@ GitHub Pages doesn't publish folders whose names start with `_`, so nothing in h
 
 This way the post is rebuilt with the site's current look, header and footer.
 
-1. Open `indexed-posts.txt` in the repository root.
-2. Add the post's address on a new line, for example `/2024/05/5g-impact.html`. A line ending in
+1. Open `indexed-posts.txt` in the repository root. The 8 tutorials are already there with a
+   `#` in front: remove the `#` to bring one back.
+2. For any other post, add its address on a new line, for example `/2024/05/5g-impact.html`. A line ending in
    `/` brings back a whole folder, for example `/2025/03/`.
 3. Run `python3 deploy.py` on your computer as usual. The post is rebuilt from your Blogger export
    (the `Blogs/` folder), listed on the homepage and in search, and added to the sitemap.
