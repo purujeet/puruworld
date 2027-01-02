@@ -2234,7 +2234,7 @@ const allApps = [
   },
   {
     title: "Local Barter & Swap",
-    description: "Post listings and swap goods or services locally without money on this decentralized barter platform.",
+    description: "Try out a local barter board for swapping goods or services without money. Listings are saved only in your own browser for now.",
     url: "Barter-platform/index.html",
     icon: "swap_horiz",
     tag: "Web App",
@@ -3749,7 +3749,8 @@ def render_home_games(games, limit=8):
 # fake likes, which AdSense doesn't allow next to ads. They stay on YouTube; see
 # _posts-backup/hidden-videos.txt. Remove a word here to show that video again.
 HIDDEN_VIDEO_KEYWORDS = ['extratorrent', 'unlimited likes', 'road rash', 'roadrash', 'gta vice city',
-                         'play station games on pc', 'speed in idm']
+                         'play station games on pc', 'speed in idm', 'instagram picture', 'insta dp',
+                         'deleted whatsapp messages']
 
 # Topics for the "All videos by topic" list on the Videos page, in order. A video goes
 # under the first topic with a word that appears as a whole word in its title; the rest

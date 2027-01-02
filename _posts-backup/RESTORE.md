@@ -48,6 +48,6 @@ The git history also has every file: the commit before this change is a full cop
 
 ## Videos left off the Videos page
 
-Nine YouTube videos are left off the site's Videos page (they're still on YouTube). They're
+Twelve YouTube videos are left off the site's Videos page (they're still on YouTube). They're
 listed in `hidden-videos.txt`, with full details in `hidden-videos.json`. To show one again,
 remove the matching word from `HIDDEN_VIDEO_KEYWORDS` in `generator.py` and run `deploy.py`.

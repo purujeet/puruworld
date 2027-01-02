@@ -144,14 +144,6 @@ window.videosData = [
     "category": "Others"
   },
   {
-    "id": "h7iplPyOXIg",
-    "title": "How to see deleted whatsapp messages on the phone",
-    "views": "257 views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/h7iplPyOXIg/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
     "id": "_FDFo_5bqbE",
     "title": "Free software and hardware promotions",
     "views": "286 views",
@@ -390,22 +382,6 @@ window.videosData = [
     "timeAgo": "8 years ago",
     "thumbnail": "https://i.ytimg.com/vi/AwesvxJkTAU/hqdefault.jpg",
     "category": "Coding & Tech"
-  },
-  {
-    "id": "Fyc6MPAVT5M",
-    "title": "How to see insta DP full size in mobile",
-    "views": "144 views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/Fyc6MPAVT5M/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
-    "id": "2BaY1FBTXTU",
-    "title": "How to view and Download Instagram Picture in Full Size...",
-    "views": "65 views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/2BaY1FBTXTU/hqdefault.jpg",
-    "category": "Others"
   },
   {
     "id": "tc72Kteyn1Q",
