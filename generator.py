@@ -3743,6 +3743,72 @@ def render_home_games(games, limit=8):
       </a>""")
   return '\n'.join(cards)
 
+# --- Videos page text (added Jan 2027 for AdSense) ---
+# Videos whose titles match these words are left off the site: they're about downloading
+# from piracy sites or getting fake likes, which AdSense doesn't allow next to ads.
+HIDDEN_VIDEO_KEYWORDS = ['extratorrent', 'unlimited likes', 'download road rash']
+
+# Topics for the "All videos by topic" list on the Videos page, in order. A video goes
+# under the first topic with a word that appears as a whole word in its title; the rest
+# go under the last one.
+VIDEO_TOPICS = [
+  ('Gaming', 'Gameplay clips, including Call of Duty Mobile matches and a Wukong final boss fight.',
+   ['wukong', 'cod', 'call of duty', 'clutch', 'match', 'gta', 'road rash', 'roadrash', 'play station', 'rubics', 'ace']),
+  ('Salesforce', 'Salesforce basics, step by step: creating custom objects and fields, and adding fields to a page layout.',
+   ['salesforce']),
+  ('AI series', 'A short AI series: building a language translator and doing sentiment analysis.',
+   ['ai series']),
+  ('Python', 'Python lessons for beginners, some in Hindi, and a series on making a game with pygame.',
+   ['python', 'pygame']),
+  ('Java, C and MySQL', 'Early programming tutorials: small core Java projects like a music player and a countdown timer, C basics and MySQL.',
+   ['java', 'mysql', 'c program', 'hello world', 'turboc', 'c++', 'command prompt', 'mp3player']),
+  ('Android apps', 'Android app tutorials, from Android Studio basics (some in Hindi) to dialogs, effects and small complete apps like a house expense tracker.',
+   ['android', 'app', 'splash screen', 'toast', 'web browser for mobile']),
+  ('Tech news and reviews', 'Tech news roundups, keynote summaries and phone reviews.',
+   ['keynote', 'smartphones', 'redmi', 'news', 'jio', 'google i o', 'build 2018']),
+  ('Tips and how-tos', 'Handy tips for phones, computers and Linux.', []),
+]
+
+def is_hidden_video(video):
+  title = (video.get('title') or '').lower()
+  return any(k in title for k in HIDDEN_VIDEO_KEYWORDS)
+
+def load_existing_videos(path='videos-metadata.js'):
+  try:
+    with open(path, 'r', encoding='utf-8') as f:
+      src = f.read()
+    return json.loads(src[src.index('['):src.rindex(']') + 1])
+  except Exception:
+    return []
+
+def render_videos_by_topic(videos):
+  """Plain HTML list of every video grouped by topic, so the Videos page has text of its own."""
+  groups = {name: [] for name, _, _ in VIDEO_TOPICS}
+  def has_word(title, word):
+    return re.search(r'(?<![a-z0-9])' + re.escape(word) + r'(?![a-z0-9])', title) is not None
+  for v in videos:
+    title = (v.get('title') or '').lower()
+    for name, _, words in VIDEO_TOPICS:
+      if not words or any(has_word(title, w) for w in words):
+        groups[name].append(v)
+        break
+  parts = []
+  for name, intro, _ in VIDEO_TOPICS:
+    items = groups[name]
+    if not items:
+      continue
+    lis = '\n'.join(
+      f'          <li><a href="https://www.youtube.com/watch?v={_esc(v.get("id"))}" target="_blank" rel="noopener">{_esc(v.get("title"))}</a></li>'
+      for v in items)
+    parts.append(f"""      <section class="video-topic" style="margin-bottom: 28px;">
+        <h3 style="margin-bottom: 6px;">{_esc(name)} <span style="color: var(--text-muted); font-weight: 400; font-size: 0.9rem;">({len(items)})</span></h3>
+        <p style="color: var(--text-secondary); margin: 0 0 8px;">{_esc(intro)}</p>
+        <ul style="line-height: 1.6; margin: 0; padding-left: 20px;">
+{lis}
+        </ul>
+      </section>""")
+  return '\n'.join(parts)
+
 # Games that moved from the Tools page to the Games page (old page -> games.json id)
 MOVED_TO_GAMES = {
   'p/tic-tac-toe.html': 'tic-tac-toe',
@@ -3937,6 +4003,11 @@ def main():
   # Fetch all YouTube videos programmatically
   print("Fetching YouTube videos...")
   videos = fetch_youtube_videos("UCFoVp5Va975oQQpevpQErQQ")
+  if not videos:
+    # Keep the last good list when YouTube can't be reached, so the Videos page isn't emptied.
+    videos = load_existing_videos(os.path.join(output_dir, 'videos-metadata.js'))
+    print("Kept the existing video list because YouTube couldn't be reached.")
+  videos = [v for v in videos if not is_hidden_video(v)]
   with open(os.path.join(output_dir, 'videos-metadata.js'), 'w', encoding='utf-8') as f:
     f.write("window.videosData = ")
     json.dump(videos, f, ensure_ascii=False, indent=2)
@@ -3944,8 +4015,8 @@ def main():
   print(f"Generated {len(videos)} videos in videos-metadata.js")
   
   # Write p/videos.html page modularly
-  videos_tmpl = load_template('videos.html')
-  head = get_head("Videos - puru world official", "Watch my latest video updates, gaming livestreams, and tutorials from Puru World.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
+  videos_tmpl = load_template('videos.html').replace('{{VIDEOS_BY_TOPIC}}', render_videos_by_topic(videos))
+  head = get_head("Videos - puru world official", "Videos from the Puru World YouTube channel: gameplay, Android, Java, Python and Salesforce tutorials, and tech news, grouped by topic.", "../", "p/videos.html", '<script src="../videos-metadata.js"></script>')
   header = get_header("../", has_progress=False, id_val="Videos")
   footer = get_footer("../")
   videos_html = videos_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer)

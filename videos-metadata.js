@@ -352,14 +352,6 @@ window.videosData = [
     "category": "Gaming"
   },
   {
-    "id": "UtsreBadmiU",
-    "title": "How to download road rash 2 game for pc",
-    "views": "4.6K views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/UtsreBadmiU/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
     "id": "qs3x2vDj_rs",
     "title": "How to make spin the bottle game in android",
     "views": "359 views",
@@ -462,14 +454,6 @@ window.videosData = [
     "timeAgo": "8 years ago",
     "thumbnail": "https://i.ytimg.com/vi/Dyu4HMCDIVc/hqdefault.jpg",
     "category": "Coding & Tech"
-  },
-  {
-    "id": "PwN1wtwVYlA",
-    "title": "[99% working]Another way to download from extratorrent.",
-    "views": "204 views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/PwN1wtwVYlA/hqdefault.jpg",
-    "category": "Others"
   },
   {
     "id": "MF0npoiQfFU",
@@ -592,14 +576,6 @@ window.videosData = [
     "category": "Others"
   },
   {
-    "id": "n8rNaJWNriI",
-    "title": "How to download from extratorrent while it has been shut down completely.",
-    "views": "264 views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/n8rNaJWNriI/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
     "id": "JLpKHx7B6OE",
     "title": "How to Transfer all files between computer and Mobile Wirelessly For Free ?",
     "views": "37 views",
@@ -637,14 +613,6 @@ window.videosData = [
     "views": "262 views",
     "timeAgo": "9 years ago",
     "thumbnail": "https://i.ytimg.com/vi/xTCv8WiT6DA/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
-    "id": "aNHSPvBNH9Q",
-    "title": "GET UNLIMITED LIKES ON FACEBOOK(plz see the description for the use of all steps )",
-    "views": "56 views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/aNHSPvBNH9Q/hqdefault.jpg",
     "category": "Others"
   },
   {
