@@ -344,14 +344,6 @@ window.videosData = [
     "category": "Coding & Tech"
   },
   {
-    "id": "rILoniQk4As",
-    "title": "installing road rash 2 and gameplay",
-    "views": "113 views",
-    "timeAgo": "8 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/rILoniQk4As/hqdefault.jpg",
-    "category": "Gaming"
-  },
-  {
     "id": "qs3x2vDj_rs",
     "title": "How to make spin the bottle game in android",
     "views": "359 views",
@@ -536,14 +528,6 @@ window.videosData = [
     "category": "Others"
   },
   {
-    "id": "GCvPyvQjcX4",
-    "title": "How to play play station games on pc",
-    "views": "40 views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/GCvPyvQjcX4/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
     "id": "IUkMPWPwUmM",
     "title": "How to increase the screen size(Resolution)of kali linux in vmware",
     "views": "4.2K views",
@@ -568,14 +552,6 @@ window.videosData = [
     "category": "Coding & Tech"
   },
   {
-    "id": "1rlwBb1LjW0",
-    "title": "Increase 3x download speed in idm (try and believe)",
-    "views": "181 views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/1rlwBb1LjW0/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
     "id": "JLpKHx7B6OE",
     "title": "How to Transfer all files between computer and Mobile Wirelessly For Free ?",
     "views": "37 views",
@@ -592,27 +568,11 @@ window.videosData = [
     "category": "Others"
   },
   {
-    "id": "r_4uz9YIX9o",
-    "title": "How To play gta vice city in Android mobile having low ram (hindi)",
-    "views": "5.5K views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/r_4uz9YIX9o/hqdefault.jpg",
-    "category": "Gaming"
-  },
-  {
     "id": "_iimgE90tAk",
     "title": "how to make your channel intro(cell phone and bell)",
     "views": "121 views",
     "timeAgo": "9 years ago",
     "thumbnail": "https://i.ytimg.com/vi/_iimgE90tAk/hqdefault.jpg",
-    "category": "Others"
-  },
-  {
-    "id": "xTCv8WiT6DA",
-    "title": "How to play roadrash on your Android phone",
-    "views": "262 views",
-    "timeAgo": "9 years ago",
-    "thumbnail": "https://i.ytimg.com/vi/xTCv8WiT6DA/hqdefault.jpg",
     "category": "Others"
   },
   {

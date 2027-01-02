@@ -1,0 +1,12 @@
+# YouTube videos left off puruworld.com on 2027-01-02 for AdSense. They are still on YouTube.
+# To show one again, remove the matching word from HIDDEN_VIDEO_KEYWORDS in generator.py and run deploy.py.
+# Full details of every video from before the change: hidden-videos.json
+https://www.youtube.com/watch?v=rILoniQk4As	installing road rash 2 and gameplay
+https://www.youtube.com/watch?v=UtsreBadmiU	How to download road rash 2 game for pc
+https://www.youtube.com/watch?v=PwN1wtwVYlA	[99% working]Another way to download from extratorrent.
+https://www.youtube.com/watch?v=GCvPyvQjcX4	How to play play station games on pc
+https://www.youtube.com/watch?v=1rlwBb1LjW0	Increase 3x download speed in idm (try and believe)
+https://www.youtube.com/watch?v=n8rNaJWNriI	How to download from extratorrent while it has been shut down completely.
+https://www.youtube.com/watch?v=r_4uz9YIX9o	How To play gta vice city in Android mobile having low ram (hindi)
+https://www.youtube.com/watch?v=xTCv8WiT6DA	How to play roadrash on your Android phone
+https://www.youtube.com/watch?v=aNHSPvBNH9Q	GET UNLIMITED LIKES ON FACEBOOK(plz see the description for the use of all steps )
