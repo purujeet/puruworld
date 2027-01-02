@@ -17,9 +17,8 @@ This file lives in `_docs/`, which GitHub Pages doesn't publish.
 - [ ] **No thin pages in search.** A page that can't have real text of its own gets
       `<meta name="robots" content="noindex, follow">` and stays out of `sitemap.xml`, or
       it's left off the site.
-- [ ] **Videos come with text.** A video shown on the site sits on a page with text around it,
-      like the Videos page's topic list. Video titles and descriptions come from the video
-      itself; don't make up details about a video.
+- [ ] **Videos come with text.** The site has no Videos page now. Any video shown on the site
+      sits on a page with text of its own around it. Don't make up details about a video.
 - [ ] **Nothing misleading.** No claims the site can't back up (for example years of
       experience, awards or "expert reviewed"), no made-up view counts, ratings or visitor
       numbers, and no changing dates to make old posts look new.
@@ -47,7 +46,8 @@ This file lives in `_docs/`, which GitHub Pages doesn't publish.
       real content, and never the admin dashboard.
 - [ ] **Working links.** No link on a live page points to a page that's gone. Old addresses
       show the friendly 404 page.
-- [ ] **Clean navigation.** Home, Videos, Tools and Games are in the header on every page.
+- [ ] **Clean navigation.** Home, Tools and Games are in the header on every page. The site
+      focuses on games and tools; videos belong on the Puru World YouTube channel.
 
 ## Ads
 

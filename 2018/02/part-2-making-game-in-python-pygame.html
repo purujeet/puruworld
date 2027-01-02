@@ -55,7 +55,6 @@
     
     <nav class="nav-links" style="display: flex; align-items: center; gap: 20px; flex-shrink: 0;">
       <a href="../../index.html" class="nav-link">Home</a>
-      <a href="../../p/videos.html" class="nav-link">Videos</a>
       <a href="../../p/tools-games.html" class="nav-link">Tools</a>
       <a href="../../games/" class="nav-link">Games</a>
       <button class="theme-toggle-btn" aria-label="Toggle dark mode" id="theme-toggle">
@@ -343,14 +342,14 @@ making games with python and pygame,
     <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; text-align: left;">
       <!-- Welcome message -->
       <div class="msg bubble-bot">
-        Hi! I am the PuruWorld AI guide. Ask me anything about our blog posts, YouTube videos, tools, or games!
+        Hi! I am the PuruWorld guide. Ask me to find a game, a tool or a tutorial on puruworld.
       </div>
     </div>
 
     <!-- Suggestions Container -->
     <div id="chat-suggestions" class="chat-suggestions-panel" style="padding: 10px 15px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start;">
       <button class="suggest-chip" onclick="handleSuggestion('Hi, what are the latest blog articles?')">Latest Blogs</button>
-      <button class="suggest-chip" onclick="handleSuggestion('Show me popular videos')">Popular Videos</button>
+      <button class="suggest-chip" onclick="handleSuggestion('What tools do you have?')">Web Tools</button>
       <button class="suggest-chip" onclick="handleSuggestion('What games can I play?')">Play Games</button>
     </div>
 
@@ -607,7 +606,7 @@ making games with python and pygame,
 
       // Welcomes
       if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('greetings')) {
-        return "Hello! 😊 Welcome to PuruWorld. I can help search our blogs, videos, games, or developer tools. What are you looking for today?";
+        return "Hello! 😊 Welcome to PuruWorld. I can help you find games, developer tools and tutorials. What are you looking for today?";
       }
 
       // Play Games
@@ -626,11 +625,11 @@ making games with python and pygame,
       if (q.includes('video') || q.includes('youtube') || q.includes('wukong') || q.includes('boss')) {
         let base = window.relPathDepth || './';
         let vlist = window.videosData || [];
-        let html = `Check out our gaming and tutorials library on our <a href="${base}p/videos.html" style="color: #818cf8; font-weight: 500;">Videos page</a>. Here are some featured uploads:<ul style="margin: 8px 0; padding-left: 20px;">`;
+        let html = `Our videos are on the <a href="https://www.youtube.com/@PuruWorld" target="_blank" rel="noopener" style="color: #818cf8; font-weight: 500;">Puru World YouTube channel</a>. Here are some recent uploads:<ul style="margin: 8px 0; padding-left: 20px;">`;
         const limit = Math.min(3, vlist.length);
         if (limit > 0) {
           for (let i = 0; i < limit; i++) {
-            html += `<li>🎥 <a href="${vlist[i].url}" target="_blank" style="color: #818cf8;">${vlist[i].title}</a> (${vlist[i].views})</li>`;
+            html += `<li>🎥 <a href="https://www.youtube.com/watch?v=${vlist[i].id}" target="_blank" rel="noopener" style="color: #818cf8;">${vlist[i].title}</a></li>`;
           }
         } else {
           html += `<li>🎥 <a href="https://www.youtube.com/@PuruWorld" target="_blank" style="color: #818cf8;">Puru World Official YouTube Channel</a></li>`;

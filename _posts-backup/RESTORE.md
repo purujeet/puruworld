@@ -46,8 +46,20 @@ Blogger export is published and listed again.
 
 The git history also has every file: the commit before this change is a full copy of the site.
 
-## Videos left off the Videos page
+## The Videos page
 
-Twelve YouTube videos are left off the site's Videos page (they're still on YouTube). They're
-listed in `hidden-videos.txt`, with full details in `hidden-videos.json`. To show one again,
-remove the matching word from `HIDDEN_VIDEO_KEYWORDS` in `generator.py` and run `deploy.py`.
+The Videos page (`p/videos.html`) was taken off the site in January 2027, so the site focuses
+on games and tools. Your videos are still on the Puru World YouTube channel, which the About
+and Contact pages link to. The last version of the page is in `videos-page/videos.html`.
+
+To bring the page back:
+
+1. In `generator.py`, set `PUBLISH_VIDEOS_PAGE = True`.
+2. In `templates/header.html`, add this line back after the Home link:
+   `<a href="{{REL_PATH}}p/videos.html" class="nav-link">Videos</a>`
+3. Run `python3 deploy.py`.
+
+Twelve videos were also marked to stay off the page if it comes back (piracy downloads, fake
+likes and similar). They're listed in `hidden-videos.txt`, with full details in
+`hidden-videos.json`. To show one again, remove the matching word from `HIDDEN_VIDEO_KEYWORDS`
+in `generator.py`.

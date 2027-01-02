@@ -3597,6 +3597,12 @@ def generate_related_posts_section(post, all_posts_metadata, rel_path):
 # to listing every post.
 HIDE_BULK_POSTS = True
 PUBLISH_UNLISTED_POSTS = False
+
+# The Videos page was taken off in January 2027: videos live on the Puru World YouTube
+# channel, and the site focuses on games and tools. videos-metadata.js is still built for
+# the site assistant. Set PUBLISH_VIDEOS_PAGE = True (and add the Videos link back to
+# templates/header.html) to bring the page back; see _posts-backup/RESTORE.md.
+PUBLISH_VIDEOS_PAGE = False
 INDEXED_POSTS_FILE = 'indexed-posts.txt'
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
@@ -3994,7 +4000,7 @@ def main():
   
   # Load Index HTML modularly
   index_tmpl = load_template('index.html')
-  head = get_head("puruworld - free browser games, web tools and videos by Puru", "Play free browser games made by puruworld, use handy web tools like Image to PDF and JSON formatter, and watch videos from the Puru World YouTube channel.", "./", "index.html", "")
+  head = get_head("puruworld - free browser games and web tools by Puru", "Play free browser games made by puruworld and use handy web tools like Image to PDF, a JSON formatter and a text format converter.", "./", "index.html", "")
   index_tmpl = index_tmpl.replace('{{GAMES_LIST}}', render_home_games(load_live_games()))
   header = get_header("./", has_progress=False, id_val="Index")
   footer = get_footer("./")
@@ -4027,9 +4033,10 @@ def main():
   
   videos_page_dir = os.path.join(output_dir, 'p')
   os.makedirs(videos_page_dir, exist_ok=True)
-  with open(os.path.join(videos_page_dir, 'videos.html'), 'w', encoding='utf-8') as f:
-    f.write(videos_html)
-  print("Generated p/videos.html")
+  if PUBLISH_VIDEOS_PAGE:
+    with open(os.path.join(videos_page_dir, 'videos.html'), 'w', encoding='utf-8') as f:
+      f.write(videos_html)
+    print("Generated p/videos.html")
 
   # Write p/tools-games.html page modularly
   tools_tmpl = load_template('tools-games.html')
@@ -4068,7 +4075,7 @@ def main():
   # Friendly 404 page for addresses that no longer exist (GitHub Pages serves 404.html).
   # Paths start at / because this page can show at any depth.
   not_found_tmpl = load_template('404.html')
-  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games, tools and videos instead.', '/', '404.html', NOINDEX_META)
+  head = get_head('Page not found - puru world official', 'This page is not on puruworld anymore. Try the games and tools instead.', '/', '404.html', NOINDEX_META)
   not_found_html = not_found_tmpl.replace('{{HEAD}}', head).replace('{{HEADER}}', get_header('/', has_progress=False, id_val="Legal")).replace('{{FOOTER}}', get_footer('/'))
   with open(os.path.join(output_dir, '404.html'), 'w', encoding='utf-8') as f:
     f.write(not_found_html)
@@ -4727,10 +4734,12 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
   sitemap_entries = [
     '  <url><loc>https://puruworld.com/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/index.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
-    '  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>',
     '  <url><loc>https://puruworld.com/p/tools-games.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>'
   ]
   
+  if PUBLISH_VIDEOS_PAGE:
+    sitemap_entries.append('  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>')
+
   # Add standalone merged tools & games
   for clean_url in [
     'pythonVisualizer/index.html',
