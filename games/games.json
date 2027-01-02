@@ -1,5 +1,20 @@
 [
   {
+    "id": "dhakka-dangal",
+    "title": "Dhakka Dangal",
+    "description": "Bumper cars on a round arena that shrinks ring by ring. Push the other cars off the edge and be the last car standing. The computer drivers play like real players, each with a name, a style and a grudge against whoever hit them. Cars dent, smoke and lose bumpers, and the winning hit plays back in slow motion. Earn coins to unlock 12 cars with their own powers, drive in a lakeside fair, a windy desert and a slippery ice bowl, and switch between five camera views. Beat your own best score.",
+    "tag": "Car Arena",
+    "icon": "directions_car",
+    "status": "live",
+    "bestOn": "both",
+    "added": "2027-01-02",
+    "game": "dhakka-dangal/game.html",
+    "trailer": "dhakka-dangal/trailer.html",
+    "controls": "Arrow keys or WASD to drive, Space to boost into a car, E or Shift for your car's power, C to change the camera. On a phone, tilt or drag on the left to drive and tap DHAKKA to boost. P to pause, M for sound, F for full screen.",
+    "ownFullscreen": true,
+    "image": "dhakka-dangal/cover.jpg"
+  },
+  {
     "id": "gehri-dubki",
     "title": "Gehri Dubki",
     "description": "Meenu's little boat floats on Kamal Taal. Drop her hook deep into the lake and steer it past the fish on the way down, because a nibble turns you back. Then catch everything you touch on the way up. Grab bubbles to dive deeper, fish out litter to clean the lake, light up the dark water with a hook lamp and find the sunken temple where Raja Rohu swims. Every fish is counted and let go. Spend pearls on upgrades and fill an album of 20 fish. Tilt your phone to steer. Beat your own best cast.",
