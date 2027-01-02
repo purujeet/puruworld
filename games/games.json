@@ -1,5 +1,20 @@
 [
   {
+    "id": "gehri-dubki",
+    "title": "Gehri Dubki",
+    "description": "Meenu's little boat floats on Kamal Taal. Drop her hook deep into the lake and steer it past the fish on the way down, because a nibble turns you back. Then catch everything you touch on the way up. Grab bubbles to dive deeper, fish out litter to clean the lake, light up the dark water with a hook lamp and find the sunken temple where Raja Rohu swims. Every fish is counted and let go. Spend pearls on upgrades and fill an album of 20 fish. Tilt your phone to steer. Beat your own best cast.",
+    "tag": "Fishing Adventure",
+    "icon": "phishing",
+    "status": "live",
+    "bestOn": "both",
+    "added": "2027-01-02",
+    "game": "gehri-dubki/game.html",
+    "trailer": "gehri-dubki/trailer.html",
+    "controls": "Tap, click or press Space to drop the hook. Tilt your phone, drag, move the mouse, or use the arrow keys or A and D to steer. P to pause, M for sound, F for full screen.",
+    "ownFullscreen": true,
+    "image": "gehri-dubki/cover.jpg"
+  },
+  {
     "id": "anaar-aasmaan",
     "title": "Anaar Aasmaan",
     "description": "Paper lanterns float over the rooftops on a festival night. Launch rockets into the sky and pop lanterns of the same colour: every lantern you pop bursts too and can pop the next one, in long sparkling chains. Golden lanterns pop with any colour, later levels bring more colours and gusts of wind, and the people on the rooftops cheer your biggest chains. Tilt your phone to blow the wind. Endless levels with three diyas. Beat your own best score.",
