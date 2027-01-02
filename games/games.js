@@ -29,6 +29,23 @@
       '<span class="material-icons" aria-hidden="true">' + d.icon + '</span></span>';
   }
 
+  // "New" badge: live games added in the last NEW_DAYS days (from "added" in games.json), at most NEW_MAX of them.
+  // It goes away by itself once a game is older, so nothing needs removing by hand.
+  var NEW_DAYS = 3, NEW_MAX = 3;
+  function markNew(games) {
+    var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var picks = games.filter(function (g) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(g.added || '');
+      if (g.status !== 'live' || !m) return false;
+      var age = (today - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 864e5;
+      return age >= 0 && age < NEW_DAYS;
+    }).sort(function (a, b) { return String(b.added).localeCompare(String(a.added)); }).slice(0, NEW_MAX);
+    picks.forEach(function (g) { g.isNew = true; });
+  }
+  function newBadge(g) {
+    return g.isNew ? '<span class="games-new-badge">New</span>' : '';
+  }
+
   function cardHtml(g) {
     var live = g.status === 'live';
     var playUrl = 'play.html?id=' + encodeURIComponent(g.id);
@@ -52,10 +69,10 @@
             ? '<a href="' + (live ? 'play.html?id=' + encodeURIComponent(g.id) : '#') + '" class="games-cover"' + (live ? '' : ' tabindex="-1" aria-hidden="true" onclick="return false"') + '>' +
                 '<img src="' + esc(g.image) + '" alt="' + esc(g.title) + ' game picture" loading="lazy" width="800" height="450" onerror="this.parentNode.classList.add(\'games-cover-failed\')">' +
                 '<span class="material-icons games-cover-icon" aria-hidden="true">' + esc(g.icon || 'sports_esports') + '</span>' +
-                '<span class="card-tag games-cover-tag">' + esc(g.tag || 'Game') + '</span>' +
+                '<span class="card-tag games-cover-tag">' + esc(g.tag || 'Game') + '</span>' + newBadge(g) +
               '</a>'
             : '<div class="card-image-fallback" style="background: var(--accent-gradient); min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; border-radius: 12px 12px 0 0; position: relative;">' +
-                '<span class="material-icons" style="font-size: 3rem; margin-bottom: 8px;">' + esc(g.icon || 'sports_esports') + '</span>' +
+                '<span class="material-icons" style="font-size: 3rem; margin-bottom: 8px;">' + esc(g.icon || 'sports_esports') + '</span>' + newBadge(g) +
                 '<span class="card-tag" style="background: rgba(255,255,255,0.25); color: white; border-color: transparent; font-family: \'Outfit\', sans-serif;">' + esc(g.tag || 'Game') + '</span>' +
               '</div>') +
         '</div>' +
@@ -75,6 +92,7 @@
         if (al !== bl) return al - bl;
         return String(b.added || '').localeCompare(String(a.added || ''));
       });
+      markNew(games);
       grid.innerHTML = games.map(cardHtml).join('');
     }).catch(function () {
       grid.innerHTML = '<p style="text-align:center; color: var(--text-secondary);">The games list could not load. Please refresh the page.</p>';

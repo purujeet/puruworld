@@ -63,6 +63,8 @@ button[disabled]{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
 #hGateFill.mid{background:linear-gradient(90deg,#ffd36b,#ffae3c)}#hGateFill.low{background:linear-gradient(90deg,#ff7a6a,#ff4d4d)}
 #hGateTxt{font-size:12.5px;font-weight:700;color:#f3e6cf;margin-top:2px}
 #topb{position:fixed;right:12px;top:12px;z-index:6;display:flex;gap:8px}
+#zoomBox{position:fixed;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px}
+#zoomBox[hidden]{display:none}
 .tbtn{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;padding:0;margin:0;background:rgba(40,22,8,.62);border:1px solid rgba(255,214,150,.38);box-shadow:none;color:#fff3da;font-size:15px}
 .tbtn:active{transform:scale(.94);box-shadow:none}
 .tbtn svg{width:22px;height:22px;fill:none;stroke:#fff3da;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -135,6 +137,7 @@ body.demo #hud,body.demo #bar,body.demo #topb,body.demo #wavebox,body.demo #pane
   <button class="tbtn" id="pauseBtn" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
   <span style="width:46px"></span>
 </div>
+<div id="zoomBox" hidden><button class="tbtn" id="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="tbtn" id="zoomOut" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <button class="tbtn" id="fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="bar" class="glass" hidden></div>
 <div id="wavebox" class="glass" hidden><button id="heroBtn" class="fortbtn herobtn"></button><button id="fortBtn" class="fortbtn"></button><div id="wbTxt">Ready when you are</div><button id="waveBtn">Start wave 1</button></div>
@@ -1245,13 +1248,26 @@ function canvasEvents(cv){
  const ptrs=new Map();let pinch=null;
  cv.addEventListener('pointerdown',e=>{audioInit();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1};drag=null;return}if(ptrs.size>2)return;drag={x:e.clientX,y:e.clientY,yaw:CAM.tYaw,pitch:CAM.tPitch,moved:false,btn:e.button};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
  cv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y)||1;zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.d/d);pinch.d=d;return}
+  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y)||1;queueZoom((a.x+b.x)/2,(a.y+b.y)/2,pinch.d/d);pinch.d=d;return}
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){CAM.tYaw=drag.yaw+dx*.006;CAM.tPitch=clamp(drag.pitch+dy*.004,.16,1.15)}}
   if(G.state!=='play')return;const pi=pickPad(e.clientX,e.clientY);G.hoverPad=pi>=0?pi:-1;cv.style.cursor=pi>=0?'pointer':(drag&&drag.moved?'grabbing':'grab');tipFor(pi,e.clientX,e.clientY)});
  const ptrEnd=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2&&pinch){pinch=null;drag=null;return true}return false};cv.addEventListener('pointercancel',ptrEnd);
  cv.addEventListener('pointerup',e=>{if(ptrEnd(e))return;const d=drag;drag=null;if(!d||d.moved||G.state!=='play')return;if(d.btn===2){const g=groundAt(e.clientX,e.clientY);if(g){heroSend(g.x,g.z);return}cancelSel();return}clickAt(e.clientX,e.clientY)});
  cv.addEventListener('pointerleave',()=>{G.hoverPad=-1;tipFor(-1)});
- cv.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaMode===1?e.deltaY*33:e.deltaY;zoomAt(e.clientX,e.clientY,Math.pow(1.0011,clamp(dy,-240,240)))},{passive:false})}
+ // wheel (and a trackpad pinch) zooms from anywhere on the game, not only over the open ground, and never scrolls the page around the game
+ const wheelZoom=e=>{const ov=$('ov');if(ov&&!ov.hidden&&ov.contains(e.target))return;e.preventDefault();const dy=e.deltaMode===1?e.deltaY*33:e.deltaY;queueZoom(e.clientX,e.clientY,Math.pow(e.ctrlKey?1.006:1.0011,clamp(dy,-240,240)))};
+ // many wheel events can arrive in one frame (trackpads send dozens): add them up and zoom once per frame so it stays smooth
+ let zq=null;const queueZoom=(x,y,f)=>{if(zq){zq.f*=f;zq.x=x;zq.y=y;return}zq={x,y,f};requestAnimationFrame(()=>{const q=zq;zq=null;zoomAt(q.x,q.y,q.f)})};
+ document.addEventListener('wheel',wheelZoom,{passive:false});
+ // two fingers that start on the HUD or a button still pinch-zoom
+ let tp=null;const td=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
+ document.addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target!==cv&&!($('ov')&&!$('ov').hidden)){tp=td(e.touches);e.preventDefault()}},{passive:false});
+ document.addEventListener('touchmove',e=>{if(tp&&e.touches.length===2){e.preventDefault();const d=td(e.touches);queueZoom((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2,tp/d);tp=d}},{passive:false});
+ document.addEventListener('touchend',e=>{if(e.touches.length<2)tp=null});
+ // stop the phone from zooming the whole page instead of the game (iPhone)
+ ['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+ // + and − buttons glide the camera in or out
+ $('zoomIn').addEventListener('click',()=>zoomAt(null,null,.8));$('zoomOut').addEventListener('click',()=>zoomAt(null,null,1.25))}
 function clickAt(x,y){const pi=pickPad(x,y);if(pi===-3){G.sel={hero:true};G.buildType=null;paintBar();showPanel();return}
  if(G.sel&&G.sel.hero&&pi<0){const g=groundAt(x,y);if(g){heroSend(g.x,g.z);return}}
  if(pi===-2){G.sel={fort:true};G.buildType=null;paintBar();showPanel();return}if(pi<0){cancelSel();return}const t=towerAt(pi);
@@ -1346,7 +1362,7 @@ function paintMute(){$('muteBtn').style.opacity=muted?.5:1;$('muteBtn').title=mu
 const CREDIT='<a class="credit" href="https://puruworld.com/" target="_blank" rel="noopener">Built by <b>puruworld.com</b></a>';
 function show(html,primary){$('card').innerHTML=html;$('ov').hidden=false;G.primary=primary||null;$('card').querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{audioInit();act(b.dataset.act)}));setTimeout(()=>{const p=$('card').querySelector('[data-go]');p&&p.focus({preventScroll:true})},30)}
 function hideOv(){$('ov').hidden=true;G.primary=null}
-function uiShow(on){['hud','bar','topb','wavebox'].forEach(id=>$(id).hidden=!on);if(!on){hidePanel();$('hint').hidden=true;tipFor(-1)}else paintBar()}
+function uiShow(on){['hud','bar','topb','wavebox','zoomBox'].forEach(id=>$(id).hidden=!on);if(!on){hidePanel();$('hint').hidden=true;tipFor(-1)}else paintBar()}
 function bestHTML(){return BEST.score?`<div class="bestline">Best: <b>${fmt(BEST.score)}</b> points · wave ${BEST.wave}</div>`:'<div class="bestline">Best: no score yet. Set your first record!</div>'}
 const touchOnly=matchMedia('(hover: none) and (pointer: coarse)').matches;
 /* ---------- moving on: the run carries over from island to island ---------- */

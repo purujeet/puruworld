@@ -79,7 +79,7 @@ def game_page(g, prefix, suffix, others, guide=None):
     if g.get('image'):
         head = re.sub(r'<meta property="og:image" content="[^"]*">\n\s*<meta property="og:image:width" content="1200">\n\s*<meta property="og:image:height" content="630">',
                       f'<meta property="og:image" content="https://puruworld.com/games/{esc(g["image"])}">', head, count=1)
-    head = head.replace('<script src="games.js?v=1" defer></script>', '')
+    head = re.sub(r'<script src="games\.js\?v=[^"]*" defer></script>', '', head)
     head = head.replace('"../', '"../../')
     head = head.replace('href="games.css', 'href="../games.css')
     schema = {
