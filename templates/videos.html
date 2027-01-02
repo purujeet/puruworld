@@ -11,7 +11,8 @@
         <div class="hero-blob hero-blob-2"></div>
       </div>
       <h1>YouTube Video Library</h1>
-      <p>Explore the latest gameplay uploads, livestreams, guides, and walkthroughs from Puru World.</p>
+      <p>Videos from the Puru World YouTube channel: gameplay, programming tutorials in English and Hindi, and tech news.</p>
+      <p style="max-width: 760px; margin: 12px auto 0; font-size: 0.95rem;">The older videos are step-by-step Android, Java and Python tutorials, and the newer ones are mostly gameplay. Press a video to watch it here, or scroll down to find every video by topic.</p>
     </section>
 
 
@@ -28,6 +29,12 @@
     <div class="pagination" id="videos-pagination" style="margin-top: 40px;">
       <!-- Video pagination will render dynamically -->
     </div>
+
+    <!-- Every video grouped by topic, written when the site is built -->
+    <section class="videos-by-topic page-content" style="margin-top: 60px; max-width: 900px;">
+      <h2>All videos by topic</h2>
+{{VIDEOS_BY_TOPIC}}
+    </section>
   </main>
 
   {{FOOTER}}

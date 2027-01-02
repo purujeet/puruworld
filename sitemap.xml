@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://puruworld.com/</loc><priority>1.0</priority><changefreq>daily</changefreq></url>
   <url><loc>https://puruworld.com/index.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
-  <url><loc>https://puruworld.com/p/videos.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
   <url><loc>https://puruworld.com/p/tools-games.html</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://puruworld.com/pythonVisualizer/index.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://puruworld.com/universaltextconverter/index.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
@@ -24,7 +23,6 @@
   <url><loc>https://puruworld.com/games/siren-saathi/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/games/hawa-heights/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/games/tic-tac-toe/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/games/spin-the-bottle/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/games/orbit-drop/</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/p/json-formatter.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://puruworld.com/p/you-are-succesfully-unsubscribed.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
@@ -35,12 +33,4 @@
   <url><loc>https://puruworld.com/p/contact.html</loc><priority>0.5</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/p/terms.html</loc><priority>0.5</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://puruworld.com/p/disclaimer.html</loc><priority>0.5</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2020/06/how-to-solve-error-microsoft-visual-c.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/using-cardview-in-your-app-for-list.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/using-custom-font-for-your-app-in.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/house-expense.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/make-your-own-tictactoe-game-in-android.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/installing-module-in-python-pygame.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/03/part-3-gaming-in-python-pygame.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://puruworld.com/2018/02/part-2-making-game-in-python-pygame.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
 </urlset>
