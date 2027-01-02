@@ -65,3 +65,22 @@ Twelve videos were also marked to stay off the page if it comes back (piracy dow
 likes and similar). They're listed in `hidden-videos.txt`, with full details in
 `hidden-videos.json`. To show one again, remove the matching word from `HIDDEN_VIDEO_KEYWORDS`
 in `generator.py`.
+
+## The Spin the Bottle game
+
+Spin the Bottle was taken off the Games page in January 2027 (a party game with a Champagne
+bottle didn't fit a kid-friendly site). The whole game folder is in `games/spin-the-bottle/`
+here, and its old Games page entry is in `games/spin-the-bottle/games-entry.json`. The old
+Tools page version is `p/spin-bottle.html`.
+
+To bring it back: move the folder back to `games/spin-the-bottle/`, add the entry from
+`games-entry.json` back into `games/games.json`, remove `p/spin-bottle.html` from
+`REMOVED_PAGES` in `generator.py`, and run `python3 games/build_pages.py`.
+
+## The admin dashboard
+
+The admin dashboard page (`dashboard/index.html`) was taken off in January 2027: its login was
+checked in the page's own code, where anyone could read it, and its numbers were made up. The
+last version is in `dashboard/index.html` here. To build it again, set
+`PUBLISH_DASHBOARD = True` in `generator.py` and run `python3 deploy.py`. Pick a new password
+first, because the old one is public in this repository's history.

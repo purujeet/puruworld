@@ -3603,6 +3603,14 @@ PUBLISH_UNLISTED_POSTS = False
 # the site assistant. Set PUBLISH_VIDEOS_PAGE = True (and add the Videos link back to
 # templates/header.html) to bring the page back; see _posts-backup/RESTORE.md.
 PUBLISH_VIDEOS_PAGE = False
+
+# The admin dashboard page was taken off in January 2027: its login was checked in the
+# page's own code, and its numbers were made up. The last version is in
+# _posts-backup/dashboard/. Set PUBLISH_DASHBOARD = True to build it again.
+PUBLISH_DASHBOARD = False
+
+# Blogger pages that are no longer published at all (their old address shows the 404 page).
+REMOVED_PAGES = {'p/spin-bottle.html'}
 INDEXED_POSTS_FILE = 'indexed-posts.txt'
 NOINDEX_META = '<meta name="robots" content="noindex, follow">'
 
@@ -4081,71 +4089,73 @@ def main():
     f.write(not_found_html)
   print("Generated 404.html")
 
-  # Generate admin dashboard
-  dashboard_dir = os.path.join(output_dir, 'dashboard')
-  os.makedirs(dashboard_dir, exist_ok=True)
+  # Admin dashboard: taken off the site in January 2027 (see PUBLISH_DASHBOARD).
+  if PUBLISH_DASHBOARD:
+    # Generate admin dashboard
+    dashboard_dir = os.path.join(output_dir, 'dashboard')
+    os.makedirs(dashboard_dir, exist_ok=True)
   
-  dashboard_tmpl = load_template('dashboard.html')
+    dashboard_tmpl = load_template('dashboard.html')
   
-  # 1. Main site version (located at puruworld.com/dashboard/index.html)
-  dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
-  dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
-  dashboard_footer = get_footer('../')
+    # 1. Main site version (located at puruworld.com/dashboard/index.html)
+    dashboard_head = get_head('Admin Dashboard - puru world official', 'Analytics dashboard for puru world official.', '../', 'dashboard/index.html', NOINDEX_META)
+    dashboard_header = get_header('../', has_progress=False, id_val="Dashboard")
+    dashboard_footer = get_footer('../')
   
-  dashboard_html = dashboard_tmpl.replace('{{HEAD}}', dashboard_head)\
-                                 .replace('{{HEADER}}', dashboard_header)\
-                                 .replace('{{FOOTER}}', dashboard_footer)\
-                                 .replace('{{REL_PATH}}', '../')
+    dashboard_html = dashboard_tmpl.replace('{{HEAD}}', dashboard_head)\
+                                   .replace('{{HEADER}}', dashboard_header)\
+                                   .replace('{{FOOTER}}', dashboard_footer)\
+                                   .replace('{{REL_PATH}}', '../')
                                  
-  with open(os.path.join(dashboard_dir, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(dashboard_html)
-  print("Generated dashboard/index.html")
+    with open(os.path.join(dashboard_dir, 'index.html'), 'w', encoding='utf-8') as f:
+      f.write(dashboard_html)
+    print("Generated dashboard/index.html")
 
-  # 2. Standalone Subdomain version (hosted at dashboard.puruworld.com)
-  subdomain_dir = os.path.join(output_dir, 'dashboard-dist')
-  os.makedirs(subdomain_dir, exist_ok=True)
+    # 2. Standalone Subdomain version (hosted at dashboard.puruworld.com)
+    subdomain_dir = os.path.join(output_dir, 'dashboard-dist')
+    os.makedirs(subdomain_dir, exist_ok=True)
   
-  subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', NOINDEX_META)
-  subdomain_header = get_header('https://puruworld.com/', has_progress=False, id_val="Dashboard")
-  subdomain_footer = get_footer('https://puruworld.com/')
+    subdomain_head = get_head('Admin Dashboard - puruworld.com', 'Analytics dashboard for puruworld.com.', 'https://puruworld.com/', 'index.html', NOINDEX_META)
+    subdomain_header = get_header('https://puruworld.com/', has_progress=False, id_val="Dashboard")
+    subdomain_footer = get_footer('https://puruworld.com/')
   
-  subdomain_html = dashboard_tmpl.replace('{{HEAD}}', subdomain_head)\
-                                 .replace('{{HEADER}}', subdomain_header)\
-                                 .replace('{{FOOTER}}', subdomain_footer)\
-                                 .replace('{{REL_PATH}}', 'https://puruworld.com/')
+    subdomain_html = dashboard_tmpl.replace('{{HEAD}}', subdomain_head)\
+                                   .replace('{{HEADER}}', subdomain_header)\
+                                   .replace('{{FOOTER}}', subdomain_footer)\
+                                   .replace('{{REL_PATH}}', 'https://puruworld.com/')
                                  
-  with open(os.path.join(subdomain_dir, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(subdomain_html)
-  print("Generated dashboard-dist/index.html")
+    with open(os.path.join(subdomain_dir, 'index.html'), 'w', encoding='utf-8') as f:
+      f.write(subdomain_html)
+    print("Generated dashboard-dist/index.html")
 
-  # CNAME for dashboard.puruworld.com
-  with open(os.path.join(subdomain_dir, 'CNAME'), 'w', encoding='utf-8') as f:
-    f.write('dashboard.puruworld.com')
-  print("Generated dashboard-dist/CNAME")
+    # CNAME for dashboard.puruworld.com
+    with open(os.path.join(subdomain_dir, 'CNAME'), 'w', encoding='utf-8') as f:
+      f.write('dashboard.puruworld.com')
+    print("Generated dashboard-dist/CNAME")
 
-  # README for subdomain deploy guide
-  readme_content = """# Standalone PuruWorld Dashboard
+    # README for subdomain deploy guide
+    readme_content = """# Standalone PuruWorld Dashboard
 
-This repository contains the built production distribution of the PuruWorld Analytics Dashboard.
-It is compiled dynamically to point all stylesheet, javascript, and assets metadata references to the main site at `https://puruworld.com/`.
+  This repository contains the built production distribution of the PuruWorld Analytics Dashboard.
+  It is compiled dynamically to point all stylesheet, javascript, and assets metadata references to the main site at `https://puruworld.com/`.
 
-## Hosting Subdomain
-This folder is configured with a `CNAME` for **`dashboard.puruworld.com`**.
-Simply initialize/push this build directory to its own GitHub repository (e.g., `github.com/purujeet/puruworld-dashboard`) and enable GitHub Pages on DNS to host the subdomain!
-"""
-  with open(os.path.join(subdomain_dir, 'README.md'), 'w', encoding='utf-8') as f:
-    f.write(readme_content)
-  print("Generated dashboard-dist/README.md")
+  ## Hosting Subdomain
+  This folder is configured with a `CNAME` for **`dashboard.puruworld.com`**.
+  Simply initialize/push this build directory to its own GitHub repository (e.g., `github.com/purujeet/puruworld-dashboard`) and enable GitHub Pages on DNS to host the subdomain!
+  """
+    with open(os.path.join(subdomain_dir, 'README.md'), 'w', encoding='utf-8') as f:
+      f.write(readme_content)
+    print("Generated dashboard-dist/README.md")
 
-  # Initialize separate git repo for dashboard-dist if not already initialized
-  git_dir = os.path.join(subdomain_dir, '.git')
-  if not os.path.exists(git_dir):
-    try:
-      import subprocess
-      subprocess.run(['git', 'init'], cwd=subdomain_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-      print("Initialized git repository inside dashboard-dist")
-    except Exception as e:
-      print(f"Warning: failed to initialize git repo in dashboard-dist: {e}")
+    # Initialize separate git repo for dashboard-dist if not already initialized
+    git_dir = os.path.join(subdomain_dir, '.git')
+    if not os.path.exists(git_dir):
+      try:
+        import subprocess
+        subprocess.run(['git', 'init'], cwd=subdomain_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print("Initialized git repository inside dashboard-dist")
+      except Exception as e:
+        print(f"Warning: failed to initialize git repo in dashboard-dist: {e}")
 
   
   print("Writing post HTML files...")
@@ -4719,6 +4729,8 @@ Simply initialize/push this build directory to its own GitHub repository (e.g., 
     page_html = page_tmpl_patched.replace('{{HEAD}}', head).replace('{{HEADER}}', header).replace('{{FOOTER}}', footer).replace('{{PAGE_TITLE}}', page['title']).replace('{{PAGE_CONTENT}}', content_sanitized)
     
     # These games moved to the Games page; their old addresses now forward there
+    if page['filename'].lstrip('/') in REMOVED_PAGES:
+      continue
     moved_id = MOVED_TO_GAMES.get(page['filename'].lstrip('/'))
     if moved_id:
       page_html = moved_redirect_html(moved_id, page['title'])
