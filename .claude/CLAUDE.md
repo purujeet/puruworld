@@ -4,6 +4,8 @@
   `_docs/ADSENSE-CHECKLIST.md` before opening a pull request, and say in the pull request
   description that it was checked.
 - How the site is built, rebuilt and restored: `_docs/SITE-GUIDE.md`.
+- Brand (name always lowercase "puruworld", logo, colors, fonts, page titles, icons and
+  share card in every page head): `_docs/BRAND.md`. New pages and games follow it.
 - Games: follow `games/README.md`, and run `python3 games/build_pages.py` after adding or
   changing a game.
 - Only posts listed in `indexed-posts.txt` are published. Removed posts are kept in

@@ -2,6 +2,8 @@
 
 The page at https://puruworld.com/games/ lists every game in `games.json` and plays each one inside the site at `play.html?id=<game id>`.
 
+Every game follows [the brand guide](../_docs/BRAND.md): the name puruworld in lowercase, the title `<Game> | puruworld` in `game.html` (`<Game> trailer | puruworld` in `trailer.html`), and the three brand icon lines in the head.
+
 ## Add a new game
 
 1. Make a folder for it here, for example `games/my-game/`, with the game as `game.html` (one self-contained HTML file works best). A trailer is optional, as `trailer.html`.
