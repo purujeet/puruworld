@@ -42,6 +42,8 @@ This file lives in `_docs/`, which GitHub Pages doesn't publish.
 - [ ] **About, Contact, Privacy Policy, Terms and Disclaimer** pages stay linked from every
       page's footer. The Privacy Policy keeps its part about Google ads and cookies.
 - [ ] **ads.txt** stays at the site root with the right publisher ID.
+- [ ] **Google Analytics** (`G-1XCVYK5GQF`) is on every page: it comes from `templates/head.html`, and
+      game pages copy it from `games/index.html`. The Privacy Policy keeps its Google Analytics part.
 - [ ] **robots.txt and sitemap.xml** are up to date. The sitemap lists only pages that have
       real content, and never the admin dashboard.
 - [ ] **Working links.** No link on a live page points to a page that's gone. Old addresses

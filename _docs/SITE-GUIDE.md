@@ -78,7 +78,16 @@ All 1,570 removed posts are saved in `_posts-backup/`. The full steps are in
 See [`games/README.md`](../games/README.md). After adding a game to `games/games.json`, run
 `python3 games/build_pages.py` so it gets its own page and shows in the games list.
 
-## 6. Ask Google AdSense for a new review
+## 6. Site stats (Google Analytics)
+
+Real visitor numbers are in Google Analytics at analytics.google.com, under the puruworld.com
+property (measurement ID `G-1XCVYK5GQF`). The tag is in `templates/head.html`, so every page
+that `deploy.py` builds has it, and `games/build_pages.py` copies it from `games/index.html` to
+every game page. The tool pages (Image to PDF, Text Converter, Python Visualizer, SFDX Data
+Dictionary, Barter) have their own copy in their `index.html`. If a new page doesn't use the
+site's head, paste the same tag into its `<head>`.
+
+## 7. Ask Google AdSense for a new review
 
 The AdSense fixes went live on 2 January 2027.
 
