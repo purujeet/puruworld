@@ -10,6 +10,11 @@ Run it from the repository root after adding or changing a game:
 Each game page reuses the header, footer and styles of games/index.html, so it
 keeps the site's look. It shows the game's picture, what the game is about, how
 to play, where it plays best, and buttons to play it or watch its trailer.
+
+The longer written guide on each page (story, controls, how to play, power-ups,
+tips and questions) comes from games/guides.json. Every new game needs an entry
+there, written for puruworld and checked against the game's code; the builder
+warns when a live game has none.
 """
 import html
 import json
@@ -20,6 +25,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.path.join(HERE, 'index.html')
 GAMES_JSON = os.path.join(HERE, 'games.json')
+GUIDES_JSON = os.path.join(HERE, 'guides.json')
 LIST_START = '<!-- static-games:start -->'
 LIST_END = '<!-- static-games:end -->'
 
@@ -53,7 +59,7 @@ def split_shell(index_html):
     return index_html[:start], index_html[end:]
 
 
-def game_page(g, prefix, suffix, others):
+def game_page(g, prefix, suffix, others, guide=None):
     gid = g['id']
     title = g.get('title') or gid
     desc = g.get('description') or ''
@@ -107,7 +113,7 @@ def game_page(g, prefix, suffix, others):
     if best:
         best_html = (f'<h2>Where it plays best</h2>\n      <p><span class="material-icons" aria-hidden="true" style="vertical-align:middle;font-size:1.2rem;margin:0 6px 0 0;">{best[0]}</span>{esc(best[1])}</p>')
     controls_html = ''
-    if g.get('controls'):
+    if g.get('controls') and not guide:
         controls_html = f'<h2>How to play</h2>\n      <p>{esc(g["controls"])}</p>'
     added = ''
     if g.get('added'):
@@ -128,6 +134,7 @@ def game_page(g, prefix, suffix, others):
       </div>
       <h2>About the game</h2>
       <p>{esc(desc)}</p>
+      {guide_html(g, guide)}
       {controls_html}
       {best_html}
       <h2>Free, with no download</h2>
@@ -138,6 +145,34 @@ def game_page(g, prefix, suffix, others):
     </article>
   </main>'''
     return head + main + foot
+
+
+def guide_html(g, guide):
+    """The written guide from guides.json: the story, controls for phone and computer,
+    how to play step by step, power-ups or items, tips and a short FAQ."""
+    if not guide:
+        return ''
+    title = esc(g.get('title') or g['id'])
+    ul = lambda items: '<ul>' + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul>'
+    out = []
+    if guide.get('story'):
+        out.append(f'<h2>The story</h2>\n      <p>{esc(guide["story"])}</p>')
+    if guide.get('phone') or guide.get('computer'):
+        out.append('<h2>Controls</h2>')
+        if guide.get('phone'):
+            out.append(f'<h3>On a phone or tablet</h3>\n      {ul(guide["phone"])}')
+        if guide.get('computer'):
+            out.append(f'<h3>On a computer</h3>\n      {ul(guide["computer"])}')
+    if guide.get('steps'):
+        out.append(f'<h2>How to play {title}</h2>\n      <ol>' + ''.join(f'<li>{esc(i)}</li>' for i in guide['steps']) + '</ol>')
+    if guide.get('items'):
+        out.append(f'<h2>{esc(guide.get("itemsTitle") or "Power-ups")}</h2>\n      <ul>'
+                   + ''.join(f'<li><strong>{esc(i["name"])}:</strong> {esc(i["text"])}</li>' for i in guide['items']) + '</ul>')
+    if guide.get('tips'):
+        out.append(f'<h2>Tips to score higher</h2>\n      {ul(guide["tips"])}')
+    if guide.get('faq'):
+        out.append('<h2>Questions and answers</h2>\n      ' + ''.join(f'<h3>{esc(f["q"])}</h3>\n      <p>{esc(f["a"])}</p>' for f in guide['faq']))
+    return '\n      '.join(out)
 
 
 def static_list(games):
@@ -152,6 +187,7 @@ def static_list(games):
 
 def main():
     games = json.load(open(GAMES_JSON, encoding='utf-8'))
+    guides = json.load(open(GUIDES_JSON, encoding='utf-8')) if os.path.exists(GUIDES_JSON) else {}
     live = [g for g in games if g.get('status') == 'live' and g.get('id')]
     live.sort(key=lambda g: str(g.get('added') or ''), reverse=True)
     index_html = open(INDEX, encoding='utf-8').read()
@@ -166,7 +202,9 @@ def main():
             print(f'skipped {g["id"]}: no folder games/{g["id"]}/', file=sys.stderr)
             continue
         with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(game_page(g, prefix, suffix, others))
+            f.write(game_page(g, prefix, suffix, others, guides.get(g['id'])))
+        if g['id'] not in guides:
+            print(f'warning: {g["id"]} has no written guide in games/guides.json. Add one so its page has real text (see _docs/ADSENSE-CHECKLIST.md).', file=sys.stderr)
 
     # Plain list inside the grid. games.js replaces it with the full cards when it runs.
     block = static_list(live)

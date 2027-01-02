@@ -1,0 +1,414 @@
+{
+  "_about": "The written guide on each game's own page (games/<id>/index.html). Written for puruworld, checked against each game's code. build_pages.py turns it into the page. Every live game needs an entry here: the builder warns when one is missing.",
+  "gehri-dubki": {
+    "story": "Meenu rows her little wooden boat out onto Kamal Taal, a calm lake with a palace and bathing steps on the far shore. Deep below the lotus pads the water changes from sunny shallows to a reed forest, then a blue deep, a dark zone where only glowing fish give light, and at the very bottom a sunken temple where the king of the lake swims. Meenu's job is to count the fish of Kamal Taal, so every fish she catches is let go again, and the lake thanks her with moti, which are pearls.",
+    "phone": ["Tap the screen to drop the hook.", "Tilt your phone left or right to steer the hook, or drag your finger."],
+    "computer": ["Click or press Space to drop the hook.", "Move the mouse, or use the arrow keys or A and D, to steer.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Drop the hook. It sinks from Meenu's boat toward the bottom of the lake.",
+      "On the way down, steer around the fish. If a fish touches the hook, it nibbles and the hook turns back early.",
+      "Grab the bubbles marked +10 on the way down. Each one lets the hook sink 10 metres deeper on that cast.",
+      "When the line runs out, or a fish nibbles, the hook starts to rise. Now it's your turn to catch: every fish, pearl oyster and piece of litter the hook touches on the way up comes along.",
+      "At the boat, each catch hops into Meenu's basket and turns into moti. Then the fish swim home.",
+      "Spend your moti on upgrades and cast again to reach deeper water and rarer fish."
+    ],
+    "itemsTitle": "Upgrades",
+    "items": [
+      {"name": "Longer line", "text": "Lets the hook go deeper, into new zones with fish worth more moti."},
+      {"name": "Bigger hook", "text": "Carries more fish up in one cast. Fill the whole hook for a bonus."},
+      {"name": "Lotus guard", "text": "Lets the hook brush past a fish on the way down without turning back. You start with one."},
+      {"name": "Hook lamp", "text": "Lights up the dark water around the hook so you can see the fish below 300 metres."},
+      {"name": "Pearl magnet", "text": "Gently pulls nearby fish toward the hook on the way up."}
+    ],
+    "tips": [
+      "On the way down, watch the gaps between fish rather than the fish themselves. Small, early moves are easier than big late ones.",
+      "Bubbles are worth a small detour. Ten extra metres can take you into a new zone.",
+      "On the way up, sweep from side to side through the busiest part of the water to fill the hook.",
+      "Litter gives a lake-cleaning bonus, so grab bottles, cans and bags when you see them.",
+      "Buy the Longer line and Bigger hook first. The lamp matters once you reach the dark zone."
+    ],
+    "faq": [
+      {"q": "Are the fish hurt?", "a": "No. Meenu counts every fish and lets it go, which is what earns the moti."},
+      {"q": "How many fish are there?", "a": "There are 20 kinds, all invented for the game, from little Chutki to the rare Sona Machli and Raja Rohu. Your fish album shows the ones you have found."},
+      {"q": "Is my progress saved?", "a": "Yes. Your moti, upgrades, album and best cast are saved in your browser on that device."}
+    ]
+  },
+  "anaar-aasmaan": {
+    "story": "It's a festival night over the rooftops, and paper lanterns float up into the dark sky. You're in charge of the fireworks. Each rocket you launch bursts into colour, and lanterns of the same colour catch the sparkle and burst too, setting off the next ones in a chain. The families watching from the rooftops cheer the biggest chains.",
+    "phone": ["Tap the sky where you want a rocket to burst.", "Tilt your phone to blow the wind and push the lanterns together.", "Tap the swap button to swap your two rockets."],
+    "computer": ["Click the sky where you want a rocket to burst, or press Space to launch at the mouse.", "Use the arrow keys or A and D to blow the wind.", "Right-click, S or Tab swaps your two rockets.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Each level shows how many lanterns you need to pop and how many rockets you have.",
+      "Look at the colour of your next rocket. It only pops lanterns of its own colour.",
+      "Launch it where lanterns of that colour float close together. Every lantern it pops bursts as well and can pop its neighbours.",
+      "Swap to your other rocket when its colour has a better cluster.",
+      "Pop enough lanterns before your rockets run out to clear the level. Rockets you have left after reaching the target earn bonus points.",
+      "If you miss the target, you lose a diya and try the level again. After three diyas the show is over."
+    ],
+    "itemsTitle": "Things in the sky",
+    "items": [
+      {"name": "Coloured lanterns", "text": "Pop them with a rocket of the same colour. Later levels bring more colours."},
+      {"name": "Golden lanterns", "text": "Pop with any colour, and their sparkles can pop every colour too, so they're great for joining two groups."},
+      {"name": "Wind", "text": "Gusts drift the lanterns. You can blow your own wind to push a group together before you launch."}
+    ],
+    "tips": [
+      "Wait a moment. Lanterns drift, and a loose group often floats into a tight one.",
+      "Aim between lanterns, not right at one. The burst reaches all around.",
+      "Save a golden lantern for the end of a chain so it can jump to a second colour.",
+      "Use the swap button often. Picking the better rocket is half the game."
+    ],
+    "faq": [
+      {"q": "Does the game end?", "a": "The levels keep going, with more lanterns and colours each time, until you run out of diyas."},
+      {"q": "Is there anything scary or loud?", "a": "No. The fireworks are bright and cheerful, and you can turn the sound off with M or the sound button."}
+    ]
+  },
+  "jhanda-jeet": {
+    "story": "Gendagarh is a small kingdom with a saffron flag and a lot of courage. Cheeky rival kingdoms keep sending their armies down the three roads toward its fort. You lead Gendagarh's army: send soldiers down the roads, win the golden shrines along the way and break the rival gate to raise your flag over their fort. Then march on to the next one.",
+    "phone": ["This game plays best on a computer with a mouse.", "On a touch screen, tap a road, then tap a unit card to send soldiers."],
+    "computer": ["Pick a road with Z, X or C, or click it.", "Press 1 to 5, or click a unit card, to send soldiers down that road.", "R beats the battle drum. T, then a click, calls arrow rain.", "Drag or use W, A, S and D to look around, and the mouse wheel to zoom toward the cursor.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Gold builds up over time. Pick a road and spend gold on a unit card to send soldiers down it.",
+      "Your soldiers march, fight whatever they meet and keep going toward the rival gate.",
+      "Win the golden shrine on a road and it gives you extra gold every second.",
+      "Use the battle drum to make your army faster and stronger for a while, and arrow rain to hit a crowd of rival soldiers.",
+      "Break the rival gate to capture the fort. Pick a reward for your kingdom, then face the next fort.",
+      "If the rivals break your gate, Gendagarh falls and the run ends."
+    ],
+    "itemsTitle": "Your army",
+    "items": [
+      {"name": "Sipahi (spear soldier)", "text": "Cheap and brave. Strong against horse riders and elephants."},
+      {"name": "Teerandaz (archer)", "text": "Shoots from far away. Keep soldiers in front of them."},
+      {"name": "Ghudsawar (horse rider)", "text": "Very fast. Great for chasing down archers and cannon carts."},
+      {"name": "Haathi (elephant)", "text": "Huge and tough. Pushes through the crowd and bangs gates hard."},
+      {"name": "Top Gaadi (cannon cart)", "text": "Fires big cannonballs from far away, so keep it protected. The horse rider, elephant and cannon cart join your army as you capture more forts."}
+    ],
+    "tips": [
+      "Watch which road the rivals push hardest and answer on that road.",
+      "Win shrines early. The extra gold adds up fast.",
+      "Put spear soldiers in front of archers so the archers can keep shooting.",
+      "Save the battle drum for a big push toward the gate."
+    ],
+    "faq": [
+      {"q": "Is it violent?", "a": "No. It's a cartoon battle with toy-like soldiers. When a side loses, the soldiers are safe and go off for a picnic."},
+      {"q": "Does it end?", "a": "Each captured fort leads to the next, so you can keep going and beat your best score."}
+    ]
+  },
+  "qila-kavach": {
+    "story": "Raja Suryavardhan looks after four island forts. The boastful Samrat Ghamandi wants them, and his Gadbad Gang sails in on ships, lands at the jetty and marches up the winding road around the hill toward the fort gate. You build towers beside the road, send out the hero Veer Senapati on his white horse, and hold each island for ten waves before sailing on to the next: the green hill, the desert, the snowy island and finally the palm lagoon, where Samrat Ghamandi comes himself.",
+    "phone": ["This game plays best on a computer with a mouse and keyboard."],
+    "computer": ["Click a stone pad to build. Keys 1 to 4 pick a tower.", "U upgrades the selected tower and S sells it. G picks or upgrades the fort's own cannon.", "H picks the hero. Then click or right-click the ground to send him, and press V for his war cry.", "Space calls the next wave early and T changes the game speed.", "Drag or use Q and E to look around, and the mouse wheel to zoom toward the cursor.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Before the first wave, build a few towers on the stone pads near the start of the road.",
+      "Call the wave. The Gadbad Gang lands at the jetty and marches up the hill road.",
+      "Your towers fire at anyone in range. Each enemy stopped gives you coins.",
+      "Spend coins on new towers and upgrades between waves, and power up the fort cannon.",
+      "Send Veer Senapati where the road is busiest, and use his war cry to freeze a crowd for a moment.",
+      "Keep the gate standing for ten waves to clear the island and sail on, with your score and the fort cannon coming with you."
+    ],
+    "itemsTitle": "Towers",
+    "items": [
+      {"name": "Archer Bastion", "text": "Quick arrows at one enemy at a time. Shield bearers block some arrows."},
+      {"name": "Cannon", "text": "Slow, heavy shots that hit a whole group at once."},
+      {"name": "Magic Lamp", "text": "Its glow slows everyone nearby and zaps them."},
+      {"name": "Spike Gate", "text": "Springs spikes across the road to stop a crowd in its tracks."},
+      {"name": "Fort cannon", "text": "The fort's own big gun. Upgrade it far enough and it fires the golden Surya Kiran beam."}
+    ],
+    "tips": [
+      "Put a Magic Lamp just before a group of archers or a cannon. Slowed enemies stay in range longer.",
+      "Horse riders are fast but weak, so quick archers handle them well.",
+      "War elephants are slow and very tough, and they try to ram the gate. Save a Spike Gate and the fort cannon for them.",
+      "Upgrading a tower is often better value than building a new one.",
+      "Keep some coins for emergencies in the later waves."
+    ],
+    "faq": [
+      {"q": "How long is the game?", "a": "Each island is ten waves, with four islands in all, and the waves keep coming after that so you can chase a high score."},
+      {"q": "Does it change as you play?", "a": "Yes. The weather and time of day change, from sunny mornings to moonlit nights, rain and dust storms, and each island has its own look."}
+    ]
+  },
+  "tejveer": {
+    "story": "Mayavi the trickster has turned the guards of Kesarkot palace into wooden puppets and is hunting for the kingdom's lost treasure. Prince Tejveer sets out to find it first. Across 25 missions he runs, leaps and climbs through sandstone halls, gathers the pieces of the treasure map, unlocks each carved door with a golden key, and finally reaches the treasure vault.",
+    "phone": ["Use the on-screen buttons to run, jump, strike and block."],
+    "computer": ["Arrow keys or A and D to run. Up, W or Space to jump.", "Jump at a wall to grab the ledge, then press up again to climb over. At an edge, press down or S to hang and drop gently.", "J, X or left click strikes with the sword. K, C or right click blocks.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Each mission has tasks: find the piece of the treasure map, find the golden key, and sometimes collect gems, light every diya or beat every puppet guard.",
+      "An arrow at the edge of the screen points to the next thing you still need.",
+      "Light diyas along the way. If you fall, you come back at the last one you lit.",
+      "When every task is done, the carved door opens and the mission is complete.",
+      "Each mission gives you a save code, and your progress also saves in the browser."
+    ],
+    "itemsTitle": "Dangers in the palace",
+    "items": [
+      {"name": "Puppet guards", "text": "They raise their swords before they swing. Block just in time and they stumble, then strike."},
+      {"name": "Traps", "text": "Spikes, crumbling tiles, swinging maces, fire vents and gates that only stay open for a few seconds after you step on a brass plate."},
+      {"name": "Big falls", "text": "A long drop costs a heart, so hang from an edge and drop gently instead."},
+      {"name": "Puppet captains", "text": "Giant guards at the end of some missions. Watch their moves and block before you strike."}
+    ],
+    "tips": [
+      "Watch for the glint on a guard's sword. Blocking at that moment is the key to every duel.",
+      "Light every diya you pass. It saves you a long walk back after a fall.",
+      "Look up. Ledges and high platforms often hide gems and the way forward.",
+      "On a brass-plate gate, plan your route first, then step on the plate and run."
+    ],
+    "faq": [
+      {"q": "Can I carry on later or on another device?", "a": "Yes. Progress saves in your browser, and the save code from each mission lets you continue on any phone or computer."},
+      {"q": "What happens after mission 25?", "a": "The vault opens and the treasure is found. You can then keep exploring endless halls from the title screen."}
+    ]
+  },
+  "chamki-gola": {
+    "story": "Chamki is a glowing glass ball rolling along neon skyways that float among the stars. Each skyway runs straight into the next through a glowing ring, so the road never ends. Every run starts slow and easy and gets a little faster and trickier with each skyway, which means there is always a chance to beat your best.",
+    "phone": ["Tilt your phone left or right to steer, or switch to drag controls.", "Swipe up to jump and swipe down to duck.", "Tip the phone forward to roll faster, and hold anywhere to slow down."],
+    "computer": ["Arrow keys or A and D to steer.", "Up, W or Space to jump. Down or S to duck.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Roll forward and steer to stay on the skyway. Rolling off the edge costs a heart.",
+      "Collect sparkle stars. Grabbing them one after another builds a sparkle chain for more points.",
+      "Jump the low walls and duck under the glowing bars. Bumping one slows you down and breaks your chain.",
+      "Use the ramps to fly over gaps, and steer around sliding blocks and spinning bars.",
+      "Pass through the ring at the end of a skyway for a bonus, and roll straight on into the next one.",
+      "The run ends when you're out of hearts. Your best score is saved."
+    ],
+    "itemsTitle": "Power-ups",
+    "items": [
+      {"name": "Magnet", "text": "Pulls in nearby stars for a few seconds."},
+      {"name": "Shield", "text": "Saves you from one fall."},
+      {"name": "Slow motion", "text": "Slows everything down for a few seconds, which helps on tricky stretches."},
+      {"name": "Double score", "text": "All points count twice for a few seconds."},
+      {"name": "Invisible ball", "text": "Chamki passes straight through walls, bars and blocks for a few seconds."},
+      {"name": "Flying ball", "text": "Chamki floats over gaps and walls, with a trail of stars to collect in the air."},
+      {"name": "Extra life", "text": "Shows up only when you're down to your last heart, and gives you one more."}
+    ],
+    "tips": [
+      "Keep your tilts small and steady. Big tilts make the ball hard to stop.",
+      "Look ahead for the next wall or bar so you're ready to jump or duck.",
+      "Ramps need speed, so don't slow down right before a gap.",
+      "Collect stars to unlock new glowing balls from the main menu."
+    ],
+    "faq": [
+      {"q": "Does the skyway ever end?", "a": "No. Each skyway joins the next, so you can keep rolling as long as you have hearts."},
+      {"q": "How do I unlock new balls?", "a": "Every star you collect is saved. Reach the number shown on the main menu to unlock the next ball."}
+    ]
+  },
+  "rail-rani": {
+    "story": "Rani is a little steam engine who carries the people of Chhukpur around their town. Passengers wait by the tracks, each one hoping to reach the station of their own colour. Every passenger Rani picks up adds a carriage behind her, so the train grows longer and longer as the town gets busier.",
+    "phone": ["Lean your phone to turn Rani, or swipe in the direction you want to go."],
+    "computer": ["Arrow keys or W, A, S and D to turn.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Steer Rani to a waiting passenger to pick them up. A new carriage joins the train.",
+      "Take each passenger to the station of their colour to drop them off and score.",
+      "Carry several passengers of the same colour together and drop them at once for big points.",
+      "Don't bump into fences, trees, the wandering cows or your own train.",
+      "Deliver enough passengers to finish the town and move on to a bigger, faster one."
+    ],
+    "tips": [
+      "Plan a loop before you pick up too many passengers. A long train needs room to turn.",
+      "Group passengers by colour when you can, and drop them off together.",
+      "Keep to the open middle of the town, away from fences and trees.",
+      "Cows wander slowly, so give them space and go around."
+    ],
+    "faq": [
+      {"q": "Does it get harder?", "a": "Yes. Each town is bigger and faster, and the weather changes from mustard-field mornings to starry nights and monsoon rain."},
+      {"q": "Is my best score kept?", "a": "Yes, it's saved in your browser on that device."}
+    ]
+  },
+  "jugnu-jodi": {
+    "story": "Two fireflies share one glowing thread between them. Stars fall from the night sky, and the fireflies catch them together by letting the stars touch the thread. But grumpy storm clouds drift by, and if one touches the thread it snaps. Jugnu Jodi is a game for two friends who have to work as a team.",
+    "phone": ["Drag your finger to fly your firefly, or tilt your phone.", "On one phone, each player drags a finger."],
+    "computer": ["Use the mouse or the arrow keys (W, A, S and D too) to fly.", "On one computer, player 1 uses W, A, S and D or the mouse, and player 2 uses the arrow keys.", "M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Create a room and share the four-letter code with your friend, or play both fireflies on one device.",
+      "Fly your fireflies so the falling stars touch the glowing thread between you. Those stars are caught.",
+      "Lift the thread out of the way of storm clouds. If a cloud touches it, it snaps.",
+      "Don't fly too far apart, or the thread breaks too.",
+      "A pink lotus gives you a heart back. The game gets faster every level."
+    ],
+    "tips": [
+      "Talk to each other. Agree who moves up and who moves down when a cloud comes.",
+      "Keep the thread long but not stretched, so it covers more sky safely.",
+      "Move slowly. Smooth moves keep the thread steady.",
+      "Go for the lotus when your hearts are low."
+    ],
+    "faq": [
+      {"q": "Do we need to sign in?", "a": "No. One player creates a room and the other types the four-letter code. It works on two phones, two laptops or one of each."},
+      {"q": "Can I play alone?", "a": "You can play both fireflies on one device, which is a fun challenge, but the game is made for two."}
+    ]
+  },
+  "moti-maze": {
+    "story": "Moti is a glass marble rolling through the courtyards of Nimbugarh palace. Each courtyard has a gate that only opens with a golden lotus key hidden somewhere inside. The palace lamps slowly run out of oil, so Moti has to find the key and reach the gate before the light goes out.",
+    "phone": ["Tilt your phone to roll Moti, and hold anywhere to brake.", "You can switch to drag controls if you prefer."],
+    "computer": ["Arrow keys or W, A, S and D to roll. Space brakes.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Roll around the courtyard and find the golden lotus key.",
+      "Collect sparkle gems on the way. Taking them one after another builds a chain for more points.",
+      "Roll around the holes and keep away from the spinning tops. Too many bumps and the run ends.",
+      "Grab hourglasses and flickering lamps for extra time.",
+      "With the key, roll to the gate to open it and move on to a bigger courtyard. A fast finish earns bonus points."
+    ],
+    "tips": [
+      "Brake before corners. A marble rolling fast is hard to turn.",
+      "Find the key first, then collect gems on the way to the gate.",
+      "Give spinning tops plenty of room, as they push Moti around.",
+      "Keep an eye on the time bar and pick up hourglasses when it gets low."
+    ],
+    "faq": [
+      {"q": "Does it end?", "a": "The courtyards keep coming, each bigger and trickier, through sunny mornings, rosy evenings, lantern nights and monsoon rain."},
+      {"q": "Why does the run end?", "a": "Either the lamps run out of oil, which is the timer, or the spinning tops bump Moti too many times."}
+    ]
+  },
+  "imli-hop": {
+    "story": "Tufli is a palm squirrel who lives in a tamarind grove that goes on and on. She hops from branch to branch, glides across streams and heads for the next home tree, catching mangoes on the way and keeping clear of the busy bees. Each home tree is a new level, from sunny mornings to firefly nights and monsoon rain.",
+    "phone": ["Tilt your phone to run, and tap anywhere to hop. Hold to glide.", "You can switch to on-screen buttons. The down button drops through a branch."],
+    "computer": ["Arrow keys or A and D to run.", "Up, W or Space to hop. Hold it while falling to glide.", "Down or S drops through a branch.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Run and hop along the branches toward the next home tree.",
+      "Catch mangoes one after another to build a combo for more points.",
+      "Hold hop while falling to glide over wide streams.",
+      "Keep away from the bees. Each bump uses up one of Tufli's leaves.",
+      "Reach the home tree before the clock runs out. Golden mangoes add 5 seconds, and every home tree adds 15."
+    ],
+    "tips": [
+      "Glide early over wide streams. It's easier to land when you start high.",
+      "Watch a bee's path for a moment before you hop past it.",
+      "Drop through a branch to reach mangoes hanging below.",
+      "Don't stop to collect everything. The home tree gives the most time."
+    ],
+    "faq": [
+      {"q": "What ends a run?", "a": "Either the clock runs out before the next home tree, or Tufli uses up all her leaves."},
+      {"q": "Does it get harder?", "a": "Yes. Later home trees have wider streams, moving branches and more bees."}
+    ]
+  },
+  "last-parcel": {
+    "story": "You fly a small courier ship carrying one crate, and you have a travelling companion: Juniper, the talking cargo AI, who chats with you as you go. The route crosses sector after sector of space full of rocks, mines, hunter drones and ion storms. Along the way you catch floating letters, little messages from home. There is also a story mode with three different endings, depending on the choices you make.",
+    "phone": ["Tilt your phone to fly, or switch to touch and drag to steer."],
+    "computer": ["Arrow keys or W, A, S and D to fly.", "Shift to boost and Space for the pulse.", "P pauses and M turns the sound on or off."],
+    "steps": [
+      "Fly through each sector, dodging asteroids and everything else in your way.",
+      "Pass close to hazards without touching them to chain close calls into a combo.",
+      "Catch the floating letters, each a short message from home.",
+      "When the ring fills up, use the pulse to push away hunter drones.",
+      "Mines blink before they pop, so keep moving. Bright purple columns in an ion storm mean lightning is coming, so slide out of them.",
+      "Each sector is faster, with new nebulas and planets."
+    ],
+    "tips": [
+      "Listen to Juniper. The warnings tell you what's coming next.",
+      "Save the pulse for drones, not rocks.",
+      "Use the boost to get out of trouble, not to go faster for no reason.",
+      "Close calls give big combos, but only try them when you have room to escape."
+    ],
+    "faq": [
+      {"q": "What is story mode?", "a": "A separate mode with a story told through Juniper, where your choices lead to one of three endings."},
+      {"q": "Is it scary?", "a": "No. It's a bright space adventure with a friendly AI companion."}
+    ]
+  },
+  "siren-saathi": {
+    "story": "You drive the city's ambulance through three made-up Indian districts. Calls keep coming in: someone needs help, and you race to pick them up and bring them to Rangvela Hospital. Sound the siren and the traffic pulls over to let you through. Every patient you get to hospital in time takes you a level higher, with busier streets and a tighter clock.",
+    "phone": ["Tilt your phone to steer, and hold GO or STOP to speed up or brake.", "You can switch to touch buttons instead."],
+    "computer": ["Arrow keys or W, A, S and D to drive. Shift to drift.", "Space sounds the siren and H the horn. C changes the camera.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "A call comes in. Follow the yellow GPS line to the patient.",
+      "Keep the siren on so cars move out of your way.",
+      "Pick up the patient, then race to Rangvela Hospital before the clock runs out.",
+      "Grab stars for points and teal clocks for extra time. Zipping past cars earns bonus points.",
+      "Drive without bumping into things to build a clean-driving score multiplier.",
+      "Clear a district to spend your seva coins on upgrades before the next one. You have three lives."
+    ],
+    "itemsTitle": "Upgrades",
+    "items": [
+      {"name": "Louder siren", "text": "Cars hear you from farther away and pull over sooner."},
+      {"name": "Better brakes", "text": "Stop shorter and grip corners harder."},
+      {"name": "Turbo engine", "text": "More top speed and a quicker start."},
+      {"name": "Bike ambulance", "text": "Small and fast, and fits through the narrow lanes of the old city."}
+    ],
+    "tips": [
+      "Keep the siren on the whole way. It's the easiest way through traffic.",
+      "Brake before corners rather than in them.",
+      "Pick up teal clocks when the timer looks tight.",
+      "A clean run pays more than a fast, bumpy one, thanks to the multiplier."
+    ],
+    "faq": [
+      {"q": "What happens if I run out of time?", "a": "A backup crew reaches the patient and they're fine. You lose a life and take the next call."},
+      {"q": "Are the places real?", "a": "No. The districts and the hospital are invented for the game."}
+    ]
+  },
+  "hawa-heights": {
+    "story": "A kite takes off from the pink rooftops of an old city and climbs higher and higher into new skies. It flies through Moon Gate after Moon Gate, past sunsets, starry nights, festival fireworks and monsoon clouds. How high can it go before the light fades?",
+    "phone": ["Tilt your phone to steer, and hold anywhere to tug the kite up.", "You can switch to touch buttons instead."],
+    "computer": ["Arrow keys or A and D to steer.", "Up, W or Space tugs the kite up. Down or S dives.", "P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Tug the kite up and steer it higher into the sky.",
+      "Fly through marigold petals one after another to build a garland chain for more points.",
+      "Watch your sunlight. Golden wish tags and Moon Gates fill it up again.",
+      "Keep your string clear of birds, rain clouds and lines. If it tangles three times, the kite floats back down.",
+      "Pass each Moon Gate to reach a new level and a new sky."
+    ],
+    "itemsTitle": "Things in the sky",
+    "items": [
+      {"name": "Marigold petals", "text": "Collect them in a row for a garland bonus that also adds a few seconds of light."},
+      {"name": "Golden wish tags", "text": "Give you more sunlight."},
+      {"name": "Blue streams", "text": "Lift the kite up fast."},
+      {"name": "Rainbow tail", "text": "Makes petals fly to you for a while."},
+      {"name": "Bonus thread", "text": "Gives you one more kite."}
+    ],
+    "tips": [
+      "Ride the blue streams whenever you see them. They are the quickest way up.",
+      "Steer early around birds. The string trails behind the kite and can catch them.",
+      "Head for wish tags when your sunlight is low.",
+      "Chaining petals keeps the light going, so don't break the garland if you can help it."
+    ],
+    "faq": [
+      {"q": "What ends a run?", "a": "Either the light fades, when your sunlight runs out, or the string tangles three times."},
+      {"q": "Is my best score kept?", "a": "Yes, it's saved in your browser on that device."}
+    ]
+  },
+  "tic-tac-toe": {
+    "story": "The classic game of noughts and crosses, with a clean board that works on any screen. Play a friend on the same device, or play the computer, which thinks through every move.",
+    "phone": ["Tap a square to place your mark."],
+    "computer": ["Click a square to place your mark.", "Reset starts a new round and F goes full screen."],
+    "steps": [
+      "Choose Pass N Play to play a friend on the same device, or Player vs CPU to play the computer.",
+      "X goes first. Take turns placing your mark in an empty square.",
+      "Get three of your marks in a row, across, down or corner to corner, to win.",
+      "If all nine squares fill up with no row of three, it's a draw.",
+      "Press Reset to start a new round."
+    ],
+    "tips": [
+      "Taking the centre square gives you the most ways to make a row.",
+      "The corners are the next best squares.",
+      "Always check whether your opponent is one move from three in a row, and block it.",
+      "Try to set up two possible rows at once, so your opponent can only block one.",
+      "The computer plays perfectly, so against it a draw is a good result."
+    ],
+    "faq": [
+      {"q": "Can I beat the computer?", "a": "The computer checks every possible move, so it never loses. If you play carefully, you can always get a draw."},
+      {"q": "Is it good for young children?", "a": "Yes. It's simple to learn and a nice way to practise thinking ahead."}
+    ]
+  },
+  "orbit-drop": {
+    "story": "Your little planet floats in space while meteors fall toward it from every side. A laser on the planet fires on its own, and all you need to do is aim it. You can play alone, or challenge a friend online: one of you defends the planet while the other sends the meteors.",
+    "phone": ["Drag your finger to aim the laser. It fires by itself."],
+    "computer": ["Move the mouse to aim the laser. It fires by itself.", "F goes full screen."],
+    "steps": [
+      "Aim at the meteors as they fall toward your planet. Each one the laser destroys scores points.",
+      "Destroyed meteors sometimes drop power-ups. Catch them to get stronger for a while.",
+      "Survive the wave, then get ready for the next, which is faster.",
+      "If a meteor reaches your planet while it has no shield, the run ends.",
+      "To play a friend, create a room and share the code. The friend who joins sends the meteors."
+    ],
+    "itemsTitle": "Meteors and power-ups",
+    "items": [
+      {"name": "Meteors", "text": "Standard meteors, small fast ones, big slow tank meteors that take three hits, and explosive ones that do extra damage to a shield."},
+      {"name": "Extra shots", "text": "Dual shot, spread shot and the plasma beam let you hit more meteors at once."},
+      {"name": "Shield", "text": "A ring around the planet that takes hits for you."},
+      {"name": "Slow motion", "text": "Slows the meteors down for a while."},
+      {"name": "Other power-ups", "text": "Singularity, explosive shots, overdrive, EMP and the repulsor each help clear the sky in their own way."}
+    ],
+    "tips": [
+      "Aim at the closest meteor first, not the biggest.",
+      "Fast meteors are the most dangerous, so deal with them as soon as they appear.",
+      "Keep a shield for the later waves if you can.",
+      "Sweep your aim in small movements rather than big jumps."
+    ],
+    "faq": [
+      {"q": "How does playing a friend work?", "a": "One player creates a room and gets a code. The other joins with that code and sends meteors, while the first player defends."},
+      {"q": "Do I need to sign in?", "a": "No. Just share the room code."}
+    ]
+  }
+}
