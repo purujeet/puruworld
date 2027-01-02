@@ -77,7 +77,7 @@
   {
     "id": "chamki-gola",
     "title": "Chamki Gola",
-    "description": "Roll Chamki, a glowing glass ball, along neon skyways floating among the stars. Tilt your phone to steer, leap the gaps off ramps, slip past sliding blocks, pick a lane on split skyways and dodge spinning bars. Collect sparkle stars to unlock six glowing balls. Each skyway is longer and faster, with three hearts per run. Beat your own best score.",
+    "description": "Roll Chamki, a glowing glass ball, along a neon skyway that never ends. Tilt your phone to steer, jump the low walls, duck under glowing bars, leap the gaps off ramps and dodge sliding blocks and spinning bars. Grab power-ups: a magnet for stars, a shield, slow motion, double score, an invisible ball, a flying ball and extra lives. Every run starts slow and easy and gets faster as you go, so there is always a chance to beat your own best score.",
     "tag": "Neon Roller",
     "icon": "sports_baseball",
     "status": "live",
@@ -85,7 +85,7 @@
     "added": "2026-12-31",
     "game": "chamki-gola/game.html",
     "trailer": "chamki-gola/trailer.html",
-    "controls": "Tilt your phone to steer and tip it forward to speed up, or drag left and right. On a computer, arrow keys or A and D to steer, up and down to change speed, P to pause, M for sound, F for full screen.",
+    "controls": "Tilt your phone or drag left and right to steer. Swipe up to jump and swipe down to duck. On a computer, arrow keys or A and D to steer, up, W or Space to jump, down or S to duck, P to pause, M for sound, F for full screen.",
     "ownFullscreen": true,
     "image": "chamki-gola/cover.jpg"
   },
