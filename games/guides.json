@@ -1,5 +1,46 @@
 {
   "_about": "The written guide on each game's own page (games/<id>/index.html). Written for puruworld, checked against each game's code. build_pages.py turns it into the page. Every live game needs an entry here: the builder warns when one is missing.",
+    "dhakka-dangal": {
+    "story": "A round stage sits in the middle of a packed stadium, and every seat is full. Up to seven bumper cars roll onto it, and there is only one rule: the last car still on the stage wins. Every few seconds the outer ring glows red and drops away, so the stage keeps getting smaller and the pushing gets fiercer. The other drivers are computer players with names like Rocket Raju, Chiku Champ and Bablu Bulldozer, and each one drives in a style of their own.",
+    "phone": ["Tilt your phone to drive, or choose Dragging a finger and drag anywhere on the left side of the screen.", "Tap DHAKKA to boost straight ahead. The ring around the button fills up again when it is ready.", "Tap the blue button for your car's power, when your car has one.", "Tap the camera button to change the view."],
+    "computer": ["Arrow keys or WASD to drive. In the Top and TV views the car drives the way you point; in the Chase, Bonnet and Driver views left and right steer, up goes and down brakes.", "Space boosts straight ahead.", "E or Shift uses your car's power.", "C changes the camera, P pauses, M turns the sound on or off and F goes full screen."],
+    "steps": [
+      "Pick your first arena and press Start. Every round begins with a three second countdown.",
+      "Drive at another car and boost just before you hit it. The harder and straighter you hit, the further it flies.",
+      "Try to get between a car and the middle of the stage, then push it outwards towards the edge.",
+      "Keep away from the edge yourself, above all from a ring that is glowing red, because that ring is about to fall.",
+      "The last car on the stage wins the round. Finishing in the top three keeps your hearts safe; finishing lower costs one of your three hearts.",
+      "Between rounds the arena changes, the other drivers get sharper and more cars join, up to seven in all.",
+      "When your hearts run out the run ends. Spend the coins you earned in the garage, then try to beat your best score."
+    ],
+    "itemsTitle": "Cars, powers and arenas",
+    "items": [
+      {"name": "Chhotu", "text": "The free starter hatchback. It has the Dhakka boost that every car has."},
+      {"name": "Lattu", "text": "Spins like a top and flings away any car close to it."},
+      {"name": "Bijli, Barfila and Jet", "text": "Nitro cars with a boost that comes back quickly. Barfila has snow tyres that grip on ice, and Jet gets two boosts in a row."},
+      {"name": "Dhaal", "text": "Throws up a shield bubble for a few seconds, so cars that hit it bounce off."},
+      {"name": "Chumbak", "text": "A magnet that drags the nearest car towards you, ready for a push."},
+      {"name": "Sher and Haathi", "text": "Sher's boost hits 30% harder. Haathi is so heavy it is very hard to push around."},
+      {"name": "Toofan, Ret Raja and Maharaja", "text": "Send out a shockwave that shoves every car near you away. Ret Raja barely feels the desert wind, and Maharaja is the strongest car in the garage."},
+      {"name": "Mela Maidan", "text": "A wooden stage by a lake at a sunset fair, with a giant wheel turning behind the stands. Good grip."},
+      {"name": "Registan Rang", "text": "A sandy stage on a desert rock. Gusts of wind push every car, so watch for the warning."},
+      {"name": "Barf Bowl", "text": "A stage of shiny ice under the northern lights. Cars slide and spin, so brake early."}
+    ],
+    "tips": [
+      "Boost from close up. A boost from far away gives the other car time to move.",
+      "Hit cars that are already near the edge, or that another car just hit.",
+      "Stay near the middle when a ring starts glowing red.",
+      "Damaged cars smoke and lose their bumpers, and they are easier to push. Pick on the weak ones and keep your own car out of trouble.",
+      "On ice, let go of the accelerator before the edge: the car keeps sliding.",
+      "Drivers remember who hit them. If you bump one hard, expect them to come back for you."
+    ],
+    "faq": [
+      {"q": "How do I earn coins?", "a": "You get coins for every car you push out, for finishing in the top three and for surviving each round. They are saved in your browser."},
+      {"q": "Do I pay real money for cars?", "a": "No. Cars are bought only with coins you earn by playing."},
+      {"q": "What are the five camera views?", "a": "Top shows the whole stage, Chase follows behind your car, Bonnet sits on the front of your car, Driver puts you in the seat with a steering wheel and speedometer, and TV is a slowly circling broadcast camera."},
+      {"q": "Is it one player or many?", "a": "You play against up to six computer drivers, on one screen."}
+    ]
+  },
   "gehri-dubki": {
     "story": "Meenu rows her little wooden boat out onto Kamal Taal, a calm lake with a palace and bathing steps on the far shore. Deep below the lotus pads the water changes from sunny shallows to a reed forest, then a blue deep, a dark zone where only glowing fish give light, and at the very bottom a sunken temple where the king of the lake swims. Meenu's job is to count the fish of Kamal Taal, so every fish she catches is let go again, and the lake thanks her with moti, which are pearls.",
     "phone": ["Tap the screen to drop the hook.", "Tilt your phone left or right to steer the hook, or drag your finger."],
