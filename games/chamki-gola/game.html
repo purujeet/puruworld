@@ -429,6 +429,7 @@ function startFall(){const b=G.b;if(b.fall>0)return;if(DEBUG){const pc=G.lv.piec
 // pick a sideways spot that stays on solid ground for the next stretch (split lanes!)
 function safeU(lv,s){const t=trackAt(lv,s+8,TX);const cands=[0,1,-1,.5,-.5,1.5,-1.5];for(const c of cands){const u=c*Math.max(t.hw+.9,(t.w/2)*.45);let ok=true;for(let q=s;q<s+16;q+=1)if(!solidAt(lv,q,u)){ok=false;break}if(ok)return u}return 0}
 function respawn(){const b=G.b;const over=loseHeart();if(over){b.fall=0;b.v=0;return}
+ G.lv.items.forEach(i=>{if(i.bumped&&i.s>G.check)i.bumped=false});G.stT=0;
  b.s=G.check+1;b.u=safeU(G.lv,b.s);b.vu=0;b.vy=0;b.v=G.lv.vBase*.5;b.ground=true;b.fall=0;b.air=0;b.inv=1.6;b.boostT=0;b.Y=surfaceY(G.lv,b.s,0);b.lastS=b.s;
  sfx.respawn();flash(.5);CAM.snap=true}
 function completeLevel(){if(G.state!=='play')return;G.state='clear';G.clearT=0;const bonus=300+G.L*100+(G.levelFalls===0?250:0);G.score+=bonus;G.lastBonus=bonus;sfx.clear();
@@ -452,8 +453,13 @@ function switchNext(){const lv=G.lv,b=G.b,nx=G.next;if(!nx)return;const off=lv.l
 function disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose()});scene.remove(g)}
 function disposePrev(){if(G.prevWorld){disposeGroup(G.prevWorld.group);G.prevWorld=null}if(G.oldM){Object.values(G.oldM).forEach(m=>{if(m&&m.dispose&&!Object.values(M).includes(m))m.dispose()});G.oldM=null}}
 function disposeAll(){disposePrev();if(G.nextWorld){disposeGroup(G.nextWorld.group);G.nextWorld=null}disposeWorld()}
+const SKYMAX=48;
+// the flying ball floats above the stars on the deck, so it gets its own trail of stars up at flying height
+function skyTrail(){const lv=G.lv,b=G.b;if(!world||!world.sky)return;const end=Math.min(lv.len-32,b.s+6+PW.fly.dur*Math.max(lv.vBase,b.v));const ph=b.s*.11;let n=0;
+ for(let q=b.s+5;q<end&&world.skyList.length<SKYMAX;q+=2.4){const t=trackAt(lv,q,TX);const it={t:'gem',s:q,u:Math.sin(q*.16+ph)*t.w*.22,yo:1.25,sky:true,got:false,id:-1};lv.items.push(it);world.skyList.push(it);n++}
+ if(n){lv.items.sort((a,c)=>a.s-c.s);itemPtr=0}}
 function givePower(k){const d=PW[k];if(!d)return;if(k==='life'){if(G.hearts<5){G.hearts++;toast('Extra life! +1 heart')}else{G.score+=500;toast('Hearts full: +500 points')}hudPaint()}
- else if(k==='shield'){G.pw.shield=1;toast('Shield on: one fall is saved')}else{G.pw[k]=d.dur;toast(`${d.name}! ${d.tip}`)}
+ else if(k==='shield'){G.pw.shield=1;toast('Shield on: one fall is saved')}else{G.pw[k]=d.dur;toast(`${d.name}! ${d.tip}`);if(k==='fly')skyTrail()}
  sfx.boost();pwPaint()}
 function shake(a){if(reduceMotion||G.demo)return;G.shake=Math.min(1,G.shake+a)}
 const TB={},TC={};
@@ -469,6 +475,11 @@ function step(dt){
  b.duck=(G.duckT>0||(keys.d&&!G.auto))&&b.fall<=0;
  if(!G.idle){if(!G.next&&b.s>lv.len-170)prepareNext();if(G.next&&b.s>=lv.len-27){switchNext();return}}
  if(G.prevWorld&&b.s>55)disposePrev();
+ // the extra life only shows up when you're down to your last heart: each power-up settles what it is as it comes into view
+ if(!lv.pws)lv.pws=lv.items.filter(i=>i.t==='power');
+ for(const it of lv.pws){if(it.set||it.got||it.s<b.s||it.s>b.s+70)continue;it.set=true;const last=G.hearts<=1&&!G.demo;
+  if(it.k==='life'&&!last)it.k=['magnet','shield','slow','x2','ghost','fly'][Math.floor(Math.random()*6)];else if(last&&it.k!=='life'&&Math.random()<.6)it.k='life';
+  if(world&&world.powers){const o=world.powers.find(x=>x.it===it);if(o)o.sp.material=powerMat(it.k)}}
  if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0){G.combo=0;comboPaint()}}
  if(b.inv>0)b.inv-=dt;if(b.hitT>0)b.hitT-=dt;
  if(b.fall>0){b.fall+=dt;b.vy-=GRAV*dt;b.Y+=b.vy*dt;b.s+=b.v*dt;b.u+=b.vu*dt;b.v*=Math.exp(-dt*.6);b.roll+=b.v*dt/BALL_R;if(b.fall>1.15)respawn();return}
@@ -518,6 +529,9 @@ function step(dt){
  if(!G.bestToast&&!G.demo&&!G.idle&&BEST.score>0&&G.score>BEST.score){G.bestToast=true;toast('New best score! Keep rolling');sfx.check()}
  if(b.sq)b.sq*=Math.exp(-dt*9);
  stepItems(dt);
+ // safety net: if Chamki hasn't moved on for 1.6 s, lift it past whatever is holding it
+ if(!G.auto||G.demo){if(b.s>(G.stS||0)+1.2||b.fall>0){G.stS=b.s;G.stT=0}else{G.stT=(G.stT||0)+dt;if(G.stT>1.6){G.stT=0;let to=b.s+1.5;for(const it of lv.items){if(it.s<b.s-1||it.s>b.s+4)continue;if(it.t==='block'||it.t==='slider'||it.t==='spin'||it.t==='hurdle'||it.t==='bar'||it.t==='gate')to=Math.max(to,it.s+(it.hl||1)+BALL_R+.6)}
+  b.s=Math.min(to,lv.len-28);b.u=safeU(lv,b.s);b.vu=0;b.v=Math.max(b.v,lv.vBase*.5);b.ground=true;b.vy=0;b.Y=surfaceY(lv,b.s,b.u);b.lastS=Math.max(b.lastS,b.s);b.inv=1;G.stS=b.s;if(!G.idle)sfx.respawn()}}}
  if(b.s>=lv.len-2)completeLevel();
 }
 function land(gy,t){const b=G.b;const rel=-(b.vy-b.v*t.sl);b.Y=gy;b.ground=true;b.vy=b.v*t.sl;const k=clamp(rel/16,0,1);b.sq=.35*k;sfx.land(k);shake(.25*k);G.kick=Math.max(G.kick,k);
@@ -539,7 +553,10 @@ function stepItems(dt){const lv=G.lv,b=G.b;const its=lv.items;if(itemPtr>its.len
   if(it.t==='power'){if(it.got)continue;const py=surfaceY(lv,it.s,it.u)+1;if(Math.abs(ds)<1.2&&Math.abs(b.u-it.u)<1.2&&Math.abs(py-(b.Y+BALL_R))<1.6){it.got=true;burstAt({s:it.s,u:it.u,Y:py-BALL_R},20,[PW[it.k].c,0xffffff],6,'star');if(!G.idle&&!G.demo)givePower(it.k)}continue}
   if(it.t==='hurdle'||it.t==='bar'){if(G.pw.ghost>0||G.pw.fly>0)continue;const base=surfaceY(lv,it.s,b.u),hb=b.Y-base,top=hb+(b.duck?BALL_R*1.1:BALL_R*2);
    const hit=it.t==='hurdle'?hb<it.h-.08:(top>it.y0&&hb<it.y1);
-   if(hit&&ds>-(it.hl+BALL_R)&&ds<it.hl){b.s=it.s-it.hl-BALL_R;b.v=-Math.abs(b.v)*.25-1;if(b.hitT<=0){sfx.bonk(.8,clamp(b.u/3,-1,1));shake(.35);b.sq=.25;burstAt(b,10,[0xffffff,G.theme.edge],4,'dot');if(G.combo>0){G.combo=0;comboPaint()}b.hitT=.3;if(!G.demo)toast(it.t==='hurdle'?(isTouch?'Swipe up to jump!':'Jump with ↑, W or Space!'):(isTouch?'Swipe down to duck!':'Duck with ↓ or S!'))}}continue}
+   // a bump slows you down and breaks your sparkle chain, then Chamki hops over the wall or squeezes under the bar by itself, so it can never get stuck
+   if(hit&&!it.bumped&&ds>-(it.hl+BALL_R)&&ds<it.hl){it.bumped=true;b.s=it.s-it.hl-BALL_R;b.v=Math.max(3,b.v*.35);
+    if(it.t==='hurdle'){b.ground=false;b.vy=8.5;b.air=0}else G.duckT=Math.max(G.duckT,.9);
+    sfx.bonk(.8,clamp(b.u/3,-1,1));shake(.35);b.sq=.25;burstAt(b,10,[0xffffff,G.theme.edge],4,'dot');if(G.combo>0){G.combo=0;comboPaint()}b.hitT=.3;if(!G.demo)toast(it.t==='hurdle'?(isTouch?'Bump! Swipe up to jump next time':'Bump! Jump with ↑, W or Space'):(isTouch?'Bump! Swipe down to duck next time':'Bump! Duck with ↓ or S'))}continue}
   if((it.t==='block'||it.t==='slider'||it.t==='spin')&&(G.pw.ghost>0||G.pw.fly>0))continue;
   if(it.t==='block'||it.t==='slider'){const ou=obsU(it,G.t);const base=surfaceY(lv,it.s,ou);if(b.Y-base>it.h-.15)continue;
    const du=b.u-ou;const cs=clamp(ds,-it.hl,it.hl),cu=clamp(du,-it.hw,it.hw);let ns=ds-cs,nu=du-cu;let d=Math.hypot(ns,nu);
@@ -708,6 +725,8 @@ function buildWorld(lv,opt){const S=lv.S,skipI=Math.round((opt.skip||0)/DS);
  const its=lv.items,gems=its.filter(i=>i.t==='gem'),blocks=its.filter(i=>i.t==='block'),sl=its.filter(i=>i.t==='slider');
  const gemG=new T3.OctahedronGeometry(.34,0);gemG.scale(1,1.35,1);
  world.gemList=gems;world.gems=new T3.InstancedMesh(gemG,M.gem,Math.max(1,gems.length));world.gems.frustumCulled=false;group.add(world.gems);
+ // room for a trail of stars up in the air while the flying ball is on
+ world.skyList=[];world.sky=new T3.InstancedMesh(gemG,M.gem,SKYMAX);world.sky.frustumCulled=false;DUM.scale.setScalar(0);DUM.updateMatrix();for(let i=0;i<SKYMAX;i++)world.sky.setMatrixAt(i,DUM.matrix);group.add(world.sky);
  const place=(it,u,yo,sx,sy,sz,rotY)=>{const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);DUM.position.set(t.x+c*u,t.y-u*Math.sin(t.bank)+yo,t.z+sn*u);DUM.rotation.set(0,-t.th+(rotY||0),0);DUM.rotateZ(-t.bank);DUM.scale.set(sx,sy,sz);DUM.updateMatrix();return DUM.matrix};
  gems.forEach((it,k)=>world.gems.setMatrixAt(k,place(it,it.u,.75+it.yo,1,1,1)));
  const boxG=new T3.BoxGeometry(1,1,1);
@@ -836,6 +855,8 @@ function render(dt){if(!renderer)return;const lv=G.lv,b=G.b,th=G.theme;const tt=
   const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);let sc=1;if(it.got){it.gt=(it.gt||0)+dt;sc=Math.max(0,1-it.gt*5)}
   DUM.position.set(t.x+c*it.u,t.y-it.u*Math.sin(t.bank)+.75+it.yo+Math.sin(tt*3+it.s)*.12+(it.got?it.gt*3:0),t.z+sn*it.u);DUM.rotation.set(0,tt*2.4+it.s,0);DUM.scale.setScalar(sc*(it.big?1.9:1)*(1+.08*Math.sin(tt*5+it.s)));DUM.updateMatrix();world.gems.setMatrixAt(k,DUM.matrix);gch=true}
  if(gch)world.gems.instanceMatrix.needsUpdate=true;
+ if(world.sky&&world.skyList.length){world.skyList.forEach((it,k)=>{let sc=1;if(it.got){it.gt=(it.gt||0)+dt;sc=Math.max(0,1-it.gt*5)}if(it.s<b.s-6)sc=0;const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);
+  DUM.position.set(t.x+c*it.u,t.y-it.u*Math.sin(t.bank)+.75+it.yo+Math.sin(tt*3+it.s)*.1+(it.got?it.gt*3:0),t.z+sn*it.u);DUM.rotation.set(0,tt*2.4+it.s,0);DUM.scale.setScalar(sc*1.1);DUM.updateMatrix();world.sky.setMatrixAt(k,DUM.matrix)});world.sky.instanceMatrix.needsUpdate=true}
  if(world.sliders){world.sliderList.forEach((it,k)=>{const ou=obsU(it,G.t);const t=trackAt(lv,it.s,TA);const c=Math.cos(t.th),sn=Math.sin(t.th);DUM.position.set(t.x+c*ou,t.y-ou*Math.sin(t.bank)+it.h/2,t.z+sn*ou);DUM.rotation.set(0,-t.th,0);DUM.rotateZ(-t.bank);DUM.scale.set(it.hw*2,it.h,it.hl*2);DUM.updateMatrix();world.sliders.setMatrixAt(k,DUM.matrix)});world.sliders.instanceMatrix.needsUpdate=true}
  world.spins.forEach(o=>{const a=o.it.a+o.it.sp*G.t;o.piv.rotation.y=Math.PI/2-a});
  world.powers.forEach(o=>{if(o.it.got){o.sp.visible=false;return}o.sp.position.y=o.y+Math.sin(tt*3+o.it.s)*.18;const k=1.4+.12*Math.sin(tt*5);o.sp.scale.set(k,k,1)});
@@ -922,7 +943,7 @@ function stepIdle(dt){if(!G.auto||!G.lv)return;const b=G.b;if(b.s>G.lv.len-40){l
  const s=G.state;G.state='play';G.idle=true;const d=G.demo;G.demo=true;const sc=G.score,hr=G.hearts,gm=G.gems,cb=G.combo;step(dt);if(G.state==='clear')G.state='play';G.score=sc;G.hearts=hr;G.gems=gm;G.combo=cb;G.demo=d;G.idle=false;G.state=s}
 
 /* ---------- test hooks (?debug) and trailer mode (?demo) ---------- */
-if(DEBUG)window.CG={G,get best(){return BEST},keys,TILT,givePower,renderer:()=>renderer,get world(){return world},auto:v=>{G.auto=!!v},
+if(DEBUG)window.CG={G,get best(){return BEST},keys,TILT,readInput:d=>readInput(d),givePower,renderer:()=>renderer,get world(){return world},auto:v=>{G.auto=!!v},
  skip:L=>{loadLevel(L);G.state='play';hudShow(true);hudPaint();CAM.snap=true},toS:s=>{const b=G.b;b.s=s;b.lastS=s;b.Y=surfaceY(G.lv,s,b.u);b.ground=true;CAM.snap=true},
  kill:()=>{G.hearts=1;startFall()},quality:()=>QUAL,setQ:q=>{QUAL=q;resize()},ctrl:()=>ctrlEff,tilt:()=>tiltInput(),frameCost:()=>{const t0=performance.now();render(1/60);return performance.now()-t0},solidAt:(s,u)=>solidAt(G.lv,s,u),sim:sec=>{const n=Math.round(sec*120);for(let i=0;i<n;i++){step(1/120);if(G.state!=='play')break}return{s:G.b.s,len:G.lv.len,falls:G.falls,state:G.state,L:G.L,hearts:G.hearts}}};
 if(DEMO){addEventListener('message',e=>{const d=e.data;if(d&&d.cg==='pause'){G.demoPause=!!d.on;return}if(!d||d.cg!=='scene')return;loadLevel(d.level||1,d.theme,d.seed||7);

@@ -39,9 +39,9 @@
       : '<span style="color: var(--text-primary); font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</span>';
     var actions = live
       ? '<span class="games-play-wrap"><a href="' + playUrl + '" class="back-btn games-card-btn">Play now <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z"/></svg></a>' + deviceHtml(g) + '</span>' +
-        '<span style="display: flex; gap: 12px; align-items: center;">' +
-          '<a href="' + aboutUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">info</span> How to play</a>' +
-          (g.trailer ? '<a href="' + trailerUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">movie</span> Trailer</a>' : '') +
+        '<span class="games-card-links">' +
+          '<a href="' + aboutUrl + '" class="games-card-link"><span class="material-icons" aria-hidden="true">menu_book</span>How to play</a>' +
+          (g.trailer ? '<a href="' + trailerUrl + '" class="games-card-link"><span class="material-icons" aria-hidden="true">play_circle</span>Trailer</a>' : '') +
         '</span>'
       : '<span class="games-soon-pill">Coming soon</span>';
     return '' +
@@ -62,7 +62,7 @@
         '<div class="card-content" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px;">' +
           '<h2 class="card-title" style="margin: 0 0 10px 0;">' + title + '</h2>' +
           '<p class="card-excerpt" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px; flex-grow: 1;">' + esc(g.description) + '</p>' +
-          '<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px;">' + actions + '</div>' +
+          '<div class="games-card-actions' + (live ? '' : ' is-soon') + '">' + actions + '</div>' +
         '</div>' +
       '</article>';
   }

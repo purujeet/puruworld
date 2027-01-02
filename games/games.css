@@ -85,3 +85,22 @@ html.games-no-scroll, html.games-no-scroll body { overflow: hidden; }
 .games-device::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%); border: 6px solid transparent; border-top-color: #1e1b2e; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
 .games-device:hover::after, .games-device:focus::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 .games-device:hover::before, .games-device:focus::before { opacity: 1; }
+
+/* Game tile buttons: Play now on top, with How to play and Trailer as two even, easy-to-tap buttons under it */
+.games-card-actions { margin-top: auto; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.games-card-actions.is-soon { align-items: flex-start; }
+.games-card-actions .games-play-wrap { display: flex; align-items: center; gap: 10px; }
+.games-card-actions .games-card-btn {
+  flex: 1; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 14px; border-radius: 12px; border: 0;
+  background: var(--accent-gradient); color: #fff; font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700;
+  white-space: nowrap; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+}
+.games-card-actions .games-card-btn:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(99, 102, 241, 0.38); }
+.games-card-links { display: flex; gap: 8px; }
+.games-card-actions .games-card-link {
+  flex: 1; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 10px; border-radius: 12px;
+  border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);
+  font-size: 0.88rem; white-space: nowrap; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.games-card-actions .games-card-link .material-icons { font-size: 18px; margin: 0; color: var(--accent-color); }
+.games-card-actions .games-card-link:hover, .games-card-actions .games-card-link:focus-visible { border-color: var(--accent-color); color: var(--accent-color); }
