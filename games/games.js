@@ -33,12 +33,16 @@
     var live = g.status === 'live';
     var playUrl = 'play.html?id=' + encodeURIComponent(g.id);
     var trailerUrl = playUrl + '&view=trailer';
+    var aboutUrl = encodeURIComponent(g.id) + '/';
     var title = live
-      ? '<a href="' + playUrl + '" style="color: var(--text-primary); text-decoration: none; font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</a>'
+      ? '<a href="' + aboutUrl + '" style="color: var(--text-primary); text-decoration: none; font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</a>'
       : '<span style="color: var(--text-primary); font-family: \'Outfit\', sans-serif;">' + esc(g.title) + '</span>';
     var actions = live
       ? '<span class="games-play-wrap"><a href="' + playUrl + '" class="back-btn games-card-btn">Play now <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z"/></svg></a>' + deviceHtml(g) + '</span>' +
-        (g.trailer ? '<a href="' + trailerUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">movie</span> Trailer</a>' : '')
+        '<span style="display: flex; gap: 12px; align-items: center;">' +
+          '<a href="' + aboutUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">info</span> How to play</a>' +
+          (g.trailer ? '<a href="' + trailerUrl + '" class="games-card-link"><span class="material-icons" style="font-size: 1rem; margin: 0;">movie</span> Trailer</a>' : '') +
+        '</span>'
       : '<span class="games-soon-pill">Coming soon</span>';
     return '' +
       '<article class="post-card' + (live ? '' : ' games-card-soon') + '" style="display: flex; flex-direction: column;">' +

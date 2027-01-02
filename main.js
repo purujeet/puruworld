@@ -112,21 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Dynamic View Counter for Article Detail Page
-  const titleEl = document.querySelector('.post-header-title');
-  if (titleEl) {
-    const postTitle = titleEl.textContent;
-    let seed = Math.abs(hashCode(postTitle));
-    const baseline = Math.floor(80 + seededRandom(seed++) * 1200);
-    const realTracked = getRealTrackedLogs();
-    let count = baseline;
-    const cleanPath = window.location.pathname.replace(/^\./, '');
-    realTracked.forEach(log => {
-      if (log.path.replace(/^\./, '').includes(cleanPath)) count++;
-    });
-    const valEl = document.getElementById('view-count-number');
-    if (valEl) valEl.textContent = count.toLocaleString();
-  }
 
   // Post Detail Page widgets
   initTableOfContents();
@@ -763,8 +748,6 @@ function renderPostsGrid() {
             <span>${featuredPost.formattedDate}</span>
             <span style="opacity: 0.5;">•</span>
             <span>${featuredPost.readTime} min read</span>
-            <span style="opacity: 0.5;">•</span>
-            <span style="color: var(--accent-color); font-weight: 600;">${getPostViews(featuredPost).toLocaleString()} views</span>
           </div>
           <h2 class="featured-title"><a href=".${featuredPost.url}">${featuredPost.title}</a></h2>
           <p class="featured-excerpt">${featuredPost.excerpt}</p>
@@ -839,8 +822,6 @@ function renderPostsGrid() {
             <span>${post.formattedDate}</span>
             <span style="opacity: 0.5;">•</span>
             <span>${post.readTime} min read</span>
-            <span style="opacity: 0.5;">•</span>
-            <span style="color: var(--accent-color); font-weight: 600;">${getPostViews(post).toLocaleString()} views</span>
           </div>
           <h2 class="card-title"><a href=".${post.url}">${displayTitle}</a></h2>
           <p class="card-excerpt">${displayExcerpt}</p>
